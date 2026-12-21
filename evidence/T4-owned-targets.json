@@ -4,11 +4,11 @@
     "build-agent-docs": [
       {
         "path": "public/llms-full.txt",
-        "sha256": "c71d29a9c55ea54292d9d05e203b692467404c63350d8d089dff41d126cc1e09"
+        "sha256": "e35664d6de7f373818c2a2f70c04f9646f735d3ed6257428ee560bcc7c52e041"
       },
       {
         "path": "public/llms/store6-manifest.json",
-        "sha256": "18b3929780163d15eea967bc245357eaa4571e812d0a886b3fc4eb43ff658206"
+        "sha256": "6f7c2f0bfda6c31ae84816100b3793325ce0efd572920eceeae32fe6d18d57fd"
       },
       {
         "path": "public/llms/store6/agents/agent-skills.md",
@@ -28,11 +28,11 @@
       },
       {
         "path": "public/llms/store6/concepts/api-tiers.md",
-        "sha256": "cd03c3a53b30a5640177c2780e470acff8a147612a1f79b122017c94f7212b58"
+        "sha256": "539b0fa062e2f04e5530ffa8ce5d72a16e5cc3c14fc64e9677423f3015b5701c"
       },
       {
         "path": "public/llms/store6/concepts/errors.md",
-        "sha256": "bf3e129b987d19fefc1b9f2e0b627e2b5c171e1c8ce87b19806cb8355912dd86"
+        "sha256": "e8e758bc0d29a5e1c0f699a8426455892c92c491bb67a49c26d339e0544e88b7"
       },
       {
         "path": "public/llms/store6/concepts/freshness.md",
@@ -40,7 +40,7 @@
       },
       {
         "path": "public/llms/store6/concepts/memory-and-lifecycle.md",
-        "sha256": "ac42fdf3b80af55cc6fa6f7cc172e437937d566deb750e18aa92f506c0b048ef"
+        "sha256": "2562e8554eb004c2c1dbf698c9a3d87f29ce00bc34c4d3399e38da5b109ce667"
       },
       {
         "path": "public/llms/store6/concepts/read-contract.md",
@@ -80,7 +80,7 @@
       },
       {
         "path": "public/llms/store6/guides/testing.md",
-        "sha256": "76ef50c856efb8faec014160e9fdbd2927fe5dff3697523ac02afc134c1aa4e0"
+        "sha256": "fb98249a24ad4bc78ae0df616e647856db707c7c3e07777fbfe7a82ad585a0c4"
       },
       {
         "path": "public/llms/store6/important-defaults.md",
@@ -100,7 +100,7 @@
       },
       {
         "path": "public/llms/store6/migration/component-map.md",
-        "sha256": "c7c837e8670cbd8f01a339676f77b0c39f12d7709323056aadb5b7fcc2b4b798"
+        "sha256": "a921e50b6ab248164915faa732b0837b5f11286ece2c7e90fd48e034f6cd27f6"
       },
       {
         "path": "public/llms/store6/migration/from-store4.md",
@@ -132,7 +132,7 @@
       },
       {
         "path": "public/llms/store6/mutations/inspection.md",
-        "sha256": "3812610c8548bcaa0d97f0b488b2c3b961c30e10c16717fc15dec46eb99afe6b"
+        "sha256": "76f83a38d19a026e79b8ec881334cff875ad3eadbefa0692e468dbd31ea435f8"
       },
       {
         "path": "public/llms/store6/mutations/journal-storage.md",
@@ -148,7 +148,7 @@
       },
       {
         "path": "public/llms/store6/mutations/quickstart.md",
-        "sha256": "7c321896cc4cc0fe0cd4c8e0511a91deaaf527340dddf302e0023aea2a6ee0ca"
+        "sha256": "20bd75b6350e973065a5ea7711b3e8822614784a4be7333b9d5c9cecdb1e048a"
       },
       {
         "path": "public/llms/store6/mutations/server.md",

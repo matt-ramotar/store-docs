@@ -85,7 +85,7 @@ It can also configure these options:
 * Core Store options: `persistence`, `bookkeeper`, `telemetry`, `wallClock`,
   `freshnessValidator`, and `maxIdleKeys`, whose default is `128`.
 * Mutation options: `conflicts { }`, `journalStorage(...)`, and `clientId(...)`. By default the
-  journal generates and persists the client ID. Read
+  store adopts the client ID in its journal storage, or generates and persists one. Read
   [installation identity](https://store.mobilenativefoundation.org/docs/store6/stability#e-installation-identity) before you set it.
 
 There is no `overlay` option. The mutation engine installs the store's only projection layer. When

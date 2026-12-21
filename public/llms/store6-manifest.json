@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bundleId": "sha256:2919f1d12416520d09178c55588c494c22f3ed562d9dd34fd3c58222570b293e",
+  "bundleId": "sha256:9dda0730b646fba19d500d52079f67e0eb48b18c0f2da581741e61969a4e5c5f",
   "origin": "https://store.mobilenativefoundation.org",
   "sourceRevision": "232eb2c08664f907276442957b58d531ebe25e90",
   "verifiedArtifacts": [],
@@ -66,12 +66,12 @@
       "title": "API tiers and opt in annotations",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/api-tiers",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md",
-      "sha256": "cd03c3a53b30a5640177c2780e470acff8a147612a1f79b122017c94f7212b58",
+      "sha256": "539b0fa062e2f04e5530ffa8ce5d72a16e5cc3c14fc64e9677423f3015b5701c",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/api-tiers.mdx",
         "sourceRevision": null,
-        "sourceSha256": "bb9ac0fb8082446bbcc168e1484340c5d90c85a10cc84d0a81de755be1ede671",
+        "sourceSha256": "b7f51a25614619aef852daeab78a1689f8b652bb913f5da89489a1ed09ae19f3",
         "recordedAttribution": null
       }
     },
@@ -80,12 +80,12 @@
       "title": "Errors and failure handling",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/errors",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md",
-      "sha256": "bf3e129b987d19fefc1b9f2e0b627e2b5c171e1c8ce87b19806cb8355912dd86",
+      "sha256": "e8e758bc0d29a5e1c0f699a8426455892c92c491bb67a49c26d339e0544e88b7",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/errors.mdx",
         "sourceRevision": null,
-        "sourceSha256": "9eea49628956a68833fc68e2745d7e6be38ac298fb638b682a58212ab5dd3d18",
+        "sourceSha256": "f5ae13f959d3efeb19380c0af534e7fe433a26fbb018c618fa12bdddee6a075f",
         "recordedAttribution": null
       }
     },
@@ -108,12 +108,12 @@
       "title": "Memory, eviction, and store lifecycle",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/memory-and-lifecycle",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/memory-and-lifecycle.md",
-      "sha256": "ac42fdf3b80af55cc6fa6f7cc172e437937d566deb750e18aa92f506c0b048ef",
+      "sha256": "2562e8554eb004c2c1dbf698c9a3d87f29ce00bc34c4d3399e38da5b109ce667",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/memory-and-lifecycle.mdx",
         "sourceRevision": null,
-        "sourceSha256": "42b77a789a1949c2d986befe30eb0a9e386faf233cb9ffe8cdb1b777cabc929a",
+        "sourceSha256": "10c68e1a91436253ba4665123cc95fbcca499a5671db385e89f52abbef9da7e9",
         "recordedAttribution": null
       }
     },
@@ -248,12 +248,12 @@
       "title": "Testing with store6-testing",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/testing",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/testing.md",
-      "sha256": "76ef50c856efb8faec014160e9fdbd2927fe5dff3697523ac02afc134c1aa4e0",
+      "sha256": "fb98249a24ad4bc78ae0df616e647856db707c7c3e07777fbfe7a82ad585a0c4",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/testing.mdx",
         "sourceRevision": null,
-        "sourceSha256": "03500e05d957380ab7fe425f4f2a9a0c871586c1a5006139dd3c1e4f0e809c8f",
+        "sourceSha256": "7b58410b790e38768f0234596825393f392752195196522e4ffed6c5f5ced99b",
         "recordedAttribution": null
       }
     },
@@ -318,12 +318,12 @@
       "title": "Store 5 component to Store 6 map",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/migration/component-map",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/migration/component-map.md",
-      "sha256": "c7c837e8670cbd8f01a339676f77b0c39f12d7709323056aadb5b7fcc2b4b798",
+      "sha256": "a921e50b6ab248164915faa732b0837b5f11286ece2c7e90fd48e034f6cd27f6",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/migration/component-map.mdx",
         "sourceRevision": null,
-        "sourceSha256": "77063d91ab8ca2f582a19093fdadc8cdcf91c01540ebe867af39a02bb021f0eb",
+        "sourceSha256": "dd42dd044b377075470ff6527936da93b878ef920787b618abbbf78336789b7d",
         "recordedAttribution": null
       }
     },
@@ -430,12 +430,12 @@
       "title": "Inspection and observability",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/inspection",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md",
-      "sha256": "3812610c8548bcaa0d97f0b488b2c3b961c30e10c16717fc15dec46eb99afe6b",
+      "sha256": "76f83a38d19a026e79b8ec881334cff875ad3eadbefa0692e468dbd31ea435f8",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/inspection.mdx",
         "sourceRevision": null,
-        "sourceSha256": "db9b9234c37c3d97aad43fcd0d7459e236e4ef0bdfdc8b984cf375fca07ad7a3",
+        "sourceSha256": "18da297d6f6cbdaab46e24d41f9ae6a88538ec774d559d208bd1000a3fe5104d",
         "recordedAttribution": null
       }
     },
@@ -486,12 +486,12 @@
       "title": "Mutations quickstart",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/quickstart",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/quickstart.md",
-      "sha256": "7c321896cc4cc0fe0cd4c8e0511a91deaaf527340dddf302e0023aea2a6ee0ca",
+      "sha256": "20bd75b6350e973065a5ea7711b3e8822614784a4be7333b9d5c9cecdb1e048a",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/quickstart.mdx",
         "sourceRevision": null,
-        "sourceSha256": "7a345fb2dff29a4e3247952fe32da246eb8af8ec0390c8dd9d7fa612a6c78d6d",
+        "sourceSha256": "11ab897cd2a536c64a1b0abf1dd90514202d8f756b35469e56578da39d623e0f",
         "recordedAttribution": null
       }
     },

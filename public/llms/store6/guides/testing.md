@@ -177,7 +177,7 @@ class MyBookkeeperContractTest : BookkeeperContractKit() {
 }
 ```
 
-### Run the checks that aren't inherited
+### Run the checks without `@Test`
 
 Extending a kit doesn't run every check. Some checks are public functions without `@Test`, and each
 one needs a test in your class that calls it:

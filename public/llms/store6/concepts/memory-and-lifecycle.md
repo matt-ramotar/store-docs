@@ -64,7 +64,7 @@ This has two consequences:
 
 The defaults are an in memory source of truth and an in memory bookkeeper. Nothing is written to
 disk until you install `persistence(...)`. The default source of truth keeps one cell for each
-distinct key written, and the default bookkeeper keeps one record for each distinct key touched, for
+distinct key read or written, and the default bookkeeper keeps one record for each distinct key touched, for
 the lifetime of the store. `maxIdleKeys` doesn't bound either one. Install persistent
 implementations when the number of keys can grow without limit.
 

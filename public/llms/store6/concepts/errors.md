@@ -97,6 +97,8 @@ try {
   `StoreError.Missing`.
 * `Freshness.LocalOnly` found no local value.
 * The server reported a deletion (`StoreError.Missing`).
+* `FetcherResult.NotModified` or `FetchPlan.Skip` applied with no resident value
+  (`StoreError.Missing`).
 
 Calling any operation on a closed store fails with `IllegalStateException` and the message
 `Store is closed.`, not a `StoreError`. A closed store is a lifecycle bug in the caller, not a data

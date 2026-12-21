@@ -25,12 +25,12 @@ Source kind: site-authored; source path: content/docs/store6/mutations/inspectio
 
 Mutation inspection separates facts read from the journal from best effort signals:
 
-| Surface                                            | Lifetime                                                                                                       | Use                                                           |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `pending(key)`, `pendingWrites()`, `deadLetters()` | Truthful snapshots reconstructed from the journal. With durable journal storage, they survive process restart. | Reconciliation, recovery, and settlement decisions.           |
-| `events`                                           | Mutation lifecycle telemetry within the process, with no replay and a bounded buffer.                          | Logging, diagnostics, and live UI hints.                      |
-| `poisoned`                                         | Reports within the process that carry the exact throwable, with a replay window of 16.                         | Diagnose a projector that violated its contract.              |
-| `keyEvents`                                        | Core writer notifications within the process, with no replay and a bounded buffer.                             | Observe delegated Store writes, invalidations, and deletions. |
+| Surface                                            | Lifetime                                                                                                       | Use                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `pending(key)`, `pendingWrites()`, `deadLetters()` | Truthful snapshots reconstructed from the journal. With durable journal storage, they survive process restart. | Reconciliation, recovery, and settlement decisions.                   |
+| `events`                                           | Mutation lifecycle telemetry within the process, with no replay and a bounded buffer.                          | Logging, diagnostics, and live UI hints.                              |
+| `poisoned`                                         | Reports within the process that carry the exact throwable, with a replay window of 16.                         | Diagnose a projector or `stales` function that violated its contract. |
+| `keyEvents`                                        | Core writer notifications within the process, with no replay and a bounded buffer.                             | Observe delegated Store writes, invalidations, and deletions.         |
 
 The default in memory journal does not survive process death. Install durable storage before
 depending on inspection after restart. See [Journal storage](https://store.mobilenativefoundation.org/llms/store6/mutations/journal-storage.md).
@@ -102,7 +102,7 @@ pending inspection nor dead letters.
 | ------------- | ---------------------------------------------------------------------------------------------- |
 | `IDENTITY`    | The key resolver returned `null`, threw, or returned a mismatched identity pair.               |
 | `CODEC`       | Stored argument or value bytes could not be decoded, or the stored mutator is not registered.  |
-| `PROJECTION`  | A registered projection function threw before transport.                                       |
+| `PROJECTION`  | A registered projector or `stales` function threw before transport.                            |
 | `PROTOCOL`    | The backend violated the acknowledgement, alias, or retirement checkpoint protocol.            |
 | `CONFLICT`    | A precondition conflict ended the intent because policy threw or the repeat bound was reached. |
 | `TRANSPORT`   | `MutationServer.push` or `MutationServer.retire` threw a non cancellation failure.             |

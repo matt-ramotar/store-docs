@@ -55,8 +55,9 @@ Marks API that is **stable but easy to misuse**. This is not a stability warning
 won't change. By opting in, you state that you uphold the documented contract of the marked
 declaration. The compiler says:
 
-> This is a delicate Store API. Read the contract documentation of the declaration before opting
-> in. Implementations must uphold every documented semantic.
+```text
+This is a delicate Store API. Read the contract documentation of the declaration before opting in; implementations must uphold every documented semantic.
+```
 
 The main case is implementing `Store` directly instead of building one with the `store { }` DSL:
 

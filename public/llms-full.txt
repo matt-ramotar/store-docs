@@ -387,8 +387,9 @@ Marks API that is **stable but easy to misuse**. This is not a stability warning
 won't change. By opting in, you state that you uphold the documented contract of the marked
 declaration. The compiler says:
 
-> This is a delicate Store API. Read the contract documentation of the declaration before opting
-> in. Implementations must uphold every documented semantic.
+```text
+This is a delicate Store API. Read the contract documentation of the declaration before opting in; implementations must uphold every documented semantic.
+```
 
 The main case is implementing `Store` directly instead of building one with the `store { }` DSL:
 
@@ -571,6 +572,8 @@ try {
   `StoreError.Missing`.
 * `Freshness.LocalOnly` found no local value.
 * The server reported a deletion (`StoreError.Missing`).
+* `FetcherResult.NotModified` or `FetchPlan.Skip` applied with no resident value
+  (`StoreError.Missing`).
 
 Calling any operation on a closed store fails with `IllegalStateException` and the message
 `Store is closed.`, not a `StoreError`. A closed store is a lifecycle bug in the caller, not a data
@@ -920,7 +923,7 @@ This has two consequences:
 
 The defaults are an in memory source of truth and an in memory bookkeeper. Nothing is written to
 disk until you install `persistence(...)`. The default source of truth keeps one cell for each
-distinct key written, and the default bookkeeper keeps one record for each distinct key touched, for
+distinct key read or written, and the default bookkeeper keeps one record for each distinct key touched, for
 the lifetime of the store. `maxIdleKeys` doesn't bound either one. Install persistent
 implementations when the number of keys can grow without limit.
 
@@ -2769,7 +2772,7 @@ class MyBookkeeperContractTest : BookkeeperContractKit() {
 }
 ```
 
-### Run the checks that aren't inherited
+### Run the checks without `@Test`
 
 Extending a kit doesn't run every check. Some checks are public functions without `@Test`, and each
 one needs a test in your class that calls it:
@@ -3522,9 +3525,9 @@ behavior.
 >
 > The `org.mobilenativefoundation.store6.core.seam` package is a freeze candidate and is not frozen.
 > To implement its fetcher, persistence, bookkeeping, clock, telemetry, or overlay seams, you opt in
-> to the experimental API. `FetcherResult`, which `fetcherOfResult` returns, needs the same opt in.
-> The mutation rows are in the
-> separate experimental `store6-mutations` artifact, where every public symbol is experimental.
+> to the experimental API. `FetcherResult`, which the `fetcherOfResult` lambda returns, needs the same
+> opt in. The mutation rows are in the separate experimental `store6-mutations` artifact, where every
+> public symbol is experimental.
 
 | Store 5 component             | Store 6 replacement                                                                                                                                                                                         | Learn it here                                                                                                                                                                                                                                     |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -5027,12 +5030,12 @@ Source kind: site-authored; source path: content/docs/store6/mutations/inspectio
 
 Mutation inspection separates facts read from the journal from best effort signals:
 
-| Surface                                            | Lifetime                                                                                                       | Use                                                           |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `pending(key)`, `pendingWrites()`, `deadLetters()` | Truthful snapshots reconstructed from the journal. With durable journal storage, they survive process restart. | Reconciliation, recovery, and settlement decisions.           |
-| `events`                                           | Mutation lifecycle telemetry within the process, with no replay and a bounded buffer.                          | Logging, diagnostics, and live UI hints.                      |
-| `poisoned`                                         | Reports within the process that carry the exact throwable, with a replay window of 16.                         | Diagnose a projector that violated its contract.              |
-| `keyEvents`                                        | Core writer notifications within the process, with no replay and a bounded buffer.                             | Observe delegated Store writes, invalidations, and deletions. |
+| Surface                                            | Lifetime                                                                                                       | Use                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `pending(key)`, `pendingWrites()`, `deadLetters()` | Truthful snapshots reconstructed from the journal. With durable journal storage, they survive process restart. | Reconciliation, recovery, and settlement decisions.                   |
+| `events`                                           | Mutation lifecycle telemetry within the process, with no replay and a bounded buffer.                          | Logging, diagnostics, and live UI hints.                              |
+| `poisoned`                                         | Reports within the process that carry the exact throwable, with a replay window of 16.                         | Diagnose a projector or `stales` function that violated its contract. |
+| `keyEvents`                                        | Core writer notifications within the process, with no replay and a bounded buffer.                             | Observe delegated Store writes, invalidations, and deletions.         |
 
 The default in memory journal does not survive process death. Install durable storage before
 depending on inspection after restart. See [Journal storage](https://store.mobilenativefoundation.org/llms/store6/mutations/journal-storage.md).
@@ -5104,7 +5107,7 @@ pending inspection nor dead letters.
 | ------------- | ---------------------------------------------------------------------------------------------- |
 | `IDENTITY`    | The key resolver returned `null`, threw, or returned a mismatched identity pair.               |
 | `CODEC`       | Stored argument or value bytes could not be decoded, or the stored mutator is not registered.  |
-| `PROJECTION`  | A registered projection function threw before transport.                                       |
+| `PROJECTION`  | A registered projector or `stales` function threw before transport.                            |
 | `PROTOCOL`    | The backend violated the acknowledgement, alias, or retirement checkpoint protocol.            |
 | `CONFLICT`    | A precondition conflict ended the intent because policy threw or the repeat bound was reached. |
 | `TRANSPORT`   | `MutationServer.push` or `MutationServer.retire` threw a non cancellation failure.             |
@@ -5852,7 +5855,7 @@ It can also configure these options:
 * Core Store options: `persistence`, `bookkeeper`, `telemetry`, `wallClock`,
   `freshnessValidator`, and `maxIdleKeys`, whose default is `128`.
 * Mutation options: `conflicts { }`, `journalStorage(...)`, and `clientId(...)`. By default the
-  journal generates and persists the client ID. Read
+  store adopts the client ID in its journal storage, or generates and persists one. Read
   [installation identity](https://store.mobilenativefoundation.org/docs/store6/stability#e-installation-identity) before you set it.
 
 There is no `overlay` option. The mutation engine installs the store's only projection layer. When
