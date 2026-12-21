@@ -106,7 +106,7 @@ test("B5 docs home is the two-track Store 6 and Store 5 router", () => {
   assert.equal([...document.body.matchAll(/<Callout\b/g)].length, 1);
   assert.match(
     document.body,
-    /<Callout type="(?:Info|Note|Tip)">\s*Store 6 is in development targeting 6\.0\.0-alpha01\. Nothing is published yet\. The `store6-core` API is not frozen until the beta01 freeze candidate\.\s*<\/Callout>/,
+    /<Callout type="(?:Info|Note|Tip)">\s*Store 6\.0\.0-alpha01 is on Maven Central\. The `store6-core` API is not frozen until the beta01 freeze candidate\.\s*<\/Callout>/,
   );
   assert.deepEqual(markdownAndHtmlTargets(document.body), expectedLinks);
   for (const target of expectedLinks) assertLocalTargetExists(target, "content/docs/index.mdx");

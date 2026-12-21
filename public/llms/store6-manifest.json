@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bundleId": "sha256:90c9c6948ccf2bbfa01d254d0b12cd130ef3856bc8008d887212161774ad5f64",
+  "bundleId": "sha256:978805ddbb84dce5cb680ae9a9610af1cc56391303e691e033d375b1ec0f3fec",
   "origin": "https://store.mobilenativefoundation.org",
   "sourceRevision": "232eb2c08664f907276442957b58d531ebe25e90",
   "verifiedArtifacts": [],
@@ -66,12 +66,12 @@
       "title": "API tiers and opt-in annotations",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/api-tiers",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md",
-      "sha256": "5b51a42ffec1793434d132a0162cacec85c52ea20ea2b9075c7a680acc9d9ecd",
+      "sha256": "7342e39f19c0f802136e72c4822df89880c702999cd5e57578ad19e7ef9ec1b7",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/api-tiers.mdx",
         "sourceRevision": null,
-        "sourceSha256": "d49a7212f78b372a01fbbeee2b2de1dd302409af15ec06da3d06a137730b661c",
+        "sourceSha256": "0ea75289c9f67539904f16b838eac344c8db6c2628f4a9a8e28358b5fff2a0b3",
         "recordedAttribution": "Last verified: 2026-08-12 · main @ 539614c0, pre-6.0.0-alpha01"
       }
     },
@@ -178,12 +178,12 @@
       "title": "Extending Store through the seam",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/extending",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/extending.md",
-      "sha256": "4dd605600e8e93a5eac43c21c71431b37c6cd7f8a30a7bcfed5f26e742cb3af3",
+      "sha256": "b73ba31fd171d0658f179c478cadb851e3edba8b914389355e86e053f2ebabab",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/extending.mdx",
         "sourceRevision": null,
-        "sourceSha256": "45e17c464dfb093bf0d02bb6d559679dd4337927ee85114d66d75b3478946708",
+        "sourceSha256": "70f7fe4a03a2be3b0e80f40b699a03acd4852aa4f4264afa734df1cee146d34e",
         "recordedAttribution": "Last verified: 2026-08-12 · main @ 539614c0, pre-6.0.0-alpha01"
       }
     },
@@ -486,12 +486,12 @@
       "title": "Mutations quickstart",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/quickstart",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/quickstart.md",
-      "sha256": "d22c049cc75263edd63119f62dfd814cca0cd3f4a614dcb5956b6015973ff596",
+      "sha256": "99c4bdbf2e37de85dc4cb56cc461ded5f428c4d917b348129c79ddf49533434e",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/quickstart.mdx",
         "sourceRevision": null,
-        "sourceSha256": "8ecc28b11a40276bd3176df7ed193b4cbb84e7d448fe9d0e90261b69aa4dfb8a",
+        "sourceSha256": "6b071a84800e2535a7340d3c71aac11898d23b6262cbd036416cda3fe8f9d551",
         "recordedAttribution": "Last verified: 2026-08-12 · main @ 539614c0, pre-6.0.0-alpha01"
       }
     },
@@ -542,12 +542,12 @@
       "title": "Paging: androidx PagingSource and RemoteMediator",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/paging",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/paging.md",
-      "sha256": "7abcaad5010a1b9fe9108c6eac20a08cf370ba15145ca8a369fe28182380cd9d",
+      "sha256": "08aafa2ad05fb2c43c1d6edaf27069bf0f74c4826656bdb95625a56a8d837627",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/paging.mdx",
         "sourceRevision": null,
-        "sourceSha256": "c0779c5282ca860aae964f0c4c07d4d5c4f0ec72bc4836b8a785eb11e003f7da",
+        "sourceSha256": "4f5708aec4f1c9b7fb4f31cc2446636fcb7b50f44aab765045008ae8a7dccfda",
         "recordedAttribution": "Last verified: 2026-08-16 · main @ 5a8c956b, pre-6.0.0-alpha01"
       }
     },

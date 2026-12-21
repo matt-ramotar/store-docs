@@ -118,13 +118,13 @@
     {
       "id": "docs/001",
       "page": "/docs",
-      "claim": "store5.* and store6.* coordinates live side by side for the whole 6.x major; you can depend on both in one build and migrate a screen at a time, with no flag day.",
+      "claim": "Store 5 and Store 6 artifacts live side by side for the whole 6.x major; you can depend on both in one build and migrate one screen at a time.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 106,
             "end": 106
@@ -135,16 +135,16 @@
     {
       "id": "docs/002",
       "page": "/docs",
-      "claim": "store6-store5-interop is supported for all of 6.x, and the 5-to-6 and 4-to-6 migration guides are launch gates for 6.0.0 that block GA.",
+      "claim": "store5-interop is supported for all of 6.x, and the 5-to-6 and 4-to-6 migration guides ship with 6.0.0.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 109,
-            "end": 109
+            "start": 110,
+            "end": 110
           }
         }
       ]
@@ -152,16 +152,16 @@
     {
       "id": "docs/003",
       "page": "/docs",
-      "claim": "Store 6 is in development targeting 6.0.0-alpha01 and nothing is published yet.",
+      "claim": "Store 6 is at 6.0.0-alpha01 and its artifacts are on Maven Central.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": "README.md",
-          "sha256": "a2bfca3f054fda6bd5d9361c9d714342cf1b7e224652abf7eeac0ea80fe60b4c",
+          "sha256": "630d806e28ca2e08fa956ffdb0bae91f2be36a12e6c9b7b8c0faa9603e4abd55",
           "lines": {
-            "start": 15,
-            "end": 15
+            "start": 21,
+            "end": 21
           }
         }
       ]
@@ -192,10 +192,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 52,
-            "end": 52
+            "start": 45,
+            "end": 45
           }
         }
       ]
@@ -262,7 +262,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 270,
             "end": 271
@@ -364,7 +364,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 266,
             "end": 267
@@ -451,7 +451,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 274,
             "end": 275
@@ -519,7 +519,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 222,
             "end": 223
@@ -570,7 +570,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 226,
             "end": 227
@@ -621,7 +621,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 206,
             "end": 207
@@ -666,16 +666,16 @@
     {
       "id": "release-notes/overview/002",
       "page": "/release-notes/overview",
-      "claim": "Store 6 release policy: each alpha closes at least one community issue with a link to the named conformance test that resolves it — a test, not a changelog line — which shapes any future release-note content at this path.",
+      "claim": "Store 6 release policy: each alpha closes at least one community issue, and its release notes link the conformance test that resolves it, which shapes any future release-note content at this path.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 98,
-            "end": 98
+            "start": 99,
+            "end": 100
           }
         }
       ]
@@ -683,16 +683,16 @@
     {
       "id": "release-notes/overview/003",
       "page": "/release-notes/overview",
-      "claim": "The conformance suite under store6-core/src/commonTest is public documentation of what is guaranteed; release notes link the named tests.",
+      "claim": "The conformance suite under core/src/commonTest documents what is guaranteed: the promised behaviors are named tests you can read.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 129,
-            "end": 129
+            "start": 125,
+            "end": 128
           }
         }
       ]
@@ -706,7 +706,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ade687aedc2018cb27c3551545a97f0af1c5ae1811a7042e0df0a8872fca4d04",
+          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
           "lines": {
             "start": 210,
             "end": 211
@@ -922,10 +922,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 52,
-            "end": 52
+            "start": 45,
+            "end": 45
           }
         }
       ]
@@ -950,23 +950,6 @@
     {
       "id": "docs/store6/overview/008",
       "page": "/docs/store6/overview",
-      "claim": "Store 6 is in development targeting 6.0.0-alpha01 and nothing is published yet.",
-      "verdict": "CONFIRMED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "README.md",
-          "sha256": "a2bfca3f054fda6bd5d9361c9d714342cf1b7e224652abf7eeac0ea80fe60b4c",
-          "lines": {
-            "start": 15,
-            "end": 15
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/overview/009",
-      "page": "/docs/store6/overview",
       "claim": "store6-devtools and store6-devtools-inspector are Experimental artifacts targeting alpha02.",
       "verdict": "CONFIRMED",
       "anchors": [
@@ -982,35 +965,35 @@
       ]
     },
     {
-      "id": "docs/store6/overview/010",
+      "id": "docs/store6/overview/009",
       "page": "/docs/store6/overview",
       "claim": "store6-devtools uses Store 6's full 12-target convention: Android, JVM, iosArm64, iosSimulatorArm64, iosX64, macosArm64, watchosArm64, tvosArm64, JS, WasmJS, linuxX64, and mingwX64.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/README.md",
-          "sha256": "a1c7f518e4cf93e0bfd8333394e4cb11e41820bb512e53ec4bcf1d1307dcb4ab",
+          "path": "devtools/README.md",
+          "sha256": "220e6bb83b040a01864e0da70179ac41850a24c38a7d86474eca4049d275ec98",
           "lines": {
-            "start": 46,
-            "end": 48
+            "start": 50,
+            "end": 52
           }
         }
       ]
     },
     {
-      "id": "docs/store6/overview/011",
+      "id": "docs/store6/overview/010",
       "page": "/docs/store6/overview",
       "claim": "store6-devtools-inspector publishes exactly eight targets: Android, JVM, iosArm64, iosSimulatorArm64, iosX64, macosArm64, JS, and WasmJS.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools-inspector/README.md",
-          "sha256": "2983cefc3f3db79026881c283801048638e8282e5dff7be4240be00192febbe5",
+          "path": "devtools-inspector/README.md",
+          "sha256": "2c28a2b018bdddbf98b5caddadcefe83cec19d3fc1050ea4dcaca4c9ccbe305e",
           "lines": {
-            "start": 53,
-            "end": 56
+            "start": 57,
+            "end": 58
           }
         }
       ]
@@ -1035,16 +1018,16 @@
     {
       "id": "docs/store6/quickstart/002",
       "page": "/docs/store6/quickstart",
-      "claim": "CI compiles and executes the exact quickstart program on every pull request via ./gradlew :store6-quickstart:run.",
+      "claim": "CI compiles and executes the exact quickstart program on every pull request via ./gradlew :quickstart:run.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": ".github/workflows/store6.yml",
-          "sha256": "9aa6f3b3e88bf65424f8d10a9366e92701fb586108af5425cc90d5edca6a4bb5",
+          "sha256": "14993352ec45b1240d3527a69c586c316df585d0a6bef7a786de1a08e69df23a",
           "lines": {
-            "start": 105,
-            "end": 106
+            "start": 122,
+            "end": 123
           }
         }
       ]
@@ -1092,10 +1075,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 189,
-            "end": 189
+            "start": 220,
+            "end": 220
           }
         }
       ]
@@ -1109,10 +1092,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/quickstart.md",
-          "sha256": "4136cae0a004aa8b63f057b81ded11c405504d1191445837019fa2399cf63ed4",
+          "sha256": "43b035a742be1fe354c791487c67b687bf063ccecfe1aa79e17e7c03357cac9e",
           "lines": {
-            "start": 179,
-            "end": 181
+            "start": 276,
+            "end": 277
           }
         }
       ]
@@ -1125,20 +1108,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -1155,16 +1138,16 @@
     {
       "id": "docs/store6/quickstart/008",
       "page": "/docs/store6/quickstart",
-      "claim": "The quickstart deliberately does not promise convergence for a collector already active across an acknowledgement; only a stream opened after the acknowledgement is promised to see the echo.",
+      "claim": "After an acknowledgement, the server echo becomes the committed value; an active collector that observes proven source adoption stops applying the acknowledged optimistic head, and later queued writes remain projected over the echo.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "docs/store6/quickstart.md",
-          "sha256": "4136cae0a004aa8b63f057b81ded11c405504d1191445837019fa2399cf63ed4",
+          "sha256": "43b035a742be1fe354c791487c67b687bf063ccecfe1aa79e17e7c03357cac9e",
           "lines": {
-            "start": 171,
-            "end": 175
+            "start": 267,
+            "end": 272
           }
         }
       ]
@@ -1195,10 +1178,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 39,
-            "end": 44
+            "start": 36,
+            "end": 41
           }
         }
       ]
@@ -1246,10 +1229,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 99,
-            "end": 100
+            "start": 96,
+            "end": 97
           }
         }
       ]
@@ -1257,16 +1240,16 @@
     {
       "id": "docs/store6/important-defaults/006",
       "page": "/docs/store6/important-defaults",
-      "claim": "Zero configuration and explicit expert configuration are byte-identical in behavior, with the equivalence asserted over persistence, bookkeeper, freshness validator, and idle cap — not telemetry or overlay.",
+      "claim": "Zero configuration and explicit expert configuration are identical in behavior, with the equivalence covering persistence, bookkeeper, freshness validator, and idle cap, not telemetry or overlay.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 10,
-            "end": 10
+            "start": 7,
+            "end": 7
           }
         }
       ]
@@ -1291,25 +1274,25 @@
     {
       "id": "docs/store6/important-defaults/008",
       "page": "/docs/store6/important-defaults",
-      "claim": "The source-of-truth reader self-heal delay and the reader-grace window are internal constants that are not contractual, and the page deliberately does not pin their values.",
+      "claim": "The source-of-truth reader self-heal delay is internal and not part of the contract, and the reader-grace window length is an internal constant.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 45,
-            "end": 47
+            "start": 42,
+            "end": 44
           }
         },
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 111,
-            "end": 113
+            "start": 108,
+            "end": 110
           }
         }
       ]
@@ -1408,10 +1391,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 189,
-            "end": 189
+            "start": 220,
+            "end": 220
           }
         }
       ]
@@ -1578,10 +1561,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 39,
-            "end": 44
+            "start": 36,
+            "end": 41
           }
         }
       ]
@@ -1629,10 +1612,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/key-design.md",
-          "sha256": "a76685013f143b8d7d9648cdb7b7a7442c92472c0f7dc385aa3ecdf2eb5f99e5",
+          "sha256": "3db7633e0ea21621750755c986335dbda3c494bca8c8b8cc167508323203b6bc",
           "lines": {
-            "start": 26,
-            "end": 26
+            "start": 25,
+            "end": 25
           }
         }
       ]
@@ -1646,10 +1629,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/key-design.md",
-          "sha256": "a76685013f143b8d7d9648cdb7b7a7442c92472c0f7dc385aa3ecdf2eb5f99e5",
+          "sha256": "3db7633e0ea21621750755c986335dbda3c494bca8c8b8cc167508323203b6bc",
           "lines": {
-            "start": 75,
-            "end": 75
+            "start": 74,
+            "end": 74
           }
         }
       ]
@@ -1748,10 +1731,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/invalidate-vs-clear.md",
-          "sha256": "12da7ca244fb6e0c0172afd3ad4808594da30382c217e50bb97b85d0505d69f1",
+          "sha256": "b00d87de0695750953068c209c050ea5f3879b8edfbc2b84c113cc7348f9cf01",
           "lines": {
-            "start": 74,
-            "end": 74
+            "start": 76,
+            "end": 76
           }
         }
       ]
@@ -1765,7 +1748,7 @@
         {
           "repository": "store6",
           "path": "docs/store6/invalidate-vs-clear.md",
-          "sha256": "12da7ca244fb6e0c0172afd3ad4808594da30382c217e50bb97b85d0505d69f1",
+          "sha256": "b00d87de0695750953068c209c050ea5f3879b8edfbc2b84c113cc7348f9cf01",
           "lines": {
             "start": 147,
             "end": 147
@@ -1884,10 +1867,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 39,
-            "end": 44
+            "start": 36,
+            "end": 41
           }
         }
       ]
@@ -2003,10 +1986,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 73,
-            "end": 80
+            "start": 70,
+            "end": 77
           }
         }
       ]
@@ -2014,16 +1997,16 @@
     {
       "id": "docs/store6/concepts/memory-and-lifecycle/006",
       "page": "/docs/store6/concepts/memory-and-lifecycle",
-      "claim": "Reader grace resumes the existing pipeline on a quick re-subscribe instead of a fresh Loading frame, and the window's millisecond value is an internal, non-contractual constant deliberately unpinned by the docs",
+      "claim": "Reader grace resumes the existing pipeline on a quick re-subscribe instead of a fresh Loading frame, and the window's length is an internal constant.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 111,
-            "end": 113
+            "start": 108,
+            "end": 110
           }
         }
       ]
@@ -2133,16 +2116,25 @@
     {
       "id": "docs/store6/concepts/api-tiers/006",
       "page": "/docs/store6/concepts/api-tiers",
-      "claim": "The seam package (13 files) is a freeze candidate, not frozen; Overlay and StoreWriteHandle freeze only once the ack-path atomicity work and its test matrix are green, else they ship experimental outside the frozen tier at beta01, and CI enforces the 13-file list on every PR",
+      "claim": "The seam package (15 files, an inventory CI checks on every pull request) is a freeze candidate, not frozen; Overlay and StoreWriteHandle freeze only after the acknowledgement-path atomicity work is complete, else they ship experimental outside the frozen tier at beta01 while the rest of core freezes.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 57,
-            "end": 57
+            "start": 62,
+            "end": 69
+          }
+        },
+        {
+          "repository": "store6",
+          "path": ".github/workflows/store6.yml",
+          "sha256": "14993352ec45b1240d3527a69c586c316df585d0a6bef7a786de1a08e69df23a",
+          "lines": {
+            "start": 347,
+            "end": 371
           }
         }
       ]
@@ -2292,10 +2284,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 39,
-            "end": 44
+            "start": 36,
+            "end": 41
           }
         }
       ]
@@ -2410,11 +2402,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-room/README.md",
-          "sha256": "5183db2e0515d8e4d177834ddb30fd3fadb9e9c108c2c679e885f624fa582d03",
+          "path": "room/README.md",
+          "sha256": "d3b141018e905a14f2743734ebbdaa1f9e9ddecf090d58ccec0abef9fe3eb378",
           "lines": {
-            "start": 184,
-            "end": 198
+            "start": 165,
+            "end": 178
           }
         }
       ]
@@ -2461,11 +2453,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-room/README.md",
-          "sha256": "5183db2e0515d8e4d177834ddb30fd3fadb9e9c108c2c679e885f624fa582d03",
+          "path": "room/README.md",
+          "sha256": "d3b141018e905a14f2743734ebbdaa1f9e9ddecf090d58ccec0abef9fe3eb378",
           "lines": {
-            "start": 52,
-            "end": 74
+            "start": 53,
+            "end": 75
           }
         }
       ]
@@ -2495,8 +2487,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-room/README.md",
-          "sha256": "5183db2e0515d8e4d177834ddb30fd3fadb9e9c108c2c679e885f624fa582d03",
+          "path": "room/README.md",
+          "sha256": "d3b141018e905a14f2743734ebbdaa1f9e9ddecf090d58ccec0abef9fe3eb378",
           "lines": {
             "start": 127,
             "end": 147
@@ -2541,16 +2533,16 @@
     {
       "id": "docs/store6/room/006",
       "page": "/docs/store6/room",
-      "claim": "store6-room targets Room 3.0.0 with Kotlin 2.3.20 and androidx.sqlite 2.7.0, ships 8 of core's 12 targets, and never supported Room 2.x",
+      "claim": "store6-room targets Room 3.0.0 with Kotlin 2.3.20 and androidx.sqlite 2.7.0, ships 8 of core's 12 targets, and does not support Room 2.x.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-room/README.md",
-          "sha256": "5183db2e0515d8e4d177834ddb30fd3fadb9e9c108c2c679e885f624fa582d03",
+          "path": "room/README.md",
+          "sha256": "d3b141018e905a14f2743734ebbdaa1f9e9ddecf090d58ccec0abef9fe3eb378",
           "lines": {
-            "start": 177,
-            "end": 210
+            "start": 164,
+            "end": 187
           }
         }
       ]
@@ -2580,8 +2572,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
+          "path": "sqldelight/README.md",
+          "sha256": "5b64bb23e073fe41592a48094962664e4fc7ac788abba5b082a4ae82760df726",
           "lines": {
             "start": 3,
             "end": 59
@@ -2597,8 +2589,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
+          "path": "sqldelight/README.md",
+          "sha256": "5b64bb23e073fe41592a48094962664e4fc7ac788abba5b082a4ae82760df726",
           "lines": {
             "start": 81,
             "end": 85
@@ -2614,8 +2606,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
+          "path": "sqldelight/README.md",
+          "sha256": "5b64bb23e073fe41592a48094962664e4fc7ac788abba5b082a4ae82760df726",
           "lines": {
             "start": 87,
             "end": 87
@@ -2631,8 +2623,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
+          "path": "sqldelight/README.md",
+          "sha256": "5b64bb23e073fe41592a48094962664e4fc7ac788abba5b082a4ae82760df726",
           "lines": {
             "start": 100,
             "end": 104
@@ -2648,34 +2640,17 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
+          "path": "sqldelight/README.md",
+          "sha256": "5b64bb23e073fe41592a48094962664e4fc7ac788abba5b082a4ae82760df726",
           "lines": {
             "start": 110,
-            "end": 117
+            "end": 119
           }
         }
       ]
     },
     {
       "id": "docs/store6/sqldelight/006",
-      "page": "/docs/store6/sqldelight",
-      "claim": "The measured walkthrough total was 62.72 s on the documented machine, with method and environment stated",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
-          "lines": {
-            "start": 119,
-            "end": 131
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/sqldelight/007",
       "page": "/docs/store6/sqldelight",
       "claim": "The page is already sync-owned: the lock maps sqldelight/README.md to content/docs/store6/sqldelight.mdx",
       "verdict": "UNSAMPLED",
@@ -2699,8 +2674,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-compose/README.md",
-          "sha256": "1a8f0ee674ba200fe0ace9a6ac571608e9c13eee34d0f497711299429f659e28",
+          "path": "compose/README.md",
+          "sha256": "b57c73fb4c00414aee2f8db3188ff3aad7d95812998d40467c7b5a4fbeb0a7ec",
           "lines": {
             "start": 8,
             "end": 9
@@ -2716,11 +2691,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-compose/README.md",
-          "sha256": "1a8f0ee674ba200fe0ace9a6ac571608e9c13eee34d0f497711299429f659e28",
+          "path": "compose/README.md",
+          "sha256": "b57c73fb4c00414aee2f8db3188ff3aad7d95812998d40467c7b5a4fbeb0a7ec",
           "lines": {
-            "start": 17,
-            "end": 27
+            "start": 19,
+            "end": 23
           }
         }
       ]
@@ -2745,16 +2720,16 @@
     {
       "id": "docs/store6/compose/004",
       "page": "/docs/store6/compose",
-      "claim": "CI verifies the exact stability-conf snippet against a tiered probe of core public types on every PR; with it every probed core type resolves stable",
+      "claim": "With the shipped stability-configuration snippet applied, StoreResult, Freshness, StoreKey, StoreMeta, StoreError, and the generic StoreResult.Data<V> resolve as stable; without it they resolve as unstable.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-compose/README.md",
-          "sha256": "1a8f0ee674ba200fe0ace9a6ac571608e9c13eee34d0f497711299429f659e28",
+          "path": "compose/README.md",
+          "sha256": "b57c73fb4c00414aee2f8db3188ff3aad7d95812998d40467c7b5a4fbeb0a7ec",
           "lines": {
-            "start": 47,
-            "end": 50
+            "start": 43,
+            "end": 45
           }
         }
       ]
@@ -2762,16 +2737,16 @@
     {
       "id": "docs/store6/compose/005",
       "page": "/docs/store6/compose",
-      "claim": "composeCompiler.stabilityConfigurationFiles is not a declared Gradle task input and stability reports are undeclared outputs; the module's build scripts compensate and consumers running report-based checks should do the same",
+      "claim": "composeCompiler.stabilityConfigurationFiles is not a declared Gradle task input and stability reports are undeclared outputs, so consumers whose checks read those reports should declare the file as an input and opt the compilation out of the build cache.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-compose/README.md",
-          "sha256": "1a8f0ee674ba200fe0ace9a6ac571608e9c13eee34d0f497711299429f659e28",
+          "path": "compose/README.md",
+          "sha256": "b57c73fb4c00414aee2f8db3188ff3aad7d95812998d40467c7b5a4fbeb0a7ec",
           "lines": {
-            "start": 52,
-            "end": 56
+            "start": 47,
+            "end": 50
           }
         }
       ]
@@ -2784,10 +2759,10 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-compose/README.md",
-          "sha256": "1a8f0ee674ba200fe0ace9a6ac571608e9c13eee34d0f497711299429f659e28",
+          "path": "compose/README.md",
+          "sha256": "b57c73fb4c00414aee2f8db3188ff3aad7d95812998d40467c7b5a4fbeb0a7ec",
           "lines": {
-            "start": 11,
+            "start": 12,
             "end": 13
           }
         }
@@ -2922,11 +2897,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-paging-androidx/build.gradle.kts",
-          "sha256": "282a7f6e92d18a0bef6c636cbf8003e47d34e601e6f78bed9938cdd2b3cc007b",
+          "path": "paging-androidx/build.gradle.kts",
+          "sha256": "0bf3fdb69a2f96e1f247773f8a2b27f8b4711552994b207a9b9c80472fdadaaa",
           "lines": {
-            "start": 22,
-            "end": 42
+            "start": 8,
+            "end": 23
           }
         }
       ]
@@ -2934,16 +2909,16 @@
     {
       "id": "docs/store6/paging/007",
       "page": "/docs/store6/paging",
-      "claim": "store6-paging-androidx is promised and joins the Store 6 line in the first release it is green for.",
+      "claim": "store6-paging-androidx ships in 6.0.0-alpha01 as an experimental artifact.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 70,
-            "end": 71
+            "start": 48,
+            "end": 48
           }
         }
       ]
@@ -2956,10 +2931,10 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-realtime/README.md",
-          "sha256": "fc11c5161863577b414ccdfcd13f74853f040cfd277d6c0678a5254be8724b80",
+          "path": "realtime/README.md",
+          "sha256": "b8e2f4a058889aaa2a7defad79e17b36d59188d127919ca1ce7315a40eb970ce",
           "lines": {
-            "start": 3,
+            "start": 4,
             "end": 5
           }
         },
@@ -2991,11 +2966,11 @@
         },
         {
           "repository": "store6",
-          "path": "store6-realtime/README.md",
-          "sha256": "fc11c5161863577b414ccdfcd13f74853f040cfd277d6c0678a5254be8724b80",
+          "path": "realtime/README.md",
+          "sha256": "b8e2f4a058889aaa2a7defad79e17b36d59188d127919ca1ce7315a40eb970ce",
           "lines": {
-            "start": 33,
-            "end": 44
+            "start": 45,
+            "end": 57
           }
         }
       ]
@@ -3003,16 +2978,16 @@
     {
       "id": "docs/store6/realtime/003",
       "page": "/docs/store6/realtime",
-      "claim": "The message vocabulary is Upsert, Unchanged, Changed, ChangedNamespace, ChangedAll, and Deleted; adopting bindings commit Upsert through StoreWriteHandle.apply then confirmFresh, while invalidating bindings map Upsert to Store.invalidate and ignore Unchanged.",
+      "claim": "The message vocabulary is Upsert, Unchanged, Changed, ChangedNamespace, ChangedAll, and Deleted; adopting bindings commit Upsert through StoreWriteHandle.captureFreshness then applyAcknowledgement, while invalidating bindings map Upsert to Store.invalidate and ignore Unchanged.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-realtime/README.md",
-          "sha256": "fc11c5161863577b414ccdfcd13f74853f040cfd277d6c0678a5254be8724b80",
+          "path": "realtime/README.md",
+          "sha256": "b8e2f4a058889aaa2a7defad79e17b36d59188d127919ca1ce7315a40eb970ce",
           "lines": {
-            "start": 51,
-            "end": 58
+            "start": 64,
+            "end": 70
           }
         },
         {
@@ -3034,11 +3009,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-realtime/README.md",
-          "sha256": "fc11c5161863577b414ccdfcd13f74853f040cfd277d6c0678a5254be8724b80",
+          "path": "realtime/README.md",
+          "sha256": "b8e2f4a058889aaa2a7defad79e17b36d59188d127919ca1ce7315a40eb970ce",
           "lines": {
-            "start": 27,
-            "end": 29
+            "start": 39,
+            "end": 41
           }
         }
       ]
@@ -3051,11 +3026,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-realtime/README.md",
-          "sha256": "fc11c5161863577b414ccdfcd13f74853f040cfd277d6c0678a5254be8724b80",
+          "path": "realtime/README.md",
+          "sha256": "b8e2f4a058889aaa2a7defad79e17b36d59188d127919ca1ce7315a40eb970ce",
           "lines": {
-            "start": 92,
-            "end": 97
+            "start": 109,
+            "end": 114
           }
         }
       ]
@@ -3063,25 +3038,25 @@
     {
       "id": "docs/store6/realtime/006",
       "page": "/docs/store6/realtime",
-      "claim": "An adopting Upsert pair is not atomic: cancelling apply after StoreWriteHandle.apply and before confirmFresh can leave the value committed without bookkeeping success; a fetch already in flight is not cancelled.",
+      "claim": "An adopting Upsert commits its value and resident ETag under one engine commit fence, with freshness depending on evidence captured beforehand; a later invalidation still leaves the key stale, and a fetch already in flight is not cancelled and becomes the later source-of-truth authority if it commits afterward.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-realtime/README.md",
-          "sha256": "fc11c5161863577b414ccdfcd13f74853f040cfd277d6c0678a5254be8724b80",
+          "path": "realtime/README.md",
+          "sha256": "b8e2f4a058889aaa2a7defad79e17b36d59188d127919ca1ce7315a40eb970ce",
           "lines": {
-            "start": 87,
-            "end": 90
+            "start": 100,
+            "end": 103
           }
         },
         {
           "repository": "store6",
-          "path": "store6-realtime/src/commonMain/kotlin/org/mobilenativefoundation/store6/realtime/RealtimeBinding.kt",
-          "sha256": "7194672031905b447a38dcb7b5a3e17ac71112b290a5a2a92da2dd395b0467f3",
+          "path": "realtime/src/commonMain/kotlin/org/mobilenativefoundation/store6/realtime/RealtimeBinding.kt",
+          "sha256": "25c16e4bb16e731778eafd6acd663988caac8a5045bdbd237605f03fe5abbd27",
           "lines": {
             "start": 20,
-            "end": 24
+            "end": 23
           }
         }
       ]
@@ -3111,8 +3086,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-graphql/README.md",
-          "sha256": "ee14b176e69fe5742b7ea6a30820b80d5105d72afca00dfb66b195d62cfef0e5",
+          "path": "graphql/README.md",
+          "sha256": "02584da8561df5e5d5ce673e3ac4619bd0abeaea01ec78d9c769caadc55e4835",
           "lines": {
             "start": 3,
             "end": 6
@@ -3137,8 +3112,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-graphql/README.md",
-          "sha256": "ee14b176e69fe5742b7ea6a30820b80d5105d72afca00dfb66b195d62cfef0e5",
+          "path": "graphql/README.md",
+          "sha256": "02584da8561df5e5d5ce673e3ac4619bd0abeaea01ec78d9c769caadc55e4835",
           "lines": {
             "start": 8,
             "end": 12
@@ -3154,20 +3129,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-graphql/src/commonMain/kotlin/org/mobilenativefoundation/store6/graphql/GraphQlOperationKey.kt",
-          "sha256": "c3a4a32754b04c49762dc9f53d242e41bb228467c64e3f45b9f5a55c8e7a19b6",
+          "path": "graphql/src/commonMain/kotlin/org/mobilenativefoundation/store6/graphql/GraphQlOperationKey.kt",
+          "sha256": "c55a47c4807e170aee0f66933712051043ed06407d5eaadc4391ddc387be205b",
           "lines": {
-            "start": 34,
-            "end": 45
+            "start": 35,
+            "end": 46
           }
         },
         {
           "repository": "store6",
-          "path": "store6-graphql/README.md",
-          "sha256": "ee14b176e69fe5742b7ea6a30820b80d5105d72afca00dfb66b195d62cfef0e5",
+          "path": "graphql/README.md",
+          "sha256": "02584da8561df5e5d5ce673e3ac4619bd0abeaea01ec78d9c769caadc55e4835",
           "lines": {
             "start": 77,
-            "end": 86
+            "end": 85
           }
         }
       ]
@@ -3189,11 +3164,11 @@
         },
         {
           "repository": "store6",
-          "path": "store6-graphql/README.md",
-          "sha256": "ee14b176e69fe5742b7ea6a30820b80d5105d72afca00dfb66b195d62cfef0e5",
+          "path": "graphql/README.md",
+          "sha256": "02584da8561df5e5d5ce673e3ac4619bd0abeaea01ec78d9c769caadc55e4835",
           "lines": {
-            "start": 105,
-            "end": 107
+            "start": 104,
+            "end": 106
           }
         }
       ]
@@ -3206,8 +3181,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-graphql/README.md",
-          "sha256": "ee14b176e69fe5742b7ea6a30820b80d5105d72afca00dfb66b195d62cfef0e5",
+          "path": "graphql/README.md",
+          "sha256": "02584da8561df5e5d5ce673e3ac4619bd0abeaea01ec78d9c769caadc55e4835",
           "lines": {
             "start": 8,
             "end": 9
@@ -3351,11 +3326,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-testing/src/commonMain/kotlin/org/mobilenativefoundation/store6/testing/SourceOfTruthContractKit.kt",
-          "sha256": "a85cbfdcfa8dc6aafd33b89f1caef3654ad68219071c1cc8c938cf6a334276b6",
+          "path": "testing/src/commonMain/kotlin/org/mobilenativefoundation/store6/testing/SourceOfTruthContractKit.kt",
+          "sha256": "80070e55cfc90115c136dd2026434a867d13ba56d1db598b27b90857c95fdd94",
           "lines": {
-            "start": 21,
-            "end": 36
+            "start": 29,
+            "end": 46
           }
         }
       ]
@@ -3419,11 +3394,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/EVENTS.md",
-          "sha256": "632c58638586b4a50025198d78cdf89e4753d1711379a7c902c95b038b6c2c50",
+          "path": "devtools/EVENTS.md",
+          "sha256": "8a9a0c9a4be2151b6584ebcd3fcc092bc3bf18682149f42a52e032c0d46fe2c6",
           "lines": {
-            "start": 14,
-            "end": 44
+            "start": 13,
+            "end": 43
           }
         }
       ]
@@ -3436,11 +3411,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/EVENTS.md",
-          "sha256": "632c58638586b4a50025198d78cdf89e4753d1711379a7c902c95b038b6c2c50",
+          "path": "devtools/EVENTS.md",
+          "sha256": "8a9a0c9a4be2151b6584ebcd3fcc092bc3bf18682149f42a52e032c0d46fe2c6",
           "lines": {
-            "start": 7,
-            "end": 10
+            "start": 6,
+            "end": 9
           }
         }
       ]
@@ -3453,11 +3428,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/README.md",
-          "sha256": "a1c7f518e4cf93e0bfd8333394e4cb11e41820bb512e53ec4bcf1d1307dcb4ab",
+          "path": "devtools/README.md",
+          "sha256": "220e6bb83b040a01864e0da70179ac41850a24c38a7d86474eca4049d275ec98",
           "lines": {
-            "start": 67,
-            "end": 70
+            "start": 71,
+            "end": 76
           }
         }
       ]
@@ -3487,11 +3462,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools-inspector/README.md",
-          "sha256": "2983cefc3f3db79026881c283801048638e8282e5dff7be4240be00192febbe5",
+          "path": "devtools-inspector/README.md",
+          "sha256": "2c28a2b018bdddbf98b5caddadcefe83cec19d3fc1050ea4dcaca4c9ccbe305e",
           "lines": {
-            "start": 53,
-            "end": 72
+            "start": 57,
+            "end": 76
           }
         }
       ]
@@ -3504,11 +3479,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/README.md",
-          "sha256": "a1c7f518e4cf93e0bfd8333394e4cb11e41820bb512e53ec4bcf1d1307dcb4ab",
+          "path": "devtools/README.md",
+          "sha256": "220e6bb83b040a01864e0da70179ac41850a24c38a7d86474eca4049d275ec98",
           "lines": {
-            "start": 72,
-            "end": 78
+            "start": 77,
+            "end": 83
           }
         }
       ]
@@ -3521,11 +3496,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/EVENTS.md",
-          "sha256": "632c58638586b4a50025198d78cdf89e4753d1711379a7c902c95b038b6c2c50",
+          "path": "devtools/EVENTS.md",
+          "sha256": "8a9a0c9a4be2151b6584ebcd3fcc092bc3bf18682149f42a52e032c0d46fe2c6",
           "lines": {
-            "start": 88,
-            "end": 90
+            "start": 3,
+            "end": 4
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "devtools/EVENTS.md",
+          "sha256": "8a9a0c9a4be2151b6584ebcd3fcc092bc3bf18682149f42a52e032c0d46fe2c6",
+          "lines": {
+            "start": 87,
+            "end": 88
           }
         }
       ]
@@ -3584,13 +3568,13 @@
     {
       "id": "docs/store6/guides/extending/004",
       "page": "/docs/store6/guides/extending",
-      "claim": "writeHandle.apply commits to the source of truth under the engine write lock with Data(origin = SOT) attribution, never fetches, and records no bookkeeping success — callers pair it with confirmFresh when the value is known fresh",
+      "claim": "writeHandle.apply commits to the source of truth under the engine write lock with Data(origin = SOT) attribution, never fetches, and records no bookkeeping success; to commit an acknowledged value together with its metadata, callers use applyAcknowledgement.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/StoreWriteHandle.kt",
-          "sha256": "4c6a67ae83d5f1bb0791952656b43e1f9809efa2524a4c447d57d86f16453602",
+          "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/StoreWriteHandle.kt",
+          "sha256": "dbd47c1173c417eb73a268820a2b95bbb5de0ac149db92b7df1d3ed2823ad676",
           "lines": {
             "start": 18,
             "end": 29
@@ -3606,11 +3590,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/StoreWriteHandle.kt",
-          "sha256": "4c6a67ae83d5f1bb0791952656b43e1f9809efa2524a4c447d57d86f16453602",
+          "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/StoreWriteHandle.kt",
+          "sha256": "dbd47c1173c417eb73a268820a2b95bbb5de0ac149db92b7df1d3ed2823ad676",
           "lines": {
-            "start": 36,
-            "end": 54
+            "start": 70,
+            "end": 85
           }
         }
       ]
@@ -3667,18 +3651,70 @@
       ]
     },
     {
-      "id": "docs/store6/guides/performance/001",
-      "page": "/docs/store6/guides/performance",
-      "claim": "store6-benchmarks is an unpublished JVM harness — neither a published artifact nor a public API",
+      "id": "docs/store6/guides/extending/009",
+      "page": "/docs/store6/guides/extending",
+      "claim": "captureFreshness captures evidence before a request, and applyAcknowledgement commits the value and ETag under one engine commit fence: current evidence records success and clears earlier stale marks, missing or expired evidence marks the key stale and writes without recording success, and the default implementation marks stale and calls apply without confirming freshness or supplying adoption proof.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-benchmarks/README.md",
-          "sha256": "55f86722c08b77900ea6865c2b1dc34ea6628ec77415621bcbb5bd65f01f1959",
+          "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/StoreWriteHandle.kt",
+          "sha256": "dbd47c1173c417eb73a268820a2b95bbb5de0ac149db92b7df1d3ed2823ad676",
+          "lines": {
+            "start": 36,
+            "end": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "docs/store6/guides/extending/010",
+      "page": "/docs/store6/guides/extending",
+      "claim": "Overlay's three-argument apply receives a SourceAdoption identity only for a source observation proven to include the matching applyAcknowledgement commit, metadata-only successors keep it, the identity is transient, the default ignores it and calls the two-argument overload, and previously compiled implementations do not gain binary compatibility from the Kotlin source default.",
+      "verdict": "UNSAMPLED",
+      "anchors": [
+        {
+          "repository": "store6",
+          "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/SourceAdoption.kt",
+          "sha256": "f2b9e8031220a259fbb7d4c59996d4b827659a12a4c798b2e8192dbabf788a5d",
+          "lines": {
+            "start": 6,
+            "end": 14
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/Overlay.kt",
+          "sha256": "c4adf420234d1df54d5ace9ba7753ae60a6469abe9d5aa3fe29ed24a4d24abd6",
+          "lines": {
+            "start": 50,
+            "end": 61
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "STABILITY.md",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      ]
+    },
+    {
+      "id": "docs/store6/guides/performance/001",
+      "page": "/docs/store6/guides/performance",
+      "claim": "The benchmarks module is an unpublished JVM harness, neither a published artifact nor a public API.",
+      "verdict": "UNSAMPLED",
+      "anchors": [
+        {
+          "repository": "store6",
+          "path": "benchmarks/README.md",
+          "sha256": "ba25d71733e110951bd6320f1ca569d6d7ed449afce1f0f1756595993327edb3",
           "lines": {
             "start": 3,
-            "end": 7
+            "end": 6
           }
         }
       ]
@@ -3691,8 +3727,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-benchmarks/README.md",
-          "sha256": "55f86722c08b77900ea6865c2b1dc34ea6628ec77415621bcbb5bd65f01f1959",
+          "path": "benchmarks/README.md",
+          "sha256": "ba25d71733e110951bd6320f1ca569d6d7ed449afce1f0f1756595993327edb3",
           "lines": {
             "start": 71,
             "end": 77
@@ -3708,8 +3744,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-benchmarks/README.md",
-          "sha256": "55f86722c08b77900ea6865c2b1dc34ea6628ec77415621bcbb5bd65f01f1959",
+          "path": "benchmarks/README.md",
+          "sha256": "ba25d71733e110951bd6320f1ca569d6d7ed449afce1f0f1756595993327edb3",
           "lines": {
             "start": 81,
             "end": 86
@@ -3725,8 +3761,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-benchmarks/README.md",
-          "sha256": "55f86722c08b77900ea6865c2b1dc34ea6628ec77415621bcbb5bd65f01f1959",
+          "path": "benchmarks/README.md",
+          "sha256": "ba25d71733e110951bd6320f1ca569d6d7ed449afce1f0f1756595993327edb3",
           "lines": {
             "start": 96,
             "end": 98
@@ -3759,8 +3795,8 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-benchmarks/README.md",
-          "sha256": "55f86722c08b77900ea6865c2b1dc34ea6628ec77415621bcbb5bd65f01f1959",
+          "path": "benchmarks/README.md",
+          "sha256": "ba25d71733e110951bd6320f1ca569d6d7ed449afce1f0f1756595993327edb3",
           "lines": {
             "start": 88,
             "end": 95
@@ -3771,16 +3807,17 @@
     {
       "id": "docs/store6/guides/performance/007",
       "page": "/docs/store6/guides/performance",
-      "claim": "The published JMH unset-vs-configured-no-op table resolved no positive configured-no-op overhead, and its negative point estimates do not prove the no-op sink is faster",
+      "claim": "The JMH unset-versus-configured-no-op table that the devtools README published through store6 023f9f8 resolved no positive configured-no-op overhead, and its negative point estimates do not prove the no-op sink is faster.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-devtools/README.md",
-          "sha256": "a1c7f518e4cf93e0bfd8333394e4cb11e41820bb512e53ec4bcf1d1307dcb4ab",
+          "path": "devtools/README.md",
+          "revision": "023f9f8bbade7832036bd2b6227677f27821d168",
+          "sha256": "897121f68cde3163f2081e1a85c96e93bd886ed0e9dd317911f4f65bc2b0350d",
           "lines": {
             "start": 80,
-            "end": 93
+            "end": 91
           }
         }
       ]
@@ -3793,11 +3830,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-core/api/swift/skie/Store6CoreSkie.swift",
-          "sha256": "4c599ca8cd777a97dd4f90b2b52f4cf4c620dff8844746efb679fe2577b7198d",
+          "path": "core/api/swift/skie/Store6CoreSkie.swift",
+          "sha256": "84662c369031acc9c729e0393967b1479ce82eb9732ecd6d413ba22558881111",
           "lines": {
-            "start": 2769,
-            "end": 2794
+            "start": 411,
+            "end": 436
           }
         }
       ]
@@ -3810,11 +3847,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-core/api/swift/skie/Store6CoreSkie.swift",
-          "sha256": "4c599ca8cd777a97dd4f90b2b52f4cf4c620dff8844746efb679fe2577b7198d",
+          "path": "core/api/swift/skie/Store6CoreSkie.swift",
+          "sha256": "84662c369031acc9c729e0393967b1479ce82eb9732ecd6d413ba22558881111",
           "lines": {
-            "start": 2817,
-            "end": 2836
+            "start": 459,
+            "end": 478
           }
         }
       ]
@@ -3873,16 +3910,16 @@
     {
       "id": "docs/store6/guides/swift/006",
       "page": "/docs/store6/guides/swift",
-      "claim": "Generated-Swift dumps (ObjC export and SKIE) are diffed on every pull request, with committed dumps under store6-core/api/swift; the commitment is to the mechanism rather than a fixed lane list",
+      "claim": "Generated-Swift dumps for the Objective-C export and SKIE bridges are committed under core/api/swift and diffed on every pull request.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 123,
-            "end": 126
+            "end": 124
           }
         }
       ]
@@ -3895,11 +3932,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-room/README.md",
-          "sha256": "5183db2e0515d8e4d177834ddb30fd3fadb9e9c108c2c679e885f624fa582d03",
+          "path": "room/README.md",
+          "sha256": "d3b141018e905a14f2743734ebbdaa1f9e9ddecf090d58ccec0abef9fe3eb378",
           "lines": {
-            "start": 184,
-            "end": 198
+            "start": 165,
+            "end": 178
           }
         }
       ]
@@ -3930,10 +3967,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 52,
-            "end": 52
+            "start": 45,
+            "end": 45
           }
         }
       ]
@@ -3941,16 +3978,16 @@
     {
       "id": "docs/store6/mutations/003",
       "page": "/docs/store6/mutations",
-      "claim": "Graduation to stable is gated, not scheduled: first review at 6.1, target window roughly 6.3, requiring the API unchanged across two consecutive minors, green crash-matrix and soak lanes, and at least three external production adopters.",
+      "claim": "Graduation to stable is gated, not scheduled: first review at 6.1, target roughly 6.3, requiring the API unchanged across two consecutive minors, the crash matrix and soak tests passing in production-representative apps, and at least three external production adopters.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 144,
-            "end": 144
+            "start": 141,
+            "end": 148
           }
         }
       ]
@@ -3963,20 +4000,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -4146,16 +4183,16 @@
     {
       "id": "docs/store6/mutations/quickstart/007",
       "page": "/docs/store6/mutations/quickstart",
-      "claim": "After mutate, stream emits the optimistic value with origin OVERLAY; after a drained acknowledgement the server echo becomes the committed value attributed SOT or MEMORY, and a stream opened after the acknowledgement sees the echo — convergence for a collector already active across the acknowledgement is not yet promised.",
+      "claim": "After mutate, stream emits the optimistic value with origin OVERLAY; after drain adopts the acknowledgement, the server echo becomes the committed value, and an active collector that observes proven source adoption stops applying the acknowledged optimistic head.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "docs/store6/quickstart.md",
-          "sha256": "4136cae0a004aa8b63f057b81ded11c405504d1191445837019fa2399cf63ed4",
+          "sha256": "43b035a742be1fe354c791487c67b687bf063ccecfe1aa79e17e7c03357cac9e",
           "lines": {
-            "start": 169,
-            "end": 175
+            "start": 263,
+            "end": 272
           }
         }
       ]
@@ -4322,10 +4359,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 189,
-            "end": 189
+            "start": 220,
+            "end": 220
           }
         }
       ]
@@ -4508,20 +4545,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -4740,11 +4777,11 @@
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2720,
-            "end": 2852
+            "start": 2849,
+            "end": 2979
           }
         }
       ]
@@ -4757,11 +4794,11 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 2981
+            "start": 2978,
+            "end": 3057
           }
         },
         {
@@ -4783,20 +4820,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -4940,11 +4977,11 @@
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonTest/kotlin/org/mobilenativefoundation/store6/mutations/MutationAliasFacadeTest.kt",
-          "sha256": "3a81f5f7f3d5b9f6d5fcb49ee486629cd3c033b4cf8e9c225ad74bc658296d0f",
+          "path": "mutations/src/commonTest/kotlin/org/mobilenativefoundation/store6/mutations/MutationAliasFacadeTest.kt",
+          "sha256": "3169548f9787cb8bb56fd38d2ca05e682fc2e577d009682f792fad6397aa64ac",
           "lines": {
             "start": 111,
-            "end": 144
+            "end": 146
           }
         }
       ]
@@ -4984,11 +5021,11 @@
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 2981
+            "start": 2978,
+            "end": 3057
           }
         },
         {
@@ -5533,16 +5570,16 @@
     {
       "id": "docs/store6/migration/from-store5/001",
       "page": "/docs/store6/migration/from-store5",
-      "claim": "store5.* and store6.* coordinates live side by side for the whole 6.x major; you can depend on both in one build and migrate a screen at a time with no flag day.",
+      "claim": "Store 5 and Store 6 artifacts live side by side for the whole 6.x major; you can depend on both in one build and migrate one screen at a time.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 106,
-            "end": 107
+            "end": 108
           }
         }
       ]
@@ -5556,10 +5593,10 @@
         {
           "repository": "store6",
           "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
           "lines": {
-            "start": 73,
-            "end": 73
+            "start": 51,
+            "end": 51
           }
         }
       ]
@@ -5624,10 +5661,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 39,
-            "end": 44
+            "start": 36,
+            "end": 41
           }
         }
       ]
@@ -5658,10 +5695,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 186,
-            "end": 198
+            "start": 217,
+            "end": 227
           }
         }
       ]
@@ -5674,20 +5711,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -5704,16 +5741,25 @@
     {
       "id": "docs/store6/migration/component-map/001",
       "page": "/docs/store6/migration/component-map",
-      "claim": "The Store 6 seam is the package for plugging in a fetcher, source of truth, bookkeeper, clock, telemetry, or overlay — there is no converter role among the seam files.",
+      "claim": "The Store 6 seam is the package of extension points for fetchers, persistence, bookkeeping, clocks, telemetry, overlays, and acknowledgement evidence; there is no converter role among the seam files.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 57,
-            "end": 58
+            "start": 62,
+            "end": 63
+          }
+        },
+        {
+          "repository": "store6",
+          "path": ".github/workflows/store6.yml",
+          "sha256": "14993352ec45b1240d3527a69c586c316df585d0a6bef7a786de1a08e69df23a",
+          "lines": {
+            "start": 347,
+            "end": 371
           }
         }
       ]
@@ -5846,20 +5892,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -5876,15 +5922,15 @@
     {
       "id": "docs/store6/migration/from-store4/001",
       "page": "/docs/store6/migration/from-store4",
-      "claim": "The 5→6 and 4→6 migration guides are launch gates for 6.0.0 — they block GA and are not follow-ups.",
+      "claim": "The 5→6 and 4→6 migration guides ship with 6.0.0.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 109,
+            "start": 110,
             "end": 110
           }
         }
@@ -5893,16 +5939,16 @@
     {
       "id": "docs/store6/migration/from-store4/002",
       "page": "/docs/store6/migration/from-store4",
-      "claim": "The roadmap's GA milestone names a \"Store 4 → 6 in an afternoon\" migration guide as a deliverable that blocks GA.",
+      "claim": "The roadmap's 6.0.0 milestone lists the migration guides from Store 5 and from Store 4 as shipping with 6.0.0.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
           "lines": {
-            "start": 73,
-            "end": 73
+            "start": 50,
+            "end": 50
           }
         }
       ]
@@ -5979,16 +6025,16 @@
     {
       "id": "docs/store6/migration/from-store4/007",
       "page": "/docs/store6/migration/from-store4",
-      "claim": "The only promised interop artifact is store6-store5-interop (tracking to 6.0.0); no Store 4 interop artifact is promised.",
+      "claim": "The only interop artifact the stability policy names is store5-interop, which targets 6.0.0 and is not in alpha01; no Store 4 interop artifact is named.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 70,
-            "end": 71
+            "start": 60,
+            "end": 60
           }
         }
       ]
@@ -6002,10 +6048,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 28,
-            "end": 28
+            "start": 24,
+            "end": 24
           }
         }
       ]
@@ -6047,13 +6093,13 @@
     {
       "id": "docs/store6/stability/004",
       "page": "/docs/store6/stability",
-      "claim": "store5.* and store6.* coordinates live side by side for the whole 6.x major, store6-store5-interop is supported for all of 6.x, and the 5-to-6 and 4-to-6 migration guides block GA.",
+      "claim": "Store 5 and Store 6 artifacts live side by side for the whole 6.x major, store5-interop is supported for all of 6.x, and the 5-to-6 and 4-to-6 migration guides ship with 6.0.0.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 106,
             "end": 106
@@ -6069,20 +6115,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -6105,10 +6151,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 189,
-            "end": 189
+            "start": 220,
+            "end": 220
           }
         }
       ]
@@ -6133,56 +6179,22 @@
     {
       "id": "docs/store6/stability/008",
       "page": "/docs/store6/stability",
-      "claim": "The Kotlin floor is 2.3, raised only in minor releases with notice; every published store6-core variant declares kotlin-stdlib 2.3.20 with no apiVersion/languageVersion pin lowering it.",
+      "claim": "The Kotlin floor is 2.3, raised only in minor releases with notice; every published store6-core variant declares kotlin-stdlib 2.3.20.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 201,
-            "end": 201
+            "start": 231,
+            "end": 234
           }
         }
       ]
     },
     {
       "id": "docs/store6/roadmap/001",
-      "page": "/docs/store6/roadmap",
-      "claim": "The governing release rule is cut scope, never cadence: a slip threatens a release's contents, never its date.",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
-          "lines": {
-            "start": 13,
-            "end": 13
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/roadmap/002",
-      "page": "/docs/store6/roadmap",
-      "claim": "Mutations are explicitly not an extension for the read-core-never-waits rule; store6-mutations lives in a separate artifact as a packaging decision (experimental API), not a dependency one, and sits in the alpha01 floor.",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
-          "lines": {
-            "start": 16,
-            "end": 16
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/roadmap/003",
       "page": "/docs/store6/roadmap",
       "claim": "The alpha01 floor is store6-core + store6-testing, store6-mutations, the stability policy + roadmap, and Quickstart + Important Defaults; the SQLDelight, Room, and Compose adapters, the devtools MVP, and remaining documentation pages may slip one alpha with their target alpha named in release notes.",
       "verdict": "UNSAMPLED",
@@ -6199,7 +6211,7 @@
       ]
     },
     {
-      "id": "docs/store6/roadmap/004",
+      "id": "docs/store6/roadmap/002",
       "page": "/docs/store6/roadmap",
       "claim": "beta01 is the core API freeze candidate: from beta01 forward, no source-breaking core change ships without an RC reset.",
       "verdict": "UNSAMPLED",
@@ -6207,9 +6219,43 @@
         {
           "repository": "store6",
           "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
           "lines": {
-            "start": 57,
+            "start": 40,
+            "end": 41
+          }
+        }
+      ]
+    },
+    {
+      "id": "docs/store6/roadmap/003",
+      "page": "/docs/store6/roadmap",
+      "claim": "6.0.0 targets Q3 2027; the migration guides from Store 5 and from Store 4 ship with 6.0.0, and Store 5 moves to fixes-only maintenance with its end-of-life date published with 6.0.0.",
+      "verdict": "UNSAMPLED",
+      "anchors": [
+        {
+          "repository": "store6",
+          "path": "ROADMAP.md",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
+          "lines": {
+            "start": 46,
+            "end": 51
+          }
+        }
+      ]
+    },
+    {
+      "id": "docs/store6/roadmap/004",
+      "page": "/docs/store6/roadmap",
+      "claim": "Mutations stay experimental past 6.0.0: the first graduation review is at 6.1, the target is roughly 6.3, and no date triggers graduation.",
+      "verdict": "UNSAMPLED",
+      "anchors": [
+        {
+          "repository": "store6",
+          "path": "ROADMAP.md",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
+          "lines": {
+            "start": 55,
             "end": 57
           }
         }
@@ -6218,16 +6264,16 @@
     {
       "id": "docs/store6/roadmap/005",
       "page": "/docs/store6/roadmap",
-      "claim": "6.0.0 GA targets Q3 2027 with a confidence range of Q3-Q4 2027; both migration guides block GA, and Store 5 moves to fixes-only maintenance with a dated end-of-life published at GA.",
+      "claim": "Cadence is monthly alphas from 6.0.0-alpha01, and each release's notes name the next release's target month.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
           "lines": {
-            "start": 68,
-            "end": 68
+            "start": 61,
+            "end": 61
           }
         }
       ]
@@ -6235,50 +6281,16 @@
     {
       "id": "docs/store6/roadmap/006",
       "page": "/docs/store6/roadmap",
-      "claim": "Mutations graduation is gated, never date-driven: API unchanged across two consecutive minors, crash-matrix and soak lanes green in production-representative apps, and at least three external production adopters reporting; otherwise the review repeats at the next minor.",
+      "claim": "The conformance suite under core/src/commonTest specifies the behavior Store guarantees, and unexpected behavior is reported as an issue on the repository.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
+          "sha256": "216405d559b7275f851d716d5a095aa2d827e7fa82d3b251e598a7e154c7c461",
           "lines": {
-            "start": 92,
-            "end": 92
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/roadmap/007",
-      "page": "/docs/store6/roadmap",
-      "claim": "Cadence is monthly alphas from 6.0.0-alpha01, each release naming the next release's target month and closing at least one community issue with a link to the named conformance test that resolves it.",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
-          "lines": {
-            "start": 82,
-            "end": 82
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/roadmap/008",
-      "page": "/docs/store6/roadmap",
-      "claim": "The conformance suite under store6-core/src/commonTest is the specification: describing an expected behavior plus a test that would have caught it is a complete contribution before any implementation.",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "ROADMAP.md",
-          "sha256": "c83a05933544f6f2484de1f28babe4073ee469cdb619cdf7240db9dcb7e2f14f",
-          "lines": {
-            "start": 102,
-            "end": 102
+            "start": 66,
+            "end": 68
           }
         }
       ]
@@ -6292,7 +6304,7 @@
         {
           "repository": "store6",
           "path": "CONTRIBUTING.md",
-          "sha256": "4fee66fc7805e1efd26a581152f5651a58a140bdbb4819b4dbadc6417378930a",
+          "sha256": "f1896b8b20171d14a94f3fccf2109c58cbe3ccc53aa9b186adb3f3fb9c37ea01",
           "lines": {
             "start": 5,
             "end": 5
@@ -6309,7 +6321,7 @@
         {
           "repository": "store6",
           "path": "CONTRIBUTING.md",
-          "sha256": "4fee66fc7805e1efd26a581152f5651a58a140bdbb4819b4dbadc6417378930a",
+          "sha256": "f1896b8b20171d14a94f3fccf2109c58cbe3ccc53aa9b186adb3f3fb9c37ea01",
           "lines": {
             "start": 10,
             "end": 10
@@ -6343,7 +6355,7 @@
         {
           "repository": "store6",
           "path": "CONTRIBUTING.md",
-          "sha256": "4fee66fc7805e1efd26a581152f5651a58a140bdbb4819b4dbadc6417378930a",
+          "sha256": "f1896b8b20171d14a94f3fccf2109c58cbe3ccc53aa9b186adb3f3fb9c37ea01",
           "lines": {
             "start": 25,
             "end": 25
@@ -6393,16 +6405,25 @@
     {
       "id": "reference/store6-core/index/002",
       "page": "/reference/store6-core/index.html",
-      "claim": "The org.mobilenativefoundation.store6.core.seam package is exactly 13 files, all @ExperimentalStoreApi, and is a freeze candidate, not frozen; store6-core itself is stable-track with its API not frozen until the beta01 freeze candidate",
+      "claim": "The org.mobilenativefoundation.store6.core.seam package is exactly 15 files, all @ExperimentalStoreApi, and is a freeze candidate, not frozen; store6-core itself is stable-track with its API not frozen until the beta01 freeze candidate.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 57,
-            "end": 57
+            "start": 62,
+            "end": 65
+          }
+        },
+        {
+          "repository": "store6",
+          "path": ".github/workflows/store6.yml",
+          "sha256": "14993352ec45b1240d3527a69c586c316df585d0a6bef7a786de1a08e69df23a",
+          "lines": {
+            "start": 347,
+            "end": 371
           }
         }
       ]
@@ -6501,10 +6522,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 119,
-            "end": 119
+            "end": 122
           }
         }
       ]
@@ -6518,10 +6539,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 52,
-            "end": 52
+            "start": 45,
+            "end": 45
           }
         }
       ]
@@ -6598,20 +6619,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -6628,16 +6649,16 @@
     {
       "id": "reference/store6-mutations/index/007",
       "page": "/reference/store6-mutations/index.html",
-      "claim": "Mutations graduation is criteria-gated, never date-driven: first review at 6.1, target window roughly 6.3, requiring the API unchanged across two consecutive minors, green crash-matrix and soak lanes, and at least three external production adopters",
+      "claim": "Mutations graduation is criteria-gated, never date-driven: first review at 6.1, target roughly 6.3, requiring the API unchanged across two consecutive minors, the crash matrix and soak tests passing in production-representative apps, and at least three external production adopters.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 145,
-            "end": 145
+            "start": 141,
+            "end": 148
           }
         }
       ]
@@ -6696,13 +6717,13 @@
     {
       "id": "docs/concepts/store5/overview/004",
       "page": "/docs/concepts/store5/overview",
-      "claim": "store5.* and store6.* coordinates live side by side for the whole 6.x major, so this index remains live reference for supported Store 5 users.",
+      "claim": "Store 5 and Store 6 artifacts live side by side for the whole 6.x major, so this index remains live reference for supported Store 5 users.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 106,
             "end": 106
@@ -7081,20 +7102,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -7716,20 +7737,20 @@
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 1857,
-            "end": 2013
+            "start": 1916,
+            "end": 2072
           }
         },
         {
           "repository": "store6",
-          "path": "store6-mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
-          "sha256": "ea0e5f9b82f985f34f63b19a429850ecd3394415c812778619e4ff6e68bb0e1c",
+          "path": "mutations/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/MutationEngine.kt",
+          "sha256": "5cdd8d20cde7d24d9e97fe1bf1e24de0c2a01d527dc2aa959fd1737895e6e610",
           "lines": {
-            "start": 2904,
-            "end": 3132
+            "start": 3018,
+            "end": 3248
           }
         },
         {
@@ -7752,10 +7773,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 189,
-            "end": 189
+            "start": 220,
+            "end": 220
           }
         }
       ]
@@ -7854,10 +7875,10 @@
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "f798e5cfff6fceb26abb6b6ea47edc072ff214f48fe4485d5b44ef8f22e311f6",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 39,
-            "end": 44
+            "start": 36,
+            "end": 41
           }
         }
       ]
@@ -8087,13 +8108,13 @@
     {
       "id": "docs/use-cases/store5/migrating-from-existing-data-layers/002",
       "page": "/docs/use-cases/store5/migrating-from-existing-data-layers",
-      "claim": "store5.* and store6.* coordinates live side by side for the whole 6.x major; migration happens a screen at a time with no flag day.",
+      "claim": "Store 5 and Store 6 artifacts live side by side for the whole 6.x major; migration happens one screen at a time.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
             "start": 106,
             "end": 106
@@ -8104,16 +8125,16 @@
     {
       "id": "docs/use-cases/store5/migrating-from-existing-data-layers/003",
       "page": "/docs/use-cases/store5/migrating-from-existing-data-layers",
-      "claim": "store6-store5-interop is supported for all of 6.x, and the 5-to-6 and 4-to-6 migration guides are launch gates for 6.0.0 that block GA.",
+      "claim": "store5-interop is supported for all of 6.x, and the 5-to-6 and 4-to-6 migration guides ship with 6.0.0.",
       "verdict": "CONFIRMED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 109,
-            "end": 109
+            "start": 110,
+            "end": 110
           }
         }
       ]
@@ -8138,13 +8159,13 @@
     {
       "id": "docs/use-cases/store5/offline-first-data-access-with-store-and-sql-delight/002",
       "page": "/docs/use-cases/store5/offline-first-data-access-with-store-and-sql-delight",
-      "claim": "The Store 6 SQLDelight adapter README delivers the promised walkthrough as a 15-minute existing-schema integration.",
+      "claim": "The Store 6 SQLDelight adapter README delivers the promised walkthrough for adding Store 6 to an existing schema.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "store6-sqldelight/README.md",
-          "sha256": "40920ee1fbc4f9ae4c3c2ddbcac8587114b97e57506c56fe49934197ff84965d",
+          "path": "sqldelight/README.md",
+          "sha256": "5b64bb23e073fe41592a48094962664e4fc7ac788abba5b082a4ae82760df726",
           "lines": {
             "start": 7,
             "end": 7
@@ -8189,16 +8210,16 @@
     {
       "id": "docs/use-cases/store5/pagination-and-infinite-scrolling/002",
       "page": "/docs/use-cases/store5/pagination-and-infinite-scrolling",
-      "claim": "A Store 6 paging artifact (store6-paging-androidx) is promised and joins the line in the first release it is green for.",
+      "claim": "A Store 6 paging artifact (store6-paging-androidx) ships in 6.0.0-alpha01.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 70,
-            "end": 71
+            "start": 60,
+            "end": 62
           }
         }
       ]
@@ -8349,10 +8370,10 @@
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "311aa87cca0550d8e890262e5010362a49dc6e93843b8e697666dc4c630386cd",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 48,
-            "end": 48
+            "start": 39,
+            "end": 39
           }
         }
       ]
@@ -8642,25 +8663,33 @@
     {
       "id": "docs/store6/mutations/background-work/001",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a places mutations-drain and mutations-drain-meeseeks on the experimental alpha02 track; that target does not establish artifact availability.",
+      "claim": "At v6.0.0-alpha01, the stability table places mutations-drain and mutations-drain-meeseeks on the experimental alpha02 track, and neither is on Maven Central.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "3e678512d8fb375e9f2c85a3ddc68d91b38aec427cbd32d74900bc628978190a",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 60,
-            "end": 61
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 56,
+            "end": 57
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "mutations-drain/README.md",
+          "sha256": "12d365d36431ce4257c2d8360a326d77ec1359e65d2f0b0f99f4b2ba56418efd",
+          "lines": {
+            "start": 10,
+            "end": 12
+          }
         }
       ]
     },
     {
       "id": "docs/store6/mutations/background-work/002",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "In candidate b123c95a373f3629c23e797cb97e2bca18bb260a, keyed and global mutation drains are bounded, scheduler-agnostic calls; the coordinator supplies later execution opportunities and does not own transport or connectivity monitoring.",
+      "claim": "Keyed and global mutation drains are bounded, scheduler-agnostic calls; the coordinator supplies later execution opportunities and does not own transport or connectivity monitoring.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8675,12 +8704,11 @@
         {
           "repository": "store6",
           "path": "mutations-drain/README.md",
-          "sha256": "2383460d7d07a1d95e19e4ce15a9e0e99d6d22ac944ca42514d73495fabdf10d",
+          "sha256": "12d365d36431ce4257c2d8360a326d77ec1359e65d2f0b0f99f4b2ba56418efd",
           "lines": {
             "start": 3,
             "end": 6
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+          }
         }
       ]
     },
@@ -8713,7 +8741,7 @@
     {
       "id": "docs/store6/mutations/background-work/004",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a validates a registration's constraints and requires its stable name to match [A-Za-z0-9._-]{1,64}; persisted scheduler payloads make name reuse across launches part of recovery.",
+      "claim": "The drain coordinator validates a registration's constraints and requires its stable name to match [A-Za-z0-9._-]{1,64}; persisted scheduler payloads make name reuse across launches part of recovery.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8728,12 +8756,11 @@
         {
           "repository": "store6",
           "path": "mutations-drain/README.md",
-          "sha256": "2383460d7d07a1d95e19e4ce15a9e0e99d6d22ac944ca42514d73495fabdf10d",
+          "sha256": "12d365d36431ce4257c2d8360a326d77ec1359e65d2f0b0f99f4b2ba56418efd",
           "lines": {
-            "start": 65,
-            "end": 73
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 70,
+            "end": 77
+          }
         }
       ]
     },
@@ -8817,7 +8844,7 @@
     {
       "id": "docs/store6/mutations/background-work/009",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a InProcessDrainScheduler timers use the supplied CoroutineScope and ignore DrainConstraints, so they provide neither post-process lifetime nor OS constraint enforcement.",
+      "claim": "InProcessDrainScheduler timers use the supplied CoroutineScope and ignore DrainConstraints, so they provide neither post-process lifetime nor OS constraint enforcement.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8832,12 +8859,11 @@
         {
           "repository": "store6",
           "path": "mutations-drain/README.md",
-          "sha256": "2383460d7d07a1d95e19e4ce15a9e0e99d6d22ac944ca42514d73495fabdf10d",
+          "sha256": "12d365d36431ce4257c2d8360a326d77ec1359e65d2f0b0f99f4b2ba56418efd",
           "lines": {
-            "start": 45,
-            "end": 47
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 50,
+            "end": 52
+          }
         }
       ]
     },
@@ -8922,7 +8948,7 @@
     {
       "id": "docs/store6/mutations/background-work/013",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a includes a restart fixture that reopens a store over the same in-memory storage object in one process; it does not prove disk persistence, process termination, OS wake-up, or device constraint enforcement.",
+      "claim": "The drain tests include a restart fixture that reopens a store over the same in-memory storage object in one process; it does not prove disk persistence, process termination, OS wake-up, or device constraint enforcement.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8937,12 +8963,11 @@
         {
           "repository": "store6",
           "path": "mutations-drain/src/commonTest/kotlin/org/mobilenativefoundation/store6/mutations/drain/DrainTestFixtures.kt",
-          "sha256": "e74188ac436945ceca2d47bc602ce012661638a6b212d4840f71ce782ed4c95e",
+          "sha256": "92bf438dbbfa1697585cd45f34840dd7c38da53bd959eae2c8d6240f8aff66b4",
           "lines": {
             "start": 155,
-            "end": 192
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "end": 193
+          }
         }
       ]
     },
@@ -8975,43 +9000,59 @@
     {
       "id": "docs/store6/mutations/background-work/015",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a allows stale cache reads to return before revalidation finishes; this read-demand work runs in the Store engine lifecycle and does not install an operating-system job.",
+      "claim": "Stale cache reads can return before revalidation finishes; this read-demand work runs in the Store engine lifecycle and does not install an operating-system job.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "docs/store6/important-defaults.md",
-          "sha256": "34577fc22918545d4b9812f9c3089b498b3ba54e53a9a2017bd9605d50c679fb",
+          "sha256": "6c3fee5105418b7476885d8c8a5df30881d0a7ab28957c8a99e852cc7ca252d1",
           "lines": {
-            "start": 16,
-            "end": 42
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 13,
+            "end": 39
+          }
         }
       ]
     },
     {
       "id": "docs/store6/meeseeks/001",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a marks mutations-drain-meeseeks experimental for alpha02 and retains upstream Meeseeks JVM scheduling fixes as a release requirement; the target does not establish artifact availability.",
+      "claim": "At v6.0.0-alpha01, the stability table marks mutations-drain-meeseeks experimental with an alpha02 target, it is not on Maven Central, and its README directs desktop hosts to InProcessDrainScheduler until upstream Meeseeks JVM scheduling fixes ship.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "STABILITY.md",
-          "sha256": "3e678512d8fb375e9f2c85a3ddc68d91b38aec427cbd32d74900bc628978190a",
+          "sha256": "f049598715007ddd285a5b89fa988e495fc8ca286618cacb23c7568f785dac7b",
           "lines": {
-            "start": 60,
-            "end": 61
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 56,
+            "end": 57
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "mutations-drain-meeseeks/README.md",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
+          "lines": {
+            "start": 16,
+            "end": 18
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "mutations-drain-meeseeks/README.md",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
+          "lines": {
+            "start": 169,
+            "end": 169
+          }
         }
       ]
     },
     {
       "id": "docs/store6/meeseeks/002",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a declares Android, JVM, iosArm64, iosSimulatorArm64, iosX64, and JS targets and Java 17 for Meeseeks 1.1.1 consumers; its SNAPSHOT coordinate is source metadata, not publication proof.",
+      "claim": "mutations-drain-meeseeks declares Android, JVM, iosArm64, iosSimulatorArm64, iosX64, and JS targets and Java 17 for Meeseeks 1.1.1 consumers; it is deferred from alpha01, so its SNAPSHOT coordinate resolves only from a local publication.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9026,12 +9067,11 @@
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
             "start": 14,
-            "end": 28
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "end": 35
+          }
         }
       ]
     },
@@ -9107,74 +9147,69 @@
     {
       "id": "docs/store6/meeseeks/006",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a documents Android WorkManager host initialization and worker-factory wiring, with network and charging support plus possible Doze and App Standby deferral; it records no Android device run.",
+      "claim": "The Meeseeks adapter README documents Android WorkManager host initialization and worker-factory wiring, with network and charging support plus possible Doze and App Standby deferral; it gives a manual verification recipe and records no Android device run.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
-            "start": 86,
-            "end": 122
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 85,
+            "end": 121
+          }
         },
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
-            "start": 163,
+            "start": 164,
             "end": 179
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+          }
         }
       ]
     },
     {
       "id": "docs/store6/meeseeks/007",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a documents both Meeseeks iOS task identifiers, app-active or reachability activation, best-effort BGTaskScheduler grants, and next-open recovery after force-quit; it records no iOS device run.",
+      "claim": "The Meeseeks adapter README documents both Meeseeks iOS task identifiers, app-active or reachability activation, best-effort BGTaskScheduler grants, and next-open recovery after force-quit; it records no iOS device run.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
-            "start": 124,
-            "end": 161
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 123,
+            "end": 162
+          }
         },
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
             "start": 168,
             "end": 179
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+          }
         }
       ]
     },
     {
       "id": "docs/store6/meeseeks/008",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a documents no post-process background lifetime for JS and unresolved Quartz scheduled execution on JVM, so both platforms should prefer InProcessDrainScheduler.",
+      "claim": "The Meeseeks adapter README documents no post-process background lifetime for JS and unresolved Quartz scheduled execution on JVM, so both platforms should prefer InProcessDrainScheduler.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
-            "start": 172,
-            "end": 202
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 169,
+            "end": 170
+          }
         }
       ]
     },
@@ -9224,18 +9259,17 @@
     {
       "id": "docs/store6/meeseeks/011",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a records Meeseeks 1.1.1 JVM scheduled-execution failure and foreign-payload recovery failure; its opt-in integration suites are excluded from default jvmTest and were not freshly executed for these guides.",
+      "claim": "The Meeseeks adapter README records the Meeseeks 1.1.1 JVM scheduled-execution failure and foreign-payload recovery failure; its opt-in integration suites are excluded from default jvmTest and were not freshly executed for these guides.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
           "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
             "start": 181,
-            "end": 202
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "end": 193
+          }
         },
         {
           "repository": "store6",
@@ -9268,7 +9302,7 @@
     {
       "id": "docs/store6/meeseeks/013",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a keeps the mutation journal as the durable record of pending intent; Meeseeks scheduling persistence cannot recover mutation data lost with the default in-memory journal.",
+      "claim": "The mutation journal is the durable record of pending intent; Meeseeks scheduling persistence cannot recover mutation data lost with the default in-memory journal.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9282,13 +9316,12 @@
         },
         {
           "repository": "store6",
-          "path": "mutations-drain-meeseeks/README.md",
-          "sha256": "1ab7666e9ce059f1a2eeabe67be8d6b148603952fbc8abc66ec4ee2f6320d06b",
+          "path": "mutations-drain/README.md",
+          "sha256": "12d365d36431ce4257c2d8360a326d77ec1359e65d2f0b0f99f4b2ba56418efd",
           "lines": {
-            "start": 204,
-            "end": 214
-          },
-          "revision": "b123c95a373f3629c23e797cb97e2bca18bb260a"
+            "start": 82,
+            "end": 84
+          }
         }
       ]
     },

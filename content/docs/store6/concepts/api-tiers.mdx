@@ -117,9 +117,9 @@ duplicate it.
 
 ## The seam: freeze candidate, not frozen
 
-Inside `store6-core`, the `org.mobilenativefoundation.store6.core.seam` package (the 13 files you
-implement to plug in your own fetcher, source of truth, bookkeeper, clock, telemetry, or overlay)
-is a **freeze candidate, not frozen**. Today those types are `@ExperimentalStoreApi`, so
+Inside `store6-core`, the `org.mobilenativefoundation.store6.core.seam` package (the 15 files that
+hold the extension points for fetchers, persistence, bookkeeping, clocks, telemetry, overlays, and
+acknowledgement evidence) is a **freeze candidate, not frozen**. Today those types are `@ExperimentalStoreApi`, so
 implementing one is an explicit opt-in. This is the stated exception to the
 separate-artifacts rule above, and it is why the seam sits inside a stable-track artifact rather
 than shipping separately.
@@ -130,7 +130,7 @@ become frozen only once the ack-path atomicity work and its test matrix are gree
 misses beta01, those two ship `@ExperimentalStoreApi` outside the frozen tier and the rest of core
 freezes on schedule. The freeze timeline lives on the [roadmap](/docs/store6/roadmap).
 
-CI enforces the 13-file list on every pull request, so the seam cannot grow quietly.
+CI checks the list of 15 files on every pull request, so the seam cannot grow quietly.
 
 `FetcherResult` is the one seam type that carries no experimental
 marker. The stable `fetcherOfResult` builder member takes a lambda returning `FetcherResult<V>`,

@@ -451,9 +451,9 @@ duplicate it.
 
 ## The seam: freeze candidate, not frozen
 
-Inside `store6-core`, the `org.mobilenativefoundation.store6.core.seam` package (the 13 files you
-implement to plug in your own fetcher, source of truth, bookkeeper, clock, telemetry, or overlay)
-is a **freeze candidate, not frozen**. Today those types are `@ExperimentalStoreApi`, so
+Inside `store6-core`, the `org.mobilenativefoundation.store6.core.seam` package (the 15 files that
+hold the extension points for fetchers, persistence, bookkeeping, clocks, telemetry, overlays, and
+acknowledgement evidence) is a **freeze candidate, not frozen**. Today those types are `@ExperimentalStoreApi`, so
 implementing one is an explicit opt-in. This is the stated exception to the
 separate-artifacts rule above, and it is why the seam sits inside a stable-track artifact rather
 than shipping separately.
@@ -464,7 +464,7 @@ become frozen only once the ack-path atomicity work and its test matrix are gree
 misses beta01, those two ship `@ExperimentalStoreApi` outside the frozen tier and the rest of core
 freezes on schedule. The freeze timeline lives on the [roadmap](https://store.mobilenativefoundation.org/llms/store6/roadmap.md).
 
-CI enforces the 13-file list on every pull request, so the seam cannot grow quietly.
+CI checks the list of 15 files on every pull request, so the seam cannot grow quietly.
 
 `FetcherResult` is the one seam type that carries no experimental
 marker. The stable `fetcherOfResult` builder member takes a lambda returning `FetcherResult<V>`,
@@ -1878,7 +1878,15 @@ unchanged.
 invalidation telemetry callback. `confirmFresh(key, etag)` records bookkeeping success when
 residence exists, clears durable staleness like a `304 Not Modified`, and refreshes resident
 metadata without fetching. It does nothing without a resident value, and it is not an observation
-mechanism. Pair it with `apply` only when the adopted value is known fresh.
+mechanism, and it does not bind freshness to an earlier writer or request.
+
+To adopt an acknowledged value, call `captureFreshness(key)` before you send the request, then pass
+the returned evidence to `applyAcknowledgement(key, value, etag, freshnessEvidence, adoption)`.
+That call commits the value and its ETag under one engine commit fence. Current evidence records
+bookkeeping success and clears earlier stale marks. Missing or expired evidence marks the key
+durably stale first and then writes the value without recording success. The default
+implementation marks the key stale and calls `apply`, so it never confirms freshness or supplies
+adoption proof. A custom write handle that needs those guarantees must override it.
 
 > **Info**
 >
@@ -1935,6 +1943,17 @@ these stream effects:
 
 For an overlaid value, `refreshing` reflects the live fetch slot. `Store.get` is never projected;
 overlays affect only `stream`.
+
+The three argument overload adds `adoption`, a `SourceAdoption` identity. The engine passes an
+identity only for a source observation proven to include the commit that `applyAcknowledgement`
+made with that identity. Successors that change only metadata keep it. Unrelated writes and
+unproven raw observations pass `null`. An overlay can use the identity to stop
+projecting the acknowledged optimistic prefix. Create a distinct identity for each acknowledgement
+generation. The identity is transient, so it is not durable adoption proof after a journal reopens.
+The default implementation ignores `adoption` and calls the two argument overload. Recompile custom
+overlays against this version: the JVM build emits the new overload as an abstract interface method
+with `DefaultImpls`, so a previously compiled implementation does not gain binary compatibility
+from the default.
 
 The engine calls `apply` once for each accepted residence revision or matching `changes` emission,
 independent of collector count. `apply` must be pure, non-blocking, no-throw, and must not call back
@@ -6266,8 +6285,9 @@ The example hydrates a committed base before enqueueing the update. After `mutat
 read immediately after it still returns `Ada`, because `get` is deliberately unprojected.
 
 After `drain(key)` adopts the acknowledgement, the example opens another stream. That new
-collection sees the server echo attributed `Origin.SOT` or `Origin.MEMORY`. Convergence for a
-collector already active across acknowledgement is not yet promised. The
+collection sees the server echo attributed `Origin.SOT` or `Origin.MEMORY`. A collector that is
+already active stops applying the acknowledged optimistic head once it observes proven source
+adoption. The
 [pending-write UI guide](https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md) covers the rendering contract.
 
 ## Where to go next
@@ -7018,29 +7038,20 @@ The Store seams it consumes are freeze candidates, not frozen. See
 The artifact ships the canonical Store 6 target set minus `iosX64`. androidx paging dropped Intel
 targets at 3.4.0-rc01; every other canonical Store 6 target is published upstream.
 
-> **Note**
->
-> `store6-paging-androidx` joins the Store 6 line in the first release it is green for. Until then
-> the coordinates below are snapshots. See the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md) for how
-> promised artifacts enter a train.
-
 ## Install
 
-Until the snapshot is published remotely, publish `store6-core` and `store6-paging-androidx` to
-Maven Local:
-
-```shell
-./gradlew :store6-core:publishToMavenLocal :store6-paging-androidx:publishToMavenLocal
-```
+`store6-paging-androidx` ships in 6.0.0-alpha01 and is on Maven Central. Import the BOM to keep it
+on the same version as `store6-core`:
 
 ```kotlin
 repositories {
-    mavenLocal()
     mavenCentral()
+    google()
 }
 
 dependencies {
-    implementation("org.mobilenativefoundation.store:store6-paging-androidx:6.0.0-SNAPSHOT")
+    implementation(platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+    implementation("org.mobilenativefoundation.store:store6-paging-androidx")
 }
 ```
 

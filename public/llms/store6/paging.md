@@ -14,29 +14,20 @@ The Store seams it consumes are freeze candidates, not frozen. See
 The artifact ships the canonical Store 6 target set minus `iosX64`. androidx paging dropped Intel
 targets at 3.4.0-rc01; every other canonical Store 6 target is published upstream.
 
-> **Note**
->
-> `store6-paging-androidx` joins the Store 6 line in the first release it is green for. Until then
-> the coordinates below are snapshots. See the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md) for how
-> promised artifacts enter a train.
-
 ## Install
 
-Until the snapshot is published remotely, publish `store6-core` and `store6-paging-androidx` to
-Maven Local:
-
-```shell
-./gradlew :store6-core:publishToMavenLocal :store6-paging-androidx:publishToMavenLocal
-```
+`store6-paging-androidx` ships in 6.0.0-alpha01 and is on Maven Central. Import the BOM to keep it
+on the same version as `store6-core`:
 
 ```kotlin
 repositories {
-    mavenLocal()
     mavenCentral()
+    google()
 }
 
 dependencies {
-    implementation("org.mobilenativefoundation.store:store6-paging-androidx:6.0.0-SNAPSHOT")
+    implementation(platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+    implementation("org.mobilenativefoundation.store:store6-paging-androidx")
 }
 ```
 

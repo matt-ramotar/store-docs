@@ -245,8 +245,9 @@ The example hydrates a committed base before enqueueing the update. After `mutat
 read immediately after it still returns `Ada`, because `get` is deliberately unprojected.
 
 After `drain(key)` adopts the acknowledgement, the example opens another stream. That new
-collection sees the server echo attributed `Origin.SOT` or `Origin.MEMORY`. Convergence for a
-collector already active across acknowledgement is not yet promised. The
+collection sees the server echo attributed `Origin.SOT` or `Origin.MEMORY`. A collector that is
+already active stops applying the acknowledged optimistic head once it observes proven source
+adoption. The
 [pending-write UI guide](https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md) covers the rendering contract.
 
 ## Where to go next
