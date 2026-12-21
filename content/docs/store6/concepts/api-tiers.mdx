@@ -24,13 +24,14 @@ experimental member must live next to stable API. The compiler says:
 Inside `store6-core`, you meet it in two places:
 
 - **Every type in the seam package.** These are the interfaces you implement to plug in your own
-  infrastructure. There is one exception, covered below.
+  infrastructure, and the types they exchange, such as `FetcherResult`.
 - **Every advanced builder option.** These are the interface overload `fetcher(Fetcher)`,
   `persistence`, `telemetry`, `overlay`, `bookkeeper`, `wallClock`, and `freshnessValidator`.
 
-The zero configuration path needs no opt in. `store { }`, the lambda `fetcher { }`,
-`fetcherOfResult`, and `maxIdleKeys` are on the stable track. You can build and run a complete
-store without an annotation. The opt in appears when you go past the defaults:
+The zero configuration path needs no opt in. `store { }`, the lambda `fetcher { }`, and
+`maxIdleKeys` are on the stable track. You can build and run a complete store without an
+annotation. `fetcherOfResult` has no annotation of its own, but its lambda returns the experimental
+`FetcherResult` type, so you opt in to call it. The opt in appears when you go past the defaults:
 
 ```kotlin
 import org.mobilenativefoundation.store6.core.ExperimentalStoreApi
@@ -38,8 +39,8 @@ import org.mobilenativefoundation.store6.core.store
 
 @OptIn(ExperimentalStoreApi::class)
 val users = store<UserKey, User> {
-    fetcher { key -> api.getUser(key.id) }  // stable — needs no opt-in
-    persistence(userSourceOfTruth)          // experimental knob — the reason for @OptIn
+    fetcher { key -> api.getUser(key.id) }  // needs no opt in
+    persistence(userSourceOfTruth)          // experimental option that needs @OptIn
 }
 ```
 
@@ -123,9 +124,8 @@ acknowledgement path is complete. If that work isn't complete at beta01, those t
 `@ExperimentalStoreApi` outside the frozen tier, and the rest of core freezes. See the
 [roadmap](/docs/store6/roadmap) for the freeze timeline.
 
-`FetcherResult` is the one seam type without an experimental marker. The stable `fetcherOfResult`
-builder member takes a lambda that returns `FetcherResult<V>`, and a stable signature can't require
-an experimental type. So you can use `FetcherResult` without opting in.
+`FetcherResult` is also in the seam package and carries the same marker. Any code that names it needs
+the opt in, including a `fetcherOfResult` lambda.
 
 ## Know what opting in commits you to
 

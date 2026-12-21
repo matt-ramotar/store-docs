@@ -12,7 +12,7 @@ Source kind: site-authored; source path: content/docs/store6/mutations/pending-w
 > every public symbol carries `@ExperimentalStoreApi`. Its shapes can change or be removed in any
 > release. Read the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md) before you adopt it.
 
-## Two affordances that look alike and are not
+## Distinguish pending writes from freshness
 
 > **Note**
 >

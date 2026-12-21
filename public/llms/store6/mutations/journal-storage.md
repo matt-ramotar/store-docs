@@ -20,7 +20,7 @@ Source kind: site-authored; source path: content/docs/store6/mutations/journal-s
 > acceptance followed by process death before the local acknowledgement receipt commits leaves the
 > intent `INFLIGHT`. Restart can replay the same immutable generation with the same idempotency key.
 > Once the receipt is durable, restart can repeat adoption, effect application, or retirement
-> finalization, but it does not push again that generation. Make each endpoint idempotent, or key it by
+> finalization, but it doesn't push that generation again. Make each endpoint idempotent, or key it by
 > mutation identity.
 
 ## The default is in memory
@@ -128,6 +128,7 @@ Storage implementations must also preserve these representation rules:
 * Copy every byte array on entry and again on delivery.
 * Allocate local IDs for intents and failure evidence through the interface's insertion methods.
 * Return records in the contract's deterministic orders:
+  * Clients: client ID.
   * Intents and executions: client sequence.
   * Attempts and acknowledgements: client sequence, then generation.
   * Failures: local failure ID.

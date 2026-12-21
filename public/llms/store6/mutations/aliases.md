@@ -123,7 +123,7 @@ MutationStore persists an ACKED receipt and PENDING alias before adopting the ec
 > echo. Remote acceptance followed by process death before that local transaction
 > commits leaves the intent `INFLIGHT`. Restart can replay the same immutable generation with the same
 > idempotency key. Once the receipt is durable, restart can repeat adoption, effect application, or
-> retirement finalization, but it does not push again that generation. Make the endpoint idempotent or
+> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent or
 > key it by mutation identity.
 
 Durable identity is exactly the string pair `(namespace.value, canonicalId())`. It is never object

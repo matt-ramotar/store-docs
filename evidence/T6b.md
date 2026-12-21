@@ -141,9 +141,9 @@ surfaces:
 The reference root must contain exactly those two module directories. The
 module directories and every descendant must remain non-symlinks. Nested Dokka
 HTML and support assets do not become page routes or extras. The derived
-contract remains 79 page routes and 42 entries in `evidence/T8-extras.txt`;
-neither `evidence/T8-extras.txt`, the live inventory, nor `lib/nav.ts` was
-changed in this lane.
+contract was 79 page routes and 42 entries in `evidence/T8-extras.txt` at the
+initial integration. The file has 52 entries as of 2026-12-21, including the
+`/docs/store6/platforms` page added with the v6.0.0-alpha01 pin.
 
 ## Refresh workflow integration
 
@@ -157,18 +157,30 @@ match, applies the patch to the index, rechecks the patched lock and residue,
 then creates one commit before exposing the token only to the final rolling-PR
 step. Store6 code never runs in the token-bearing job.
 
-The pre-release schedule and manual dispatch follow main. After the first
-`6.0.0-alpha01` tag, scheduled runs become green no-ops and manual dispatches
-require exactly one valid Store6 `6.x` release tag at the selected commit. A
+The first release tag, `v6.0.0-alpha01`, exists, so scheduled runs are green
+no-ops. A manual dispatch requires exactly one valid `v6.*` release tag at the
+selected commit, and an empty ref resolves the newest `v6.*` tag. A
 release-tag regression now requires regeneration even when the tag points at
 the already-pinned SHA and requires the support-matrix, overview-hash, and
 release-notes decisions in the same PR. The release refresh is published only
 to the rolling `docs-sync/repin` branch; its pull request is created or refreshed
 before the workflow exits red for the required human editorial review.
 
-## Verification results
+## Verification results on 2026-12-21
 
-The final Node 22 focused run is:
+`scripts/test-t6b-reference.mjs` reports for the regenerated trees:
+
+```json
+{"verificationMode":"legacy-integrity","customThemePagesChecked":0,"htmlFilesChecked":608,"moduleRootsChecked":2,"referenceFiles":718,"scriptsChecked":6060}
+```
+
+Sync checked 14 locked outputs, snippets checked 35 regions across 40 page
+references, and claims checked 505 records and 588 anchors. The production
+build and the crawl did not run for this regeneration.
+
+## Verification results on 2026-08-12
+
+This section records the initial integration. The final Node 22 focused run is:
 
 ```sh
 /opt/homebrew/opt/node@22/bin/node --test \

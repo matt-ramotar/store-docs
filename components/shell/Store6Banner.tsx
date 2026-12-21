@@ -6,7 +6,7 @@ export function Store6Banner() {
       className="bg-surface-secondary text-foreground-secondary px-4 py-2 text-center text-xs leading-5"
       role="note"
     >
-      Store 6 is in alpha. 6.0.0-alpha01 is on Maven Central, and APIs can change before beta01.
+      Store 6 is in alpha. 6.0.0-alpha01 is on Maven Central, and its APIs can change.
     </div>
   );
 }

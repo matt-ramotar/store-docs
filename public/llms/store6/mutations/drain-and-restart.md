@@ -17,8 +17,8 @@ Source kind: site-authored; source path: content/docs/store6/mutations/drain-and
 > **A mutation endpoint must accept the same push twice.** Remote acceptance followed by process death
 > before the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart
 > can replay the same immutable generation with the same idempotency key. Once the receipt is durable,
-> restart can repeat adoption, effect application, or retirement finalization, but it does not push again
-> that generation. Make the endpoint idempotent, or key it by mutation identity. The
+> restart can repeat adoption, effect application, or retirement finalization, but it doesn't push
+> that generation again. Make the endpoint idempotent, or key it by mutation identity. The
 > [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines the full acknowledgement contract.
 
 ## What a drain is

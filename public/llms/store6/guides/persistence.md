@@ -187,11 +187,15 @@ class MySourceOfTruthContractTest : SourceOfTruthContractKit<MyKey, MyValue>() {
 }
 ```
 
-Every inherited `@Test` runs on every target you compile. The source of truth kit covers fifteen
-reader and write contracts. If your implementation also supplies a bookkeeper, add
-`BookkeeperContractKit`. Its six contracts cover canonical identity, failure state, success reset,
-and watermark staleness. The [testing guide](https://store.mobilenativefoundation.org/llms/store6/guides/testing.md) covers the broader Store
-test surface.
+Every inherited `@Test` runs on every target you compile. For the source of truth kit, those tests
+cover reader, write, and delete behavior. If your implementation also supplies a bookkeeper, add
+`BookkeeperContractKit`. Its inherited tests cover canonical identity, failure state, success reset,
+and watermark staleness.
+
+Both kits also have public checks without `@Test`, which run only when you call them from your own
+tests. In the source of truth kit, they cover cancellation and rollback. The
+[testing guide](https://store.mobilenativefoundation.org/docs/store6/guides/testing#certify-custom-seams-with-contract-kits) shows how to
+add them.
 
 > **Note**
 >

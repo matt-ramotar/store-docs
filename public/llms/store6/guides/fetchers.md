@@ -36,12 +36,13 @@ val users = store<UserKey, User> {
 
 * `fetcher { key -> value }` returns a value or throws. A returned value becomes
   `FetcherResult.Success`. A thrown exception becomes a fetch failure.
-* `fetcherOfResult { key -> result }` lets the lambda return any `FetcherResult`. Its name follows
-  the Store 5 `Fetcher.ofResult` form.
+* `fetcherOfResult { key -> result }` lets the lambda return any `FetcherResult`, which is an
+  experimental type. Its name follows the Store 5 `Fetcher.ofResult` form.
 * `fetcher(fetcher)` installs the `Fetcher<K, V>` seam interface. This overload is experimental,
   and it is the only form that receives an ETag for a conditional request.
 
-Each form looks like this:
+Each form looks like this. The second and third forms need `@OptIn(ExperimentalStoreApi::class)`.
+Put it on the declaration, as `conditionalUsers` does, or on the file:
 
 ```kotlin
 val plainUsers = store<UserKey, User> {
@@ -65,8 +66,8 @@ one is installed. Registrations don't form a fallback chain.
 
 > **Note**
 >
-> The lambda `fetcher` and `fetcherOfResult` members are stable. The interface overload and `Fetcher`
-> itself are `@ExperimentalStoreApi`, so calling that overload requires the experimental opt in.
+> Only the lambda `fetcher` works without an opt in. `FetcherResult`, the interface overload, and
+> `Fetcher` itself are `@ExperimentalStoreApi`, so the other two forms require the experimental opt in.
 > Implementing `Fetcher` also requires the `DelicateStoreApi` subclass opt in. Read
 > [API tiers](https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md) and the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md)
 > before you adopt the seam.
@@ -85,8 +86,8 @@ resolves to the stable lambda overload, not the experimental seam overload.
 | `Error(cause)`         | The fetch failed. It is equivalent to throwing `cause` from the fetcher.                                 |
 | `Deleted`              | The server reports that the value no longer exists.                                                      |
 
-The result type has no experimental annotation, because the stable `fetcherOfResult` member
-returns it. You can use it without opting in to the `Fetcher` interface.
+`FetcherResult` is `@ExperimentalStoreApi`. Code that uses it, including a `fetcherOfResult` lambda,
+needs `@OptIn(ExperimentalStoreApi::class)`.
 
 Fetch failures become `StoreError.Fetch` on the read paths. See
 [Errors and failure handling](https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md) for how `stream` and `get` deliver that
@@ -134,7 +135,8 @@ schedules no background retry, and a later Store call is new demand, not a conti
 failed call.
 
 Put retries, backoff, circuit breaking, and fallback endpoints inside the fetcher body, as in this
-example. `BackendFailure` and its `retryable` property are app types, not Store APIs. Keep
+example. It needs the experimental opt in because it returns `FetcherResult`. `BackendFailure` and
+its `retryable` property are app types, not Store APIs. Keep
 coroutine cancellation outside that exception hierarchy so it still propagates.
 
 ```kotlin

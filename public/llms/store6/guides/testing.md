@@ -177,6 +177,24 @@ class MyBookkeeperContractTest : BookkeeperContractKit() {
 }
 ```
 
+### Run the checks that aren't inherited
+
+Extending a kit doesn't run every check. Some checks are public functions without `@Test`, and each
+one needs a test in your class that calls it:
+
+```kotlin
+@Test
+fun cancelledCaller() = mutations_cancelledCaller_obeyOutcome()
+```
+
+* **`SourceOfTruthContractKit`**: the functions that start with `mutations_` and `transactions_`
+  check cancellation and rollback. The `transactions_` functions apply to a
+  `TransactionalSourceOfTruth`.
+* **`BookkeeperContractKit`**: the remaining functions check watermark order, `forget`, storage
+  failures, and cancellation.
+
+Checks that take a fixture parameter also need a fault fixture wired into your storage boundary.
+
 Read the [persistence guide](https://store.mobilenativefoundation.org/llms/store6/guides/persistence.md) for the contracts these suites
 certify. The [Room adapter](https://store.mobilenativefoundation.org/llms/store6/room.md) and
 [SQLDelight adapter](https://store.mobilenativefoundation.org/llms/store6/sqldelight.md) are concrete implementations that run the kits.

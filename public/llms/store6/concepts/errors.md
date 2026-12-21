@@ -104,7 +104,7 @@ failure. See [Memory, eviction, and store lifecycle](https://store.mobilenativef
 
 ## Know where Missing comes from
 
-`StoreError.Missing` has four sources:
+`StoreError.Missing` has five sources:
 
 1. **`Freshness.LocalOnly` with nothing local.** `LocalOnly` never calls the fetcher. When no
    value is resident and the source of truth finds nothing, the read fails with `Missing`. It
@@ -114,7 +114,9 @@ failure. See [Memory, eviction, and store lifecycle](https://store.mobilenativef
 3. **A fetcher that returns `FetcherResult.Deleted`.** The remote value was deleted. Store clears
    the resident value and forgets its freshness, and streams and waiters receive `Missing`. The
    deletion doesn't trigger a refetch.
-4. **A custom validator that returns `Skip` with no resident value.** If you install a custom
+4. **A fetcher that returns `FetcherResult.NotModified` with no resident value.** There is no value
+   to revalidate, so the read fails with `Missing`.
+5. **A custom validator that returns `Skip` with no resident value.** If you install a custom
    `FreshnessValidator` through the experimental seam, a `FetchPlan.Skip` decision with no
    resident value yields `Missing`. `get` throws, and `stream` emits `Error`.
 

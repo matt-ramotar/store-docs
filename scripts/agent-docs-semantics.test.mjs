@@ -169,7 +169,7 @@ test("SupportMatrix semantic adapter emits eight complete rows and both target g
   assert.deepEqual(tree.map(node => node.type), ["paragraph", "table", "paragraph", "paragraph", "paragraph"]);
   assert.deepEqual(tree[1].align, [null, null, null, null, null]);
   assert.deepEqual(tree[1].children.map(row => row.children.map(flatten)), [
-    ["Module", "API tier", "Release target", "Targets", "Notes"],
+    ["Module", "API tier", "Release", "Targets", "Notes"],
     ...modules.map(module => [module.module, module.tier, module.release, module.targets, module.detail ?? ""]),
   ]);
   assert.equal(flatten(tree[0]), supportIntro.map(token => typeof token === "string" ? token : token.label).join(""));

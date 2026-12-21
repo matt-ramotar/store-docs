@@ -195,7 +195,7 @@ don't perform I/O, and don't call back into Store.
 
 > **Note**
 >
-> **A projector that throws parks the intent permanently.** Store reports the exact throwable through
+> **A projector or `stales` function that throws parks the intent permanently.** Store reports the exact throwable through
 > `MutationStore.poisoned`, records a normalized durable `PROJECTION` failure, and never returns that
 > parked sequence to the FIFO. The throwable itself doesn't survive a restart. Use
 > [inspection](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) to read the durable dead letter.

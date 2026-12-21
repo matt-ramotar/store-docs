@@ -30,7 +30,7 @@ flight. Store 6 puts that coordination behind one typed read contract, so you do
 every endpoint.
 
 You describe a key and a fetcher. Store shares one fetch among concurrent requests for the same
-key, tracks staleness, handles invalidation, and bounds memory. The `store6-*` artifacts can sit
+key, tracks staleness, handles invalidation, and bounds idle engines. The `store6-*` artifacts can sit
 next to Store 5 for the whole 6.x major, so you can migrate one screen at a time.
 
 Store 6 has these primary areas:
@@ -91,7 +91,7 @@ adapter runs only where its database runtime is available.
 
 Read the [Stability](https://store.mobilenativefoundation.org/llms/store6/stability.md) policy and [API tiers](https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md) guidance for these classifications.
 
-| Module                      | API tier     | Release target   | Targets                                                                                                                                | Notes                                                    |
+| Module                      | API tier     | Release          | Targets                                                                                                                                | Notes                                                    |
 | --------------------------- | ------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `store6-core`               | Stable track | alpha01          | Canonical 12                                                                                                                           | The API is not frozen until the beta01 freeze candidate. |
 | `store6-testing`            | Experimental | alpha01          | Canonical 12                                                                                                                           |                                                          |

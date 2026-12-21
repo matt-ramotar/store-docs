@@ -125,7 +125,7 @@ test('semantic components retain the independently frozen human-facing content',
   const tables = [...walk(tree)].filter(node => node.type === 'table');
   assert.deepEqual(tables[0].children[0].children.map(textOf), ['Origin', 'Resolution boundary', 'Meaning']);
   assert.deepEqual(tableValues(tables[0]), expectedOrigins);
-  assert.deepEqual(tables[1].children[0].children.map(textOf), ['Module', 'API tier', 'Release target', 'Targets', 'Notes']);
+  assert.deepEqual(tables[1].children[0].children.map(textOf), ['Module', 'API tier', 'Release', 'Targets', 'Notes']);
   assert.deepEqual(tableValues(tables[1]), expectedModules);
 
   const notice = [...walk(tree)].find(node => node.type === 'blockquote' && textOf(node.children[0]) === 'Info: Important default');

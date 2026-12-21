@@ -262,7 +262,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 270,
             "end": 271
@@ -364,7 +364,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 266,
             "end": 267
@@ -451,7 +451,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 274,
             "end": 275
@@ -519,7 +519,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 222,
             "end": 223
@@ -570,7 +570,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 226,
             "end": 227
@@ -621,7 +621,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 206,
             "end": 207
@@ -706,7 +706,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "3621940dea393cc509c0c54203f9c945f9f0112b772985feca6ccd2e5f454b3e",
+          "sha256": "8c799b8d8b5b6c92f53d8ca99782ddf2bbdb3ce9bf9a14214787d3a1a6fc5faf",
           "lines": {
             "start": 210,
             "end": 211
@@ -2142,7 +2142,7 @@
     {
       "id": "docs/store6/concepts/api-tiers/007",
       "page": "/docs/store6/concepts/api-tiers",
-      "claim": "In StoreBuilder, the lambda fetcher, fetcherOfResult, and maxIdleKeys are stable, while fetcher(Fetcher), persistence, telemetry, overlay, bookkeeper, wallClock, and freshnessValidator are @ExperimentalStoreApi installs",
+      "claim": "In StoreBuilder, the lambda fetcher and maxIdleKeys need no opt in. fetcherOfResult has no annotation but its lambda returns the experimental FetcherResult, so calling it needs the opt in. fetcher(Fetcher), persistence, telemetry, overlay, bookkeeper, wallClock, and freshnessValidator are @ExperimentalStoreApi installs",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -2153,13 +2153,22 @@
             "start": 136,
             "end": 136
           }
+        },
+        {
+          "repository": "store6",
+          "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/StoreBuilder.kt",
+          "sha256": "a356c82f685a4e7c7f43818c7f42850313144ee289ca00e2e936ed6f6b6716a0",
+          "lines": {
+            "start": 88,
+            "end": 88
+          }
         }
       ]
     },
     {
       "id": "docs/store6/concepts/api-tiers/008",
       "page": "/docs/store6/concepts/api-tiers",
-      "claim": "FetcherResult carries no experimental marker because the stable fetcherOfResult builder member needs it — the one seam type reachable without opt-in",
+      "claim": "FetcherResult is a seam type marked @ExperimentalStoreApi, so code that names it needs the opt in, including a fetcherOfResult lambda",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -2167,7 +2176,7 @@
           "path": "core/src/commonMain/kotlin/org/mobilenativefoundation/store6/core/seam/FetcherResult.kt",
           "sha256": "a1d28ea0c5754b476010fa8198021f07c718f729ba356e277d7afa095d2cd528",
           "lines": {
-            "start": 24,
+            "start": 23,
             "end": 24
           }
         }
@@ -2414,16 +2423,25 @@
     {
       "id": "docs/store6/guides/persistence/007",
       "page": "/docs/store6/guides/persistence",
-      "claim": "SourceOfTruthContractKit and BookkeeperContractKit are abstract test classes whose inherited @Test members execute on every compiled target; together they cover 15 source-of-truth and 6 bookkeeping contracts",
+      "claim": "SourceOfTruthContractKit and BookkeeperContractKit run every inherited @Test on every compiled target. Checks without @Test need an explicit test wrapper in the consumer, and fault checks also need an adapter fixture",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "room/README.md",
-          "sha256": "d3b141018e905a14f2743734ebbdaa1f9e9ddecf090d58ccec0abef9fe3eb378",
+          "path": "testing/src/commonMain/kotlin/org/mobilenativefoundation/store6/testing/SourceOfTruthContractKit.kt",
+          "sha256": "80070e55cfc90115c136dd2026434a867d13ba56d1db598b27b90857c95fdd94",
           "lines": {
-            "start": 157,
-            "end": 158
+            "start": 31,
+            "end": 33
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "testing/src/commonMain/kotlin/org/mobilenativefoundation/store6/testing/BookkeeperContractKit.kt",
+          "sha256": "f0b5509563dd55ed79512a081bb5e9f014d7e295a82d2f074740c6aef7e2ee2e",
+          "lines": {
+            "start": 24,
+            "end": 26
           }
         }
       ]

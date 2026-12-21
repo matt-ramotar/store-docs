@@ -21,8 +21,8 @@ behavior.
 >
 > The `org.mobilenativefoundation.store6.core.seam` package is a freeze candidate and is not frozen.
 > To implement its fetcher, persistence, bookkeeping, clock, telemetry, or overlay seams, you opt in
-> to the experimental API. Result types that stable builder members use, such as `FetcherResult`,
-> work without that opt in. The mutation rows are in the
+> to the experimental API. `FetcherResult`, which `fetcherOfResult` returns, needs the same opt in.
+> The mutation rows are in the
 > separate experimental `store6-mutations` artifact, where every public symbol is experimental.
 
 | Store 5 component             | Store 6 replacement                                                                                                                                                                                         | Learn it here                                                                                                                                                                                                                                     |

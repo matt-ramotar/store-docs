@@ -356,13 +356,14 @@ experimental member must live next to stable API. The compiler says:
 Inside `store6-core`, you meet it in two places:
 
 * **Every type in the seam package.** These are the interfaces you implement to plug in your own
-  infrastructure. There is one exception, covered below.
+  infrastructure, and the types they exchange, such as `FetcherResult`.
 * **Every advanced builder option.** These are the interface overload `fetcher(Fetcher)`,
   `persistence`, `telemetry`, `overlay`, `bookkeeper`, `wallClock`, and `freshnessValidator`.
 
-The zero configuration path needs no opt in. `store { }`, the lambda `fetcher { }`,
-`fetcherOfResult`, and `maxIdleKeys` are on the stable track. You can build and run a complete
-store without an annotation. The opt in appears when you go past the defaults:
+The zero configuration path needs no opt in. `store { }`, the lambda `fetcher { }`, and
+`maxIdleKeys` are on the stable track. You can build and run a complete store without an
+annotation. `fetcherOfResult` has no annotation of its own, but its lambda returns the experimental
+`FetcherResult` type, so you opt in to call it. The opt in appears when you go past the defaults:
 
 ```kotlin
 import org.mobilenativefoundation.store6.core.ExperimentalStoreApi
@@ -370,8 +371,8 @@ import org.mobilenativefoundation.store6.core.store
 
 @OptIn(ExperimentalStoreApi::class)
 val users = store<UserKey, User> {
-    fetcher { key -> api.getUser(key.id) }  // stable — needs no opt-in
-    persistence(userSourceOfTruth)          // experimental knob — the reason for @OptIn
+    fetcher { key -> api.getUser(key.id) }  // needs no opt in
+    persistence(userSourceOfTruth)          // experimental option that needs @OptIn
 }
 ```
 
@@ -455,9 +456,8 @@ acknowledgement path is complete. If that work isn't complete at beta01, those t
 `@ExperimentalStoreApi` outside the frozen tier, and the rest of core freezes. See the
 [roadmap](https://store.mobilenativefoundation.org/llms/store6/roadmap.md) for the freeze timeline.
 
-`FetcherResult` is the one seam type without an experimental marker. The stable `fetcherOfResult`
-builder member takes a lambda that returns `FetcherResult<V>`, and a stable signature can't require
-an experimental type. So you can use `FetcherResult` without opting in.
+`FetcherResult` is also in the seam package and carries the same marker. Any code that names it needs
+the opt in, including a `fetcherOfResult` lambda.
 
 ## Know what opting in commits you to
 
@@ -578,7 +578,7 @@ failure. See [Memory, eviction, and store lifecycle](https://store.mobilenativef
 
 ## Know where Missing comes from
 
-`StoreError.Missing` has four sources:
+`StoreError.Missing` has five sources:
 
 1. **`Freshness.LocalOnly` with nothing local.** `LocalOnly` never calls the fetcher. When no
    value is resident and the source of truth finds nothing, the read fails with `Missing`. It
@@ -588,7 +588,9 @@ failure. See [Memory, eviction, and store lifecycle](https://store.mobilenativef
 3. **A fetcher that returns `FetcherResult.Deleted`.** The remote value was deleted. Store clears
    the resident value and forgets its freshness, and streams and waiters receive `Missing`. The
    deletion doesn't trigger a refetch.
-4. **A custom validator that returns `Skip` with no resident value.** If you install a custom
+4. **A fetcher that returns `FetcherResult.NotModified` with no resident value.** There is no value
+   to revalidate, so the read fails with `Missing`.
+5. **A custom validator that returns `Skip` with no resident value.** If you install a custom
    `FreshnessValidator` through the experimental seam, a `FetchPlan.Skip` decision with no
    resident value yields `Missing`. `get` throws, and `stream` emits `Error`.
 
@@ -917,7 +919,10 @@ This has two consequences:
 ## Know what durable means with zero configuration
 
 The defaults are an in memory source of truth and an in memory bookkeeper. Nothing is written to
-disk until you install `persistence(...)`.
+disk until you install `persistence(...)`. The default source of truth keeps one cell for each
+distinct key written, and the default bookkeeper keeps one record for each distinct key touched, for
+the lifetime of the store. `maxIdleKeys` doesn't bound either one. Install persistent
+implementations when the number of keys can grow without limit.
 
 With zero configuration, durable means outside the engine. That state survives eviction but not
 process death. To keep values and freshness bookkeeping across restarts, install a
@@ -2001,12 +2006,13 @@ val users = store<UserKey, User> {
 
 * `fetcher { key -> value }` returns a value or throws. A returned value becomes
   `FetcherResult.Success`. A thrown exception becomes a fetch failure.
-* `fetcherOfResult { key -> result }` lets the lambda return any `FetcherResult`. Its name follows
-  the Store 5 `Fetcher.ofResult` form.
+* `fetcherOfResult { key -> result }` lets the lambda return any `FetcherResult`, which is an
+  experimental type. Its name follows the Store 5 `Fetcher.ofResult` form.
 * `fetcher(fetcher)` installs the `Fetcher<K, V>` seam interface. This overload is experimental,
   and it is the only form that receives an ETag for a conditional request.
 
-Each form looks like this:
+Each form looks like this. The second and third forms need `@OptIn(ExperimentalStoreApi::class)`.
+Put it on the declaration, as `conditionalUsers` does, or on the file:
 
 ```kotlin
 val plainUsers = store<UserKey, User> {
@@ -2030,8 +2036,8 @@ one is installed. Registrations don't form a fallback chain.
 
 > **Note**
 >
-> The lambda `fetcher` and `fetcherOfResult` members are stable. The interface overload and `Fetcher`
-> itself are `@ExperimentalStoreApi`, so calling that overload requires the experimental opt in.
+> Only the lambda `fetcher` works without an opt in. `FetcherResult`, the interface overload, and
+> `Fetcher` itself are `@ExperimentalStoreApi`, so the other two forms require the experimental opt in.
 > Implementing `Fetcher` also requires the `DelicateStoreApi` subclass opt in. Read
 > [API tiers](https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md) and the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md)
 > before you adopt the seam.
@@ -2050,8 +2056,8 @@ resolves to the stable lambda overload, not the experimental seam overload.
 | `Error(cause)`         | The fetch failed. It is equivalent to throwing `cause` from the fetcher.                                 |
 | `Deleted`              | The server reports that the value no longer exists.                                                      |
 
-The result type has no experimental annotation, because the stable `fetcherOfResult` member
-returns it. You can use it without opting in to the `Fetcher` interface.
+`FetcherResult` is `@ExperimentalStoreApi`. Code that uses it, including a `fetcherOfResult` lambda,
+needs `@OptIn(ExperimentalStoreApi::class)`.
 
 Fetch failures become `StoreError.Fetch` on the read paths. See
 [Errors and failure handling](https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md) for how `stream` and `get` deliver that
@@ -2099,7 +2105,8 @@ schedules no background retry, and a later Store call is new demand, not a conti
 failed call.
 
 Put retries, backoff, circuit breaking, and fallback endpoints inside the fetcher body, as in this
-example. `BackendFailure` and its `retryable` property are app types, not Store APIs. Keep
+example. It needs the experimental opt in because it returns `FetcherResult`. `BackendFailure` and
+its `retryable` property are app types, not Store APIs. Keep
 coroutine cancellation outside that exception hierarchy so it still propagates.
 
 ```kotlin
@@ -2417,11 +2424,15 @@ class MySourceOfTruthContractTest : SourceOfTruthContractKit<MyKey, MyValue>() {
 }
 ```
 
-Every inherited `@Test` runs on every target you compile. The source of truth kit covers fifteen
-reader and write contracts. If your implementation also supplies a bookkeeper, add
-`BookkeeperContractKit`. Its six contracts cover canonical identity, failure state, success reset,
-and watermark staleness. The [testing guide](https://store.mobilenativefoundation.org/llms/store6/guides/testing.md) covers the broader Store
-test surface.
+Every inherited `@Test` runs on every target you compile. For the source of truth kit, those tests
+cover reader, write, and delete behavior. If your implementation also supplies a bookkeeper, add
+`BookkeeperContractKit`. Its inherited tests cover canonical identity, failure state, success reset,
+and watermark staleness.
+
+Both kits also have public checks without `@Test`, which run only when you call them from your own
+tests. In the source of truth kit, they cover cancellation and rollback. The
+[testing guide](https://store.mobilenativefoundation.org/docs/store6/guides/testing#certify-custom-seams-with-contract-kits) shows how to
+add them.
 
 > **Note**
 >
@@ -2757,6 +2768,24 @@ class MyBookkeeperContractTest : BookkeeperContractKit() {
     override fun createBookkeeper() = MyBookkeeper()
 }
 ```
+
+### Run the checks that aren't inherited
+
+Extending a kit doesn't run every check. Some checks are public functions without `@Test`, and each
+one needs a test in your class that calls it:
+
+```kotlin
+@Test
+fun cancelledCaller() = mutations_cancelledCaller_obeyOutcome()
+```
+
+* **`SourceOfTruthContractKit`**: the functions that start with `mutations_` and `transactions_`
+  check cancellation and rollback. The `transactions_` functions apply to a
+  `TransactionalSourceOfTruth`.
+* **`BookkeeperContractKit`**: the remaining functions check watermark order, `forget`, storage
+  failures, and cancellation.
+
+Checks that take a fixture parameter also need a fault fixture wired into your storage boundary.
 
 Read the [persistence guide](https://store.mobilenativefoundation.org/llms/store6/guides/persistence.md) for the contracts these suites
 certify. The [Room adapter](https://store.mobilenativefoundation.org/llms/store6/room.md) and
@@ -3493,8 +3522,8 @@ behavior.
 >
 > The `org.mobilenativefoundation.store6.core.seam` package is a freeze candidate and is not frozen.
 > To implement its fetcher, persistence, bookkeeping, clock, telemetry, or overlay seams, you opt in
-> to the experimental API. Result types that stable builder members use, such as `FetcherResult`,
-> work without that opt in. The mutation rows are in the
+> to the experimental API. `FetcherResult`, which `fetcherOfResult` returns, needs the same opt in.
+> The mutation rows are in the
 > separate experimental `store6-mutations` artifact, where every public symbol is experimental.
 
 | Store 5 component             | Store 6 replacement                                                                                                                                                                                         | Learn it here                                                                                                                                                                                                                                     |
@@ -4309,7 +4338,7 @@ MutationStore persists an ACKED receipt and PENDING alias before adopting the ec
 > echo. Remote acceptance followed by process death before that local transaction
 > commits leaves the intent `INFLIGHT`. Restart can replay the same immutable generation with the same
 > idempotency key. Once the receipt is durable, restart can repeat adoption, effect application, or
-> retirement finalization, but it does not push again that generation. Make the endpoint idempotent or
+> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent or
 > key it by mutation identity.
 
 Durable identity is exactly the string pair `(namespace.value, canonicalId())`. It is never object
@@ -4845,8 +4874,8 @@ Source kind: site-authored; source path: content/docs/store6/mutations/drain-and
 > **A mutation endpoint must accept the same push twice.** Remote acceptance followed by process death
 > before the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart
 > can replay the same immutable generation with the same idempotency key. Once the receipt is durable,
-> restart can repeat adoption, effect application, or retirement finalization, but it does not push again
-> that generation. Make the endpoint idempotent, or key it by mutation identity. The
+> restart can repeat adoption, effect application, or retirement finalization, but it doesn't push
+> that generation again. Make the endpoint idempotent, or key it by mutation identity. The
 > [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines the full acknowledgement contract.
 
 ## What a drain is
@@ -4991,7 +5020,7 @@ Source kind: site-authored; source path: content/docs/store6/mutations/inspectio
 > the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can
 > replay the same immutable generation with the same idempotency key. Once the receipt is durable and
 > `MutationAcknowledged` can be emitted, restart can repeat adoption, effect application, or
-> retirement finalization, but it does not push again that generation. Make the endpoint idempotent, or
+> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent, or
 > key it by mutation identity. The [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines this contract.
 
 ## Two kinds of observability
@@ -5130,12 +5159,12 @@ withTimeoutOrNull(30_000L) {
 
 ## The poisoned flow
 
-`poisoned` reports a projector throw as a `PoisonedIntent` containing the exact local `Throwable`.
-For the durable execution path, a projector throw also parks the row with a normalized
-`PROJECTION` failure. The exact throwable is never persisted and does not cross restart.
+`poisoned` reports a throw from a projector or a `stales` function as a `PoisonedIntent` containing
+the exact local `Throwable`. For the durable execution path, the throw also parks the row with a
+normalized `PROJECTION` failure. The exact throwable is never persisted and does not cross restart.
 
 The flow replays up to 16 reports within the process and drops the oldest under pressure. Fix the
-projector rather than treating the report as retry policy. See
+function rather than treating the report as retry policy. See
 [Authoring mutators](https://store.mobilenativefoundation.org/llms/store6/mutations/mutators.md).
 
 ## KeyEvents
@@ -5191,7 +5220,7 @@ Source kind: site-authored; source path: content/docs/store6/mutations/journal-s
 > acceptance followed by process death before the local acknowledgement receipt commits leaves the
 > intent `INFLIGHT`. Restart can replay the same immutable generation with the same idempotency key.
 > Once the receipt is durable, restart can repeat adoption, effect application, or retirement
-> finalization, but it does not push again that generation. Make each endpoint idempotent, or key it by
+> finalization, but it doesn't push that generation again. Make each endpoint idempotent, or key it by
 > mutation identity.
 
 ## The default is in memory
@@ -5299,6 +5328,7 @@ Storage implementations must also preserve these representation rules:
 * Copy every byte array on entry and again on delivery.
 * Allocate local IDs for intents and failure evidence through the interface's insertion methods.
 * Return records in the contract's deterministic orders:
+  * Clients: client ID.
   * Intents and executions: client sequence.
   * Attempts and acknowledgements: client sequence, then generation.
   * Failures: local failure ID.
@@ -5540,7 +5570,7 @@ don't perform I/O, and don't call back into Store.
 
 > **Note**
 >
-> **A projector that throws parks the intent permanently.** Store reports the exact throwable through
+> **A projector or `stales` function that throws parks the intent permanently.** Store reports the exact throwable through
 > `MutationStore.poisoned`, records a normalized durable `PROJECTION` failure, and never returns that
 > parked sequence to the FIFO. The throwable itself doesn't survive a restart. Use
 > [inspection](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) to read the durable dead letter.
@@ -5606,7 +5636,7 @@ Source kind: site-authored; source path: content/docs/store6/mutations/pending-w
 > every public symbol carries `@ExperimentalStoreApi`. Its shapes can change or be removed in any
 > release. Read the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md) before you adopt it.
 
-## Two affordances that look alike and are not
+## Distinguish pending writes from freshness
 
 > **Note**
 >
@@ -5821,7 +5851,9 @@ It can also configure these options:
 
 * Core Store options: `persistence`, `bookkeeper`, `telemetry`, `wallClock`,
   `freshnessValidator`, and `maxIdleKeys`, whose default is `128`.
-* Mutation options: `conflicts { }` and `journalStorage(...)`.
+* Mutation options: `conflicts { }`, `journalStorage(...)`, and `clientId(...)`. By default the
+  journal generates and persists the client ID. Read
+  [installation identity](https://store.mobilenativefoundation.org/docs/store6/stability#e-installation-identity) before you set it.
 
 There is no `overlay` option. The mutation engine installs the store's only projection layer. When
 `persistence` or `bookkeeper` is unset, the builder creates an in memory default and passes that
@@ -6605,7 +6637,7 @@ flight. Store 6 puts that coordination behind one typed read contract, so you do
 every endpoint.
 
 You describe a key and a fetcher. Store shares one fetch among concurrent requests for the same
-key, tracks staleness, handles invalidation, and bounds memory. The `store6-*` artifacts can sit
+key, tracks staleness, handles invalidation, and bounds idle engines. The `store6-*` artifacts can sit
 next to Store 5 for the whole 6.x major, so you can migrate one screen at a time.
 
 Store 6 has these primary areas:
@@ -6666,7 +6698,7 @@ adapter runs only where its database runtime is available.
 
 Read the [Stability](https://store.mobilenativefoundation.org/llms/store6/stability.md) policy and [API tiers](https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md) guidance for these classifications.
 
-| Module                      | API tier     | Release target   | Targets                                                                                                                                | Notes                                                    |
+| Module                      | API tier     | Release          | Targets                                                                                                                                | Notes                                                    |
 | --------------------------- | ------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `store6-core`               | Stable track | alpha01          | Canonical 12                                                                                                                           | The API is not frozen until the beta01 freeze candidate. |
 | `store6-testing`            | Experimental | alpha01          | Canonical 12                                                                                                                           |                                                          |
@@ -6763,9 +6795,10 @@ Optional functions and their defaults:
   which pages forward only.
 * `freshness { loadType -> Freshness }` sets Store freshness for each `LoadType`. The default is
   `Freshness.CachedOrFetch` for every load type.
-* `refreshKey { state -> PK? }` sets the refresh key from the current `PagingState`. By default the
-  page closest to the anchor contributes its previous key when present and its next key
-  otherwise. A state without an anchor or closest page returns `null`.
+* `refreshKey { state -> PK? }` sets the refresh key from the current `PagingState`. The
+  default returns the previous key of the page closest to the anchor. It returns `null` when that
+  page has no previous key, or when the state has no anchor or closest page. A `null` key restarts
+  paging from the initial page.
 * `itemsBefore` and `itemsAfter` set unloaded item counts. Both default to
   `PagingSource.LoadResult.Page.COUNT_UNDEFINED`.
 

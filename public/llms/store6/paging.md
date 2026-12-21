@@ -65,9 +65,10 @@ Optional functions and their defaults:
   which pages forward only.
 * `freshness { loadType -> Freshness }` sets Store freshness for each `LoadType`. The default is
   `Freshness.CachedOrFetch` for every load type.
-* `refreshKey { state -> PK? }` sets the refresh key from the current `PagingState`. By default the
-  page closest to the anchor contributes its previous key when present and its next key
-  otherwise. A state without an anchor or closest page returns `null`.
+* `refreshKey { state -> PK? }` sets the refresh key from the current `PagingState`. The
+  default returns the previous key of the page closest to the anchor. It returns `null` when that
+  page has no previous key, or when the state has no anchor or closest page. A `null` key restarts
+  paging from the initial page.
 * `itemsBefore` and `itemsAfter` set unloaded item counts. Both default to
   `PagingSource.LoadResult.Page.COUNT_UNDEFINED`.
 
