@@ -21,7 +21,7 @@ revision in your project. A matching name or major version alone does not establ
 | **View as Markdown** (in the dropdown)                                                      | Your agent can open a documentation URL and select the pages it needs.                                               |
 | **Set up in Cursor / VS Code** (in the dropdown)                                            | You want the skill setup guide for your editor.                                                                      |
 | **Open in ChatGPT / Claude** (in the dropdown)                                              | You want to ask questions about the page in a new chat. The link includes its public Markdown URL.                   |
-| [Store6 skill](https://store.mobilenativefoundation.org/llms/store6/agents/agent-skills.md) | Your coding agent supports skills and should check the project version before retrieving task-specific guides.       |
+| [Store6 skill](https://store.mobilenativefoundation.org/llms/store6/agents/agent-skills.md) | Your coding agent supports skills and should check the project version before retrieving the guides for a task.      |
 
 The page actions appear on Store6 guides with a Markdown export. See
 [LLM context](https://store.mobilenativefoundation.org/llms/store6/agents/llm-context.md) for the index, complete guide corpus, and source records.
@@ -43,8 +43,8 @@ it compiled or exercised in a test.
 ## Check the source identity
 
 The documentation manifest records the Store6 source revision and each page's provenance. Some
-pages are synchronized from that source; others are authored in the documentation site and retain
-their own source record. The shared revision does not mean every page was verified against it.
+pages are synced from that source. Others are written for this site and record their own source
+path and hash.
 
 The skill accepts a matching full source revision or an exact dependency coordinate that its
 manifest explicitly lists as verified. An unlisted version, including a mutable `SNAPSHOT`, is a

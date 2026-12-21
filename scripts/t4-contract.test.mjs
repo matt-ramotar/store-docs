@@ -244,17 +244,14 @@ test("B5 Store6 overview preserves the entry contract and exposes the complete a
     "/docs/store6/important-defaults",
   ]);
   assert.equal([...document.body.matchAll(/<Callout\b/g)].length, 0, "release notice is consolidated in the shell");
-  assert.match(readFileSync(resolve(ROOT, "components/shell/Store6Banner.tsx"), "utf8"), /Nothing in Store 6 is published yet/);
+  assert.match(readFileSync(resolve(ROOT, "components/shell/Store6Banner.tsx"), "utf8"), /6\.0\.0-alpha01 is on Maven Central/);
   assert.match(supportMatrixContent, /not frozen until the beta01 freeze candidate/);
   assert.match(document.body, /Build your first store/);
   assert.match(
     document.body,
     /code=\{`val users = store<UserKey, User> \{\n    fetcher \{ key -> FakeApi\.getUser\(key\.id\) \}\n\}`\}/,
   );
-  assert.match(
-    document.body,
-    /\n---\n\n\*Last verified: 2026-08-12 · `main` @ `c67a94ed`, pre-6\.0\.0-alpha01\*\n$/,
-  );
+  assert.doesNotMatch(document.body, /Last verified/);
 
   const startHereBlock = startHereContent.match(/export const startHereItems = \[([\s\S]*?)\] as const;/)?.[1];
   assert.ok(startHereBlock, "StartHereList must keep a shared static item model");
@@ -1293,11 +1290,11 @@ test("public source contains no symlinks", () => {
   }
 });
 
-test("planned overview revision retains exact source attribution and its first-store destination", () => {
+test("planned overview revision keeps its first-store destination", () => {
   const document = readFrontmatterDocument(STORE6_OVERVIEW_PATH);
   assert.equal(document.title, "Introduction");
   assert.match(document.body, /href="\/docs\/store6\/quickstart"[\s\S]*?Build your first store/);
-  assert.match(document.body, /Last verified: 2026-08-12 · `main` @ `c67a94ed`, pre-6\.0\.0-alpha01/);
+  assert.doesNotMatch(document.body, /Last verified/);
   const $ = cheerio.load(readStaticHtml("/docs/store6/overview"));
   assert.ok($('a[href="/docs/store6/quickstart"]').text().includes("Build your first store"));
 });

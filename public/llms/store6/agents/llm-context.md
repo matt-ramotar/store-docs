@@ -33,11 +33,9 @@ those references remain available.
 [/llms/store6-manifest.json](https://store.mobilenativefoundation.org/llms/store6-manifest.json) records the bundle identity, Store6 source
 revision, exact page hashes, and canonical and Markdown URLs.
 
-* A `source-synced` page records its upstream path, revision, and source-file hash.
-* A `site-authored` page records its documentation source path and hash. Its `sourceRevision` is
-  `null` unless that page has individually evidenced source attribution.
-* A visible **Source recorded** line preserves the page's authored attribution. It does not assert
-  a new verification date or a broader compatibility guarantee.
+* A page synced from Store (`kind` is `source-synced`) records its upstream path, revision, and source file hash.
+* A page written for this site (`kind` is `site-authored`) records its documentation source path and hash. Its
+  `sourceRevision` is `null`.
 
 The page hash describes the emitted Markdown bytes. The bundle identity also includes the inputs
 that supply component text and diagrams. The [skill](https://store.mobilenativefoundation.org/llms/store6/agents/agent-skills.md) checks these

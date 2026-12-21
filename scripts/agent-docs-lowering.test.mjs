@@ -17,7 +17,7 @@ const codeSlabPages = [
     path: 'content/docs/store6/overview.mdx',
     expected: {
       lang: 'kotlin',
-      title: 'Fetcher-only Store',
+      title: 'Store with a fetcher',
       value: 'val users = store<UserKey, User> {\n  fetcher { key -> FakeApi.getUser(key.id) }\n}',
     },
   },
@@ -25,7 +25,7 @@ const codeSlabPages = [
     path: 'content/docs/store6/concepts/freshness.mdx',
     expected: {
       lang: 'kotlin',
-      title: 'Per-call freshness',
+      title: 'Freshness on each call',
       value: 'val profile = users.get(UserKey("1"), Freshness.MaxAge(5.minutes))\n\nusers.stream(UserKey("1"), Freshness.LocalOnly).collect { result ->\n  render(result)\n}',
     },
   },

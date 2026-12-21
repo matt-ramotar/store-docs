@@ -98,7 +98,7 @@
         {
           "repository": "store-docs",
           "path": "scripts/t7-static-hero.test.mjs",
-          "sha256": "8c742c7c01fb275b0e8884922c7c0732ba49a76b253ba47d9012fa89440be4e5",
+          "sha256": "b9e69d0464ed7dc0e938476c00cb165d7cf863a499e1588fd07e6cc0fd5eea3e",
           "lines": {
             "start": 14,
             "end": 16
@@ -107,7 +107,7 @@
         {
           "repository": "store-docs",
           "path": "scripts/t7-static-hero.test.mjs",
-          "sha256": "8c742c7c01fb275b0e8884922c7c0732ba49a76b253ba47d9012fa89440be4e5",
+          "sha256": "b9e69d0464ed7dc0e938476c00cb165d7cf863a499e1588fd07e6cc0fd5eea3e",
           "lines": {
             "start": 138,
             "end": 164
@@ -262,7 +262,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 270,
             "end": 271
@@ -364,7 +364,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 266,
             "end": 267
@@ -451,7 +451,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 274,
             "end": 275
@@ -519,7 +519,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 222,
             "end": 223
@@ -570,7 +570,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 226,
             "end": 227
@@ -621,7 +621,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 206,
             "end": 207
@@ -706,7 +706,7 @@
         {
           "repository": "store-docs",
           "path": "evidence/T4-owned-targets.json",
-          "sha256": "ec3791c31155b1b1884d8355dde66dd06eb7f12c02b0efa6b1b396026737674e",
+          "sha256": "33450e4e214e8b3e2acee984457eff93f670e0c71aecf42cf81ec8512aef1fb0",
           "lines": {
             "start": 210,
             "end": 211
@@ -786,7 +786,7 @@
         {
           "repository": "store-docs",
           "path": "scripts/t7-static-hero.test.mjs",
-          "sha256": "8c742c7c01fb275b0e8884922c7c0732ba49a76b253ba47d9012fa89440be4e5",
+          "sha256": "b9e69d0464ed7dc0e938476c00cb165d7cf863a499e1588fd07e6cc0fd5eea3e",
           "lines": {
             "start": 123,
             "end": 136
@@ -2116,7 +2116,7 @@
     {
       "id": "docs/store6/concepts/api-tiers/006",
       "page": "/docs/store6/concepts/api-tiers",
-      "claim": "The seam package (15 files, an inventory CI checks on every pull request) is a freeze candidate, not frozen; Overlay and StoreWriteHandle freeze only after the acknowledgement-path atomicity work is complete, else they ship experimental outside the frozen tier at beta01 while the rest of core freezes.",
+      "claim": "The seam package is a freeze candidate, not frozen; Overlay and StoreWriteHandle freeze only after the acknowledgement-path atomicity work is complete, else they ship experimental outside the frozen tier at beta01 while the rest of core freezes.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -3619,7 +3619,7 @@
     {
       "id": "docs/store6/guides/extending/007",
       "page": "/docs/store6/guides/extending",
-      "claim": "The transactional-ack case study coalesces retirement signals until the confirmed echo is adopted via apply and confirmFresh, then restarts active collections whose contractually immediate first row recaptures authority; it is an unpublished buildability probe, not a general-purpose journal",
+      "claim": "The transactional-ack case study coalesces retirement signals until the confirmed echo is adopted via apply and confirmFresh, then restarts active collections whose contractually immediate first row recaptures authority; it is a buildability probe outside the published artifacts, not a general-purpose journal",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -3705,7 +3705,7 @@
     {
       "id": "docs/store6/guides/performance/001",
       "page": "/docs/store6/guides/performance",
-      "claim": "The benchmarks module is an unpublished JVM harness, neither a published artifact nor a public API.",
+      "claim": "The benchmarks module is a JVM harness in the Store repository, neither a published artifact nor a public API.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -3756,7 +3756,7 @@
     {
       "id": "docs/store6/guides/performance/004",
       "page": "/docs/store6/guides/performance",
-      "claim": "Hosted CI is smoke-grade: no hosted number may support a performance target, and only a local quiet-machine calibrate result may support a target proposal",
+      "claim": "Smoke results do not support a performance target; only a local calibrate result from a quiet machine can support a target proposal",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -3773,24 +3773,7 @@
     {
       "id": "docs/store6/guides/performance/005",
       "page": "/docs/store6/guides/performance",
-      "claim": "No numeric CI gate exists; workflows validate execution and result schema only",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "benchmarks/README.md",
-          "sha256": "ba25d71733e110951bd6320f1ca569d6d7ed449afce1f0f1756595993327edb3",
-          "lines": {
-            "start": 99,
-            "end": 101
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/guides/performance/006",
-      "page": "/docs/store6/guides/performance",
-      "claim": "The telemetry-off zero-overhead claim is structural plus measured: the none-vs-noop comparison estimates incremental configured-noop overhead and does not prove literal zero cost",
+      "claim": "With telemetry unset, call sites take the null path; the none-versus-noop comparison estimates the added cost of a configured sink with empty handlers and does not prove zero cost.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -3800,24 +3783,6 @@
           "lines": {
             "start": 88,
             "end": 95
-          }
-        }
-      ]
-    },
-    {
-      "id": "docs/store6/guides/performance/007",
-      "page": "/docs/store6/guides/performance",
-      "claim": "The JMH unset-versus-configured-no-op table that the devtools README published through store6 023f9f8 resolved no positive configured-no-op overhead, and its negative point estimates do not prove the no-op sink is faster.",
-      "verdict": "UNSAMPLED",
-      "anchors": [
-        {
-          "repository": "store6",
-          "path": "devtools/README.md",
-          "revision": "023f9f8bbade7832036bd2b6227677f27821d168",
-          "sha256": "897121f68cde3163f2081e1a85c96e93bd886ed0e9dd317911f4f65bc2b0350d",
-          "lines": {
-            "start": 80,
-            "end": 91
           }
         }
       ]
@@ -3910,7 +3875,7 @@
     {
       "id": "docs/store6/guides/swift/006",
       "page": "/docs/store6/guides/swift",
-      "claim": "Generated-Swift dumps for the Objective-C export and SKIE bridges are committed under core/api/swift and diffed on every pull request.",
+      "claim": "Generated Swift dumps for the Objective-C export and SKIE bridges are committed under core/api/swift and mutations/api/swift and compared by checkSwiftDumps.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -3920,6 +3885,15 @@
           "lines": {
             "start": 123,
             "end": 124
+          }
+        },
+        {
+          "repository": "store6",
+          "path": "build.gradle.kts",
+          "sha256": "b4d9a86c832558e9a789316bfa6b450e81a9c070d069deb67edc51ebfcf98b8a",
+          "lines": {
+            "start": 102,
+            "end": 110
           }
         }
       ]
@@ -5162,7 +5136,7 @@
     {
       "id": "docs/store6/mutations/drain-and-restart/006",
       "page": "/docs/store6/mutations/drain-and-restart",
-      "claim": "The internal exponential backoff between scheduled retries uses base 1,000 ms capped at 300,000 ms, and no public policy door exists — explicit drain passes are the override.",
+      "claim": "Mutation pacing uses an internal exponential backoff with jitter, it has no public configuration, and explicit drain passes are the override.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -5587,7 +5561,7 @@
     {
       "id": "docs/store6/migration/from-store5/002",
       "page": "/docs/store6/migration/from-store5",
-      "claim": "Store 5 is not end-of-life: it moves to fixes-only maintenance only at GA, with a dated end-of-life published at GA.",
+      "claim": "Store 5 is not end-of-life: it moves to fixes-only maintenance at 6.0.0, and its dated end-of-life is published with 6.0.0.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8715,7 +8689,7 @@
     {
       "id": "docs/store6/mutations/background-work/003",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a defaults mutation journal storage to memory, so process-death recovery requires host-installed durable storage; a scheduler cannot reconstruct intent that was never persisted.",
+      "claim": "Defaults mutation journal storage to memory, so process-death recovery requires host-installed durable storage; a scheduler cannot reconstruct intent that was never persisted.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8767,7 +8741,7 @@
     {
       "id": "docs/store6/mutations/background-work/005",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "In candidate b123c95a373f3629c23e797cb97e2bca18bb260a, watch subscribes to enqueue events before its unconditional launch pass, then observes enqueues only while its coroutine remains alive.",
+      "claim": "Watch subscribes to enqueue events before its unconditional launch pass, then observes enqueues only while its coroutine remains alive.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8784,7 +8758,7 @@
     {
       "id": "docs/store6/mutations/background-work/006",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a reconcile runs an unconditional pass for every idle registration, including retirement-checkpoint work that pending-write inspection does not expose.",
+      "claim": "Reconcile runs an unconditional pass for every idle registration, including retirement-checkpoint work that pending-write inspection does not expose.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8801,7 +8775,7 @@
     {
       "id": "docs/store6/mutations/background-work/007",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a runActivation attempts a persisted safety activation, continues the pass after scheduling failure, and deadlocks if called recursively from the same store's drain stack.",
+      "claim": "RunActivation attempts a persisted safety activation, continues the pass after scheduling failure, and deadlocks if called recursively from the same store's drain stack.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8818,7 +8792,7 @@
     {
       "id": "docs/store6/mutations/background-work/008",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "In candidate b123c95a373f3629c23e797cb97e2bca18bb260a, drainOnEnqueue defaults true; that fast path conflates enqueues and omits the pre-pass persisted safety activation, while false requests a zero-delay scheduled activation.",
+      "claim": "DrainOnEnqueue defaults true; that fast path conflates enqueues and omits the pre-pass persisted safety activation, while false requests a zero-delay scheduled activation.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8870,7 +8844,7 @@
     {
       "id": "docs/store6/mutations/background-work/010",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "In candidate b123c95a373f3629c23e797cb97e2bca18bb260a, unregister cancels a registration's watch and tracked activation, while close cancels watches but does not close registered stores or cancel persisted scheduler activations.",
+      "claim": "Unregister cancels a registration's watch and tracked activation, while close cancels watches but does not close registered stores or cancel persisted scheduler activations.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8896,7 +8870,7 @@
     {
       "id": "docs/store6/mutations/background-work/011",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a keeps mutation eligibility separate from coordinator scheduling delay; uncertain INFLIGHT transport replays the immutable generation with the same idempotency key and therefore requires an idempotent endpoint.",
+      "claim": "Keeps mutation eligibility separate from coordinator scheduling delay; uncertain INFLIGHT transport replays the immutable generation with the same idempotency key and therefore requires an idempotent endpoint.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8922,7 +8896,7 @@
     {
       "id": "docs/store6/mutations/background-work/012",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a defines pending writes as nonterminal journal intent and dead letters as terminal failures; coordinator events have no replay, may drop old entries, and are not settlement evidence.",
+      "claim": "Defines pending writes as nonterminal journal intent and dead letters as terminal failures; coordinator events have no replay, may drop old entries, and are not settlement evidence.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8948,7 +8922,7 @@
     {
       "id": "docs/store6/mutations/background-work/013",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "The drain tests include a restart fixture that reopens a store over the same in-memory storage object in one process; it does not prove disk persistence, process termination, OS wake-up, or device constraint enforcement.",
+      "claim": "The drain tests include a restart fixture that reopens a store over the same in-memory storage object in one process, so it does not cover disk storage or real process death.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -8974,7 +8948,7 @@
     {
       "id": "docs/store6/mutations/background-work/014",
       "page": "/docs/store6/mutations/background-work",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a's copied quickstart body requires an enclosing ExperimentalStoreApi opt-in and a coroutine or suspending function; its source fixture provides the file-level opt-in.",
+      "claim": "The copied drain quickstart body requires an enclosing ExperimentalStoreApi opt-in and a coroutine or suspending function; its source fixture provides the file-level opt-in.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9052,7 +9026,7 @@
     {
       "id": "docs/store6/meeseeks/002",
       "page": "/docs/store6/meeseeks",
-      "claim": "mutations-drain-meeseeks declares Android, JVM, iosArm64, iosSimulatorArm64, iosX64, and JS targets and Java 17 for Meeseeks 1.1.1 consumers; it is deferred from alpha01, so its SNAPSHOT coordinate resolves only from a local publication.",
+      "claim": "mutations-drain-meeseeks declares Android, JVM, iosArm64, iosSimulatorArm64, iosX64, and JS targets and Java 17 for Meeseeks 1.1.1 consumers; it is deferred from alpha01.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9078,7 +9052,7 @@
     {
       "id": "docs/store6/meeseeks/003",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a leaves Meeseeks initialization, payload registration, platform setup, and the stable BGTaskManager instance with the host; constructing a coordinator attaches the scheduler.",
+      "claim": "The adapter leaves Meeseeks initialization, payload registration, platform setup, and the stable BGTaskManager instance with the host; constructing a coordinator attaches the scheduler.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9104,7 +9078,7 @@
     {
       "id": "docs/store6/meeseeks/004",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a maps a cleared pass or a remaining pass with a scheduled follow-up to worker success, a remaining unscheduled pass to retry, and an unavailable registration to transient failure; worker success is not a server receipt.",
+      "claim": "The adapter maps a cleared pass or a remaining pass with a scheduled follow-up to worker success, a remaining unscheduled pass to retry, and an unavailable registration to transient failure; worker success is not a server receipt.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9121,7 +9095,7 @@
     {
       "id": "docs/store6/meeseeks/005",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a forwards only network and charging constraints to Meeseeks; JVM and JS reject either flag during registration instead of silently dropping it.",
+      "claim": "The adapter forwards only network and charging constraints to Meeseeks; JVM and JS reject either flag during registration instead of silently dropping it.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9147,7 +9121,7 @@
     {
       "id": "docs/store6/meeseeks/006",
       "page": "/docs/store6/meeseeks",
-      "claim": "The Meeseeks adapter README documents Android WorkManager host initialization and worker-factory wiring, with network and charging support plus possible Doze and App Standby deferral; it gives a manual verification recipe and records no Android device run.",
+      "claim": "The Meeseeks adapter README documents Android WorkManager host initialization and worker-factory wiring, with network and charging support plus possible Doze and App Standby deferral.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9173,7 +9147,7 @@
     {
       "id": "docs/store6/meeseeks/007",
       "page": "/docs/store6/meeseeks",
-      "claim": "The Meeseeks adapter README documents both Meeseeks iOS task identifiers, app-active or reachability activation, best-effort BGTaskScheduler grants, and next-open recovery after force-quit; it records no iOS device run.",
+      "claim": "The Meeseeks adapter README documents both Meeseeks iOS task identifiers, app-active or reachability activation, best-effort BGTaskScheduler grants, and next-open recovery after force-quit.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9216,7 +9190,7 @@
     {
       "id": "docs/store6/meeseeks/009",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a persists the stable Store6 registration name in StoreDrainPayload, so an old task cannot find a store renamed by a later host release.",
+      "claim": "The adapter persists the stable Store 6 registration name in StoreDrainPayload, so an old task cannot find a store renamed by a later host release.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9233,7 +9207,7 @@
     {
       "id": "docs/store6/meeseeks/010",
       "page": "/docs/store6/meeseeks",
-      "claim": "In candidate b123c95a373f3629c23e797cb97e2bca18bb260a, scheduling before coordinator attachment throws; after attachment, activation for an unknown store returns Unavailable and maps to a transient worker failure.",
+      "claim": "Scheduling before coordinator attachment throws; after attachment, activation for an unknown store returns Unavailable and maps to a transient worker failure.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9259,7 +9233,7 @@
     {
       "id": "docs/store6/meeseeks/011",
       "page": "/docs/store6/meeseeks",
-      "claim": "The Meeseeks adapter README records the Meeseeks 1.1.1 JVM scheduled-execution failure and foreign-payload recovery failure; its opt-in integration suites are excluded from default jvmTest and were not freshly executed for these guides.",
+      "claim": "The Meeseeks adapter README records the Meeseeks 1.1.1 JVM scheduled-execution failure and the foreign-payload recovery failure.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9270,31 +9244,22 @@
             "start": 181,
             "end": 193
           }
-        },
-        {
-          "repository": "store6",
-          "path": "mutations-drain-meeseeks/build.gradle.kts",
-          "sha256": "fbc02f4ecf969d204cec2b8bc757b7b7cf3d2dd4b352229ebc1160bbb502c92a",
-          "lines": {
-            "start": 44,
-            "end": 58
-          }
         }
       ]
     },
     {
       "id": "docs/store6/meeseeks/012",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a tracks one logical task slot per store name, but concurrent scheduling uniqueness remains unverified; the candidate does not establish one invocation per mutation or universally safe overlap.",
+      "claim": "Each activation is delivered at least once, passes are idempotent, and replays and overlapping activations are safe; the mutation endpoint must still be idempotent.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
           "repository": "store6",
-          "path": "mutations-drain-meeseeks/src/commonMain/kotlin/org/mobilenativefoundation/store6/mutations/drain/meeseeks/MeeseeksDrainScheduler.kt",
-          "sha256": "d2d6beac418dc9ab716533a71029556ca244e45a09e655dccea8e1f288a4da88",
+          "path": "mutations-drain-meeseeks/README.md",
+          "sha256": "28dcfe36de0e95bd5bb98ed4a831839a6fcc164487ef0af8b6520480aea56495",
           "lines": {
-            "start": 52,
-            "end": 118
+            "start": 197,
+            "end": 200
           }
         }
       ]
@@ -9328,7 +9293,7 @@
     {
       "id": "docs/store6/meeseeks/014",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a's JVM wiring fixture is compile-only and its copied body requires an enclosing ExperimentalStoreApi opt-in; compilation does not establish scheduled execution, recovery, or an OS background grant.",
+      "claim": "The JVM wiring snippet's copied body requires an enclosing ExperimentalStoreApi opt-in, and its source file has the full imports.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
@@ -9354,7 +9319,7 @@
     {
       "id": "docs/store6/meeseeks/015",
       "page": "/docs/store6/meeseeks",
-      "claim": "Candidate b123c95a373f3629c23e797cb97e2bca18bb260a maps Store6's network and charging flags into Meeseeks preconditions and fixes requiresBatteryNotLow to false, so the adapter does not expose that additional upstream option.",
+      "claim": "The adapter maps Store 6's network and charging flags into Meeseeks preconditions and fixes requiresBatteryNotLow to false, so it does not expose that additional upstream option.",
       "verdict": "UNSAMPLED",
       "anchors": [
         {
