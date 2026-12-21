@@ -230,48 +230,44 @@ mismatch. Resolve the dependency or provide matching documentation before asking
 
 ---
 
-# store6-compose
+# compose
 
 Canonical page: https\://store.mobilenativefoundation.org/docs/store6/compose
 
 Markdown: https\://store.mobilenativefoundation.org/llms/store6/compose.md
 
-Source kind: source-synced; source path: store6-compose/README.md
+Source kind: source-synced; source path: compose/README.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-Compose Multiplatform integration for Store v6. Everything here is `@ExperimentalStoreApi`.
-The seam it consumes is a freeze candidate, not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+This module integrates Store 6 with Compose Multiplatform. Everything here is `@ExperimentalStoreApi`.
+The seam it consumes is a freeze candidate and is not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
 ## Entry points
 
-* `Store.collectAsState(key, freshness)`: `State<StoreResult<V>>`, starts at `Loading`,
-  restarts only on structural identity change (namespace/canonicalId/freshness), all targets.
-* `Flow<StoreResult<V>>.collectAsStoreState(initial)`: the flow-level variant.
-* `Store.collectAsStateWithLifecycle(...)` / `collectAsStoreStateWithLifecycle(...)`:
-  lifecycle-gated via `repeatOnLifecycle`, on all targets. These need a `LifecycleOwner`; on
+* `Store.collectAsState(key, freshness)` returns `State<StoreResult<V>>`. It starts at `Loading`,
+  restarts only when structural identity (namespace/canonicalId/freshness) changes, and is on all targets.
+* `Flow<StoreResult<V>>.collectAsStoreState(initial)` is the variant for a flow.
+* `Store.collectAsStateWithLifecycle(...)` and `collectAsStoreStateWithLifecycle(...)` gate
+  collection on the lifecycle through `repeatOnLifecycle`, on all targets. They need a `LifecycleOwner`. On
   targets with no UI host that populates `LocalLifecycleOwner`, pass one explicitly.
-* `skipEqualData()` / `storeResultMutationPolicy()`: structural skipping for stateIn/ViewModel
+* `skipEqualData()` and `storeResultMutationPolicy()` provide structural skipping for stateIn/ViewModel
   flows and custom state holders.
 
 ## Recomposition discipline
 
-`StoreResult` types deliberately have identity equality. This module skips recomposition by
-structural comparison of `Data`'s value/origin/isStale/refreshing. `age` is excluded (it
-advances every emission). Results are never merged across kinds. That mirrors the engine's
-`conflateLatestData` rule (same-kind latest-wins; never merged across
-kinds): "Revalidated is a lifecycle signal: `conflateLatestData` never conflates it away in
-favor of another kind; for a blocked collector a newer `Revalidated` supersedes an older queued
-one, so the kind itself is never lost." This module is stricter still: `Loading`/`Revalidated`/
-`Error` always pass; only structurally-equal consecutive `Data` frames are dropped. Event-shaped
-consumption of `Revalidated`/`Error` should collect the Flow, not a State.
+`StoreResult` types have identity equality. This module skips recomposition by comparing the
+value/origin/isStale/refreshing of `Data` structurally. It excludes `age`, which advances every
+emission. `Loading`, `Revalidated`, and `Error` always pass, and the module drops only consecutive
+`Data` frames that are structurally equal. To consume `Revalidated` or `Error` as events, collect
+the Flow, not a State.
 
 ## Stability configuration for consumers
 
-Strong skipping (default since Kotlin 2.0.20) compares unstable parameters by instance; this
-module's state holders keep instances stable across equal frames, so skipping works out of the
-box. To make store types compare as stable values instead (which is what lets the compiler skip
-on equal *content* rather than equal *instance*), add the shipped snippet
+Strong skipping (default since Kotlin 2.0.20) compares unstable parameters by instance. This
+module's state holders keep instances stable across equal frames, so skipping works with no extra
+setup. To make store types compare as stable values instead, which lets the compiler skip
+on equal *content* instead of equal *instance*, add the shipped snippet
 (`stability/store6-stability.conf`, reproduced below) to your app module:
 
 ```kotlin
@@ -288,21 +284,46 @@ org.mobilenativefoundation.store6.core.*
 org.mobilenativefoundation.store6.core.seam.*
 ```
 
-CI verifies this exact snippet against a tiered probe of core public types on every PR. With the
-snippet applied, every probed core type, including the interface-typed ones (`StoreResult`,
-`Freshness`, `StoreKey`, `StoreMeta`, `StoreError`) and the generic `StoreResult.Data<V>`,
-resolves as **stable**; without it, they resolve as `unstable` and the CI gate fails.
+With the snippet applied, `StoreResult`, `Freshness`, `StoreKey`, `StoreMeta`, `StoreError`, and
+the generic `StoreResult.Data<V>` resolve as stable. Without the snippet, they resolve as
+`unstable`.
 
-Note that `composeCompiler.stabilityConfigurationFiles` is not registered as a Gradle task input
-by the Compose compiler plugin, and the emitted stability reports are an undeclared output. This
-module's build scripts compensate (`inputs.file(...)` plus opting the demo compilations out of
-the build cache) so that editing the conf always re-emits a matching report; consumers relying on
-their own report-based checks should do the same.
+The Compose compiler plugin does not register `composeCompiler.stabilityConfigurationFiles` as a
+Gradle task input, and the stability reports it emits are an undeclared output. If your own checks
+read those reports, declare the file with `inputs.file(...)` and opt the compilation out of the
+build cache, so that editing the file always emits a matching report again.
 
 ## Demo
 
-`./gradlew :store6-compose-demo:run`: refreshing spinner-over-content, STALE badge, and
-error-with-stale-data against a fake fetcher with toggleable latency and failure.
+`./gradlew :compose-demo:run` runs the demo. It shows a refreshing spinner over content, a STALE
+badge, and an error shown with stale data, against a fake fetcher whose latency and failure you
+can toggle.
+
+## Install
+
+`store6-compose` is on Maven Central. Import the BOM to keep it on the same version as
+`store6-core`:
+
+```kotlin
+repositories {
+    mavenCentral()
+    google()
+}
+```
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project.dependencies.platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+            implementation("org.mobilenativefoundation.store:store6-compose")
+        }
+    }
+}
+```
+
+Without the BOM, put the version on each artifact, for example `org.mobilenativefoundation.store:store6-compose:6.0.0-alpha01`.
+For `6.0.0-SNAPSHOT` builds, see [Use snapshot builds](https://store.mobilenativefoundation.org/docs/store6/quickstart#use-snapshot-builds) in the quickstart.
 
 ---
 
@@ -1263,87 +1284,87 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/contributing.md
 
 Source kind: source-synced; source path: CONTRIBUTING.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-Thanks for considering contributing to Store. This document provides guidelines and information about how you can contribute.
+This document explains how to contribute to Store.
 
-## Getting Started
+## Getting started
 
-* **Fork the Repository**: Start by forking the [MobileNativeFoundation/Store](https://github.com/MobileNativeFoundation/Store) repository.
-* **Clone the Fork**: Clone your fork to your machine to start working on the changes.
+* **Fork the repository**: Fork the [MobileNativeFoundation/Store](https://github.com/MobileNativeFoundation/Store) repository.
+* **Clone the fork**: Clone your fork to your machine.
 
-## Contribution Workflow
+## Contribution workflow
 
-### Reporting Issues
+### Reporting issues
 
-* **Search Existing Issues**: Before creating a new issue, please do a search in existing issues to see if it has been reported or fixed.
-* **Create a Detailed Issue**: If you find a bug or have a feature request, please create an issue with a clear title and a detailed description.
+* **Search existing issues**: Before you create an issue, search the existing issues to see whether it has been reported or fixed.
+* **Create a detailed issue**: If you find a bug or have a feature request, create an issue with a clear title and a detailed description.
 
-### Submitting Changes
+### Submitting changes
 
-* **Create a Branch**: Create a branch in your fork for your contribution.
-* **Make Your Changes**: Make your changes and commit them to your branch. Make sure to write clear, concise commit messages.
-* **Write Tests**: If you are adding new features or fixing bugs, write tests that cover your changes.
-* **Run the Tests**: Run the project's existing tests to ensure nothing is broken.
-* **Create a Pull Request**: Submit a PR to the main repository for review. Include a clear description of the changes and any relevant issue numbers.
+* **Create a branch**: Create a branch in your fork for your contribution.
+* **Make your changes**: Make your changes and commit them to your branch. Write clear, concise commit messages.
+* **Write tests**: If you add features or fix bugs, write tests that cover your changes.
+* **Run the tests**: Run the project's existing tests to confirm that nothing is broken.
+* **Create a pull request**: Submit a PR to the main repository for review. Include a clear description of the changes and any relevant issue numbers.
 
-### Code Review Process
+### Code review process
 
-* **Wait for Review**: Maintainers will review your PR and might request changes.
-* **Make Requested Changes**: If changes are requested, make them and update your PR.
-* **Merge**: Once your PR is approved, a maintainer will merge it into the main codebase.
+* **Wait for review**: Maintainers review your PR and might request changes.
+* **Make requested changes**: If maintainers request changes, make them and update your PR.
+* **Merge**: After your PR is approved, a maintainer merges it into the main codebase.
 
-## Community Guidelines
+## Community guidelines
 
-* **Be Respectful**: Treat everyone with respect. We strive to create a welcoming and inclusive environment.
-* **Follow the Code of Conduct**: Familiarize yourself with our [Code of Conduct](https://github.com/MobileNativeFoundation/Store/blob/main/CODE_OF_CONDUCT.md).
+* **Be respectful**: Treat everyone with respect. The project aims to be welcoming and inclusive.
+* **Follow the code of conduct**: Read the [Code of Conduct](https://github.com/MobileNativeFoundation/Store/blob/main/CODE_OF_CONDUCT.md).
 
-## Getting Help
+## Getting help
 
-* **Join the Community**: If you have questions or need help, join our [Slack channel](https://kotlinlang.slack.com/archives/C06007Z01HU).
+* **Join the community**: If you have questions or need help, join the [Slack channel](https://kotlinlang.slack.com/archives/C06007Z01HU).
 
 ---
 
-# store6-graphql
+# graphql
 
 Canonical page: https\://store.mobilenativefoundation.org/docs/store6/graphql
 
 Markdown: https\://store.mobilenativefoundation.org/llms/store6/graphql.md
 
-Source kind: source-synced; source path: store6-graphql/README.md
+Source kind: source-synced; source path: graphql/README.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-GraphQL operation fetcher kit for Store v6. A store built with this module is a document
+A fetcher kit for GraphQL operations on Store 6. A store built with this module is a document
 cache: each execution of one GraphQL operation, identified by operation name plus canonical
 variables, caches one decoded response value. Everything here is `@ExperimentalStoreApi`.
-The seam it consumes is a freeze candidate, not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+The seam it consumes is a freeze candidate and is not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
-The module has no dependency beyond `store6-core` and ships the same Kotlin Multiplatform
-target set as `store6-core`. You bring the transport: a `GraphQlExecutor` you implement on
+The module has no dependency beyond `core` and ships the same Kotlin Multiplatform
+target set as `core`. You bring the transport: a `GraphQlExecutor` that you implement on
 your HTTP client owns JSON encoding of variables, decoding of response data, and
 translation of the response `errors` array into `GraphQlError` values. The kit never parses
 GraphQL documents and never normalizes responses into entities.
 
 ## Install
 
-Until the snapshot is published remotely, publish `store6-core` and `store6-graphql` to
-Maven Local:
-
-```shell
-./gradlew :store6-core:publishToMavenLocal :store6-graphql:publishToMavenLocal
-```
+`store6-graphql` is on Maven Central. Import the BOM to keep it on the same version as
+`store6-core`:
 
 ```kotlin
 repositories {
-    mavenLocal()
     mavenCentral()
+    google()
 }
 
 dependencies {
-    implementation("org.mobilenativefoundation.store:store6-graphql:6.0.0-SNAPSHOT")
+    implementation(platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+    implementation("org.mobilenativefoundation.store:store6-graphql")
 }
 ```
+
+Without the BOM, put the version on each artifact, for example `org.mobilenativefoundation.store:store6-graphql:6.0.0-alpha01`.
+For `6.0.0-SNAPSHOT` builds, see [Use snapshot builds](https://store.mobilenativefoundation.org/docs/store6/quickstart#use-snapshot-builds) in the quickstart.
 
 ## First result
 
@@ -1367,7 +1388,7 @@ val ada = store.get(getUser.key(graphQlVariables { put("id", "1") }))
 
 A second `get` of the same key, in any variable insertion order, serves the cached response
 without executing. Every Store read policy applies unchanged: `Freshness.MustBeFresh`
-re-executes, `Freshness.LocalOnly` never executes, and `store.invalidate(key)` marks one
+executes again, `Freshness.LocalOnly` never executes, and `store.invalidate(key)` marks one
 variable set stale.
 
 ## Entry points
@@ -1375,29 +1396,28 @@ variable set stale.
 * `GraphQlOperation(document, name)`: an executable document plus the operation name.
   The document is opaque to Store and reaches the executor unparsed.
 * `GraphQlOperation.key(variables)`: the `GraphQlOperationKey` for one execution.
-* `graphQlVariables { }`: builder for `GraphQlVariables` over the `GraphQlValue` model
+* `graphQlVariables { }`: a builder for `GraphQlVariables` over the `GraphQlValue` model
   (`NullValue`, `BooleanValue`, `IntValue`, `FloatValue`, `StringValue`, `ListValue`,
   `ObjectValue`).
-* `graphQlFetcher(operation, partialDataPolicy, executor)`: the seam `Fetcher`, also
-  installable through the `StoreBuilder.graphQlFetcher(...)` extension.
+* `graphQlFetcher(operation, partialDataPolicy, executor)`: the seam `Fetcher`. You can also
+  install it through the `StoreBuilder.graphQlFetcher(...)` extension.
 * `GraphQlExecutor<V>`: `suspend execute(GraphQlRequest): GraphQlExecutorResult<V>`.
   Throw for transport failure. Return `Data(data, errors, etag)` for any response the
   server produced, or `NotModified(etag)` to answer a conditional request.
 * `GraphQlOperationException(operationName, errors)`: the `StoreError.Fetch` cause when a
-  response reports errors the fetcher does not adopt.
+  response reports errors that the fetcher does not adopt.
 
 ## Cache identity
 
 `GraphQlOperationKey.canonicalId()` is `<operationName>(<canonical variables>)`. The
-variable rendering is JSON-shaped with no whitespace. Object keys sort in UTF-16 code-unit
+variable rendering has the shape of JSON with no whitespace. Object keys sort in UTF-16 code unit
 order at every nesting depth, list order is significant, strings use JSON escaping, and an
 explicit `null` variable is a different identity than an absent one. Two keys with equal
 variables are one cache entry regardless of insertion order.
 
 `FloatValue` renders through the runtime's `Double.toString`, which differs across Kotlin
-targets (JS drops the trailing `.0` of whole numbers). Prefer int or string variables when
-canonical ids must match across runtimes, for example in a shared persistent source of
-truth.
+targets. Prefer int or string variables when canonical ids must match across runtimes, for
+example in a shared persistent source of truth.
 
 The default namespace is `graphql:<operationName>`, so
 `store.invalidateNamespace(key.namespace)` marks every cached variable set of that one
@@ -1405,37 +1425,52 @@ operation stale. Pass a custom namespace to `GraphQlOperationKey` to partition d
 
 ## Response mapping
 
-| Executor outcome                                         | Store outcome                                                                |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `Data(data != null, no errors)`                          | `FetcherResult.Success(data, etag)`                                          |
-| `Data(data != null, errors)` + `FailOnErrors` (default)  | `FetcherResult.Error(GraphQlOperationException)`                             |
-| `Data(data != null, errors)` + `AdoptPartialData`        | `FetcherResult.Success(data, etag)`                                          |
-| `Data(data == null, errors)`                             | `FetcherResult.Error(GraphQlOperationException)`                             |
-| `Data(data == null, no errors)`                          | `FetcherResult.Error` naming the protocol violation                          |
-| `NotModified(etag)`                                      | `FetcherResult.NotModified(etag)`. Streams observe `StoreResult.Revalidated` |
-| thrown exception                                         | `FetcherResult.Error(cause)`; `CancellationException` propagates             |
-| key whose `operationName` is not the fetcher's operation | `FetcherResult.Error` naming both operations, without executing              |
+| Executor outcome                                           | Store outcome                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `Data(data != null, no errors)`                            | `FetcherResult.Success(data, etag)`                                           |
+| `Data(data != null, errors)` with `FailOnErrors` (default) | `FetcherResult.Error(GraphQlOperationException)`                              |
+| `Data(data != null, errors)` with `AdoptPartialData`       | `FetcherResult.Success(data, etag)`                                           |
+| `Data(data == null, errors)`                               | `FetcherResult.Error(GraphQlOperationException)`                              |
+| `Data(data == null, no errors)`                            | `FetcherResult.Error` naming the protocol violation                           |
+| `NotModified(etag)`                                        | `FetcherResult.NotModified(etag)`. Streams observe `StoreResult.Revalidated`. |
+| thrown exception                                           | `FetcherResult.Error(cause)`. `CancellationException` propagates.             |
+| key whose `operationName` is not the fetcher's operation   | `FetcherResult.Error` naming both operations, without executing               |
 
-`GraphQlPartialDataPolicy.FailOnErrors` is the default so a cached value never contains
-error-substituted nulls. Opt into `AdoptPartialData` only when the decoded type tolerates
+`GraphQlPartialDataPolicy.FailOnErrors` is the default so that a cached value never contains
+nulls substituted for errors. Opt in to `AdoptPartialData` only when the decoded type tolerates
 missing fields, because the store caches the partial value as if it were complete.
 
 ## Conditional requests
 
 When the engine plans a conditional fetch for a key with a recorded ETag,
-`GraphQlRequest.etag` is non-null. An executor that can revalidate (for example HTTP
-`If-None-Match` on a GET-shaped operation) returns `NotModified` to confirm the cached
+`GraphQlRequest.etag` is not null. An executor that can revalidate (for example, with HTTP
+`If-None-Match` on an operation shaped like a GET) returns `NotModified` to confirm the cached
 response. Executors without revalidation support ignore the ETag and execute normally.
 
 ## Sample
 
 ```shell
-./gradlew :store6-graphql-sample:run
+./gradlew :graphql-sample:run
 ```
 
-The headless JVM sample asserts four scenes over an in-process scripted executor: key
-identity across variable orders, document-cache serve without re-execution, the
-fail-vs-adopt partial-response split, and `NotModified` revalidation with recorded ETags.
+The headless JVM sample asserts four scenes over a scripted executor that runs in the same
+process: key identity across variable orders, a document cache serve without another execution,
+the split between failing and adopting a partial response, and `NotModified` revalidation with
+recorded ETags.
+
+## Persisted numeric keys
+
+GraphQL floats must be finite. `NaN` and infinities throw `IllegalArgumentException` at
+construction. Signed zero normalizes to positive zero, and floats with whole number values retain
+a decimal point or exponent so that their canonical identity differs from an integer with the same
+magnitude.
+
+Persisted identities change for negative zero floats and for floats with whole number values that
+were previously rendered without a decimal point or exponent. Rotate the persisted GraphQL
+namespace or discard affected records before reuse. Rebuild keys only from the original typed
+variables: legacy JavaScript keys for an integer and for a float with a whole number value can be
+identical, so textual renaming cannot recover their types. Marking records stale alone does not
+remove those aliases.
 
 ---
 
@@ -1867,6 +1902,20 @@ public interface Overlay<K : StoreKey, V : Any> {
         key: K,
         base: V?,
     ): V?
+
+    /**
+     * Projects [base] with optional proof that its observation includes one source adoption.
+     *
+     * A non-null [adoption] identifies an exact committed source observation, including its
+     * metadata-only successors. Null supplies no adoption proof. The default delegates to [apply]
+     * without inspecting identity. Implementations must satisfy the same purity and failure
+     * contract as the two-argument overload.
+     */
+    public fun apply(
+        key: K,
+        base: V?,
+        adoption: SourceAdoption?,
+    ): V? = apply(key, base)
 
     /** Signals keys whose projection inputs changed without changing confirmed residence. */
     public val changes: Flow<StoreKey>
@@ -2908,28 +2957,25 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/important-defaul
 
 Source kind: source-synced; source path: docs/store6/important-defaults.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-A zero-config `store { fetcher { … } }` (see the [Quickstart](https://store.mobilenativefoundation.org/llms/store6/quickstart.md)) already makes a lot
-of decisions for you. This page names
-every one of them, so you can find out here rather than in production.
-
-Each line ends in the conformance test that guarantees it. Those tests are the specification. If a
-line here and its test ever disagree, the test is right and this page is a bug.
+A `store { fetcher { … } }` with no other configuration (see the [Quickstart](https://store.mobilenativefoundation.org/llms/store6/quickstart.md)) already makes many
+decisions for you. This page names each of them. Each item ends with the conformance test that
+guarantees it.
 
 > **Info**
 >
-> **Zero configuration and explicit expert configuration are byte-identical in behavior.** Setting
-> the defaults by hand changes nothing observable: both sides produce the same trace and the same
-> fetch count (`zeroConfig_and_expertConfig_observeIdenticalDefaults`). One honest limit on that
-> guarantee: the equivalence is asserted over persistence, bookkeeper, freshness validator, and idle
-> cap. It does not cover telemetry or overlay, which are unset on both sides.
+> **Zero configuration and explicit expert configuration are identical in behavior.** Setting
+> the defaults by hand changes nothing observable. Both sides produce the same trace and the same
+> fetch count (`zeroConfig_and_expertConfig_observeIdenticalDefaults`). The equivalence covers
+> persistence, bookkeeper, freshness validator, and idle cap. It does not cover telemetry or
+> overlay, which are unset on both sides.
 
 ## Freshness
 
-See [Freshness policies](https://store.mobilenativefoundation.org/llms/store6/concepts/freshness.md) for the complete per-call policy contract.
+See [Freshness policies](https://store.mobilenativefoundation.org/llms/store6/concepts/freshness.md) for the complete policy contract for each call.
 
-* **The default is `Freshness.CachedOrFetch`.** An absent key fetches; a resident fresh value is
+* **The default is `Freshness.CachedOrFetch`.** An absent key fetches. A resident fresh value is
   served without a second fetch (`defaultFreshness_isCachedOrFetch_zeroConfig`).
 * **`MaxAge` within its bound serves the resident value without a second fetch**
   (`maxAgeWithinBoundServesResidentWithoutSecondFetch`).
@@ -2939,53 +2985,53 @@ See [Freshness policies](https://store.mobilenativefoundation.org/llms/store6/co
   (`localOnlyResidentIgnoresInvalidationForGetAndStream`), and when nothing is resident it fails
   `Missing` without a `Loading` frame and without calling the fetcher
   (`localOnlyWithoutResidentReportsMissingWithoutLoadingOrFetcherCall`).
-* **Stale-while-revalidate is the shape of every refresh.** A stale value is served immediately and
-  the refresh produces **exactly one** terminal outcome: one fresh `Data`, or one served-stale
-  `Error`, or one `Revalidated`, never two
+* **Every refresh has the stale while revalidate shape.** A stale value is served immediately and
+  the refresh produces **exactly one** terminal outcome: one fresh `Data`, or one `Error` with the
+  stale value already served, or one `Revalidated`. It never produces two
   (`ac1a_staleWhileRevalidate_successEmitsStaleThenExactlyOneFreshData`, and its `ac1b`/`ac1c`/`ac1d`
   siblings). A `get` on a stale resident value serves the stale value and refetches in the
   background (`getOnStaleResident_servesStaleThenRefetchesInBackground`).
 
 ## Retry
 
-* **The engine does not retry your fetcher. Zero retries, zero backoff, at zero configuration.** One
-  demand cycle invokes the fetcher exactly once, and a failure schedules no background retry on
+* **The engine does not retry your fetcher. With zero configuration, there are zero retries and zero backoff.** One
+  demand cycle invokes the fetcher exactly once, and a failure schedules no background retry. That holds on
   the terminalizing `get` path and on a live `stream` collector that survives the failure. A later
-  call is new demand rather than a continuation of the failed one
-  (`fetcherFailure_isNotRetried_zeroConfig`, which pins all three). If you want retries, they belong
+  call is new demand and does not continue the failed one
+  (`fetcherFailure_isNotRetried_zeroConfig`, which pins all three). If you want retries, put them
   in your fetcher, where you control the policy.
-* **The source-of-truth reader subscription self-heals.** If the reader pipeline drops, the engine
-  re-subscribes on a fixed internal delay. This is engine behavior, not a knob: **the delay constant
-  is internal and not contractual**, and no test pins its literal value.
+* **The source of truth reader subscription heals itself.** If the reader pipeline drops, the engine
+  subscribes again after a fixed internal delay. You cannot configure this behavior. The delay is internal and not part
+  of the contract.
 
 ## Cache and memory
 
-See [Memory and lifecycle](https://store.mobilenativefoundation.org/llms/store6/concepts/memory-and-lifecycle.md) for eviction and
-store-lifecycle guidance.
+See [Memory and lifecycle](https://store.mobilenativefoundation.org/llms/store6/concepts/memory-and-lifecycle.md) for guidance on eviction and
+the store lifecycle.
 
-* **In-memory source of truth and in-memory bookkeeper by default.** Nothing is written to disk
-  until you install persistence (`StoreBuilder.kt:180`, `StoreBuilder.kt:52`).
+* **By default, the source of truth and the bookkeeper are held in memory.** Nothing is written to disk
+  until you install persistence.
 * **Idle residency is capped at 128 keys.** Quiescent engines park in an idle set bounded by that
-  cap, and the zero-config cap is the same as an explicit `maxIdleKeys(128)`
+  cap, and the cap with zero configuration is the same as an explicit `maxIdleKeys(128)`
   (`defaultMaxIdleKeys_matchesExplicit128Cap`, `quiescentKeys_parkInIdle_boundedByMaxIdleKeys`).
-* **Eviction touches only quiescent engines.** A key with an active collector or an in-flight fetch
+* **Eviction touches only quiescent engines.** A key with an active collector or a fetch in flight
   is never evicted, and residency stays bounded under churn
   (`churn10kKeyCycles_neverEvictsHeldEngines_andResidencyStaysBounded`,
   `activeCollector_pinsEngine_acrossChurn`).
-* **Eviction is semantically invisible.** Destroying and recreating an engine preserves per-key
-  stale marks and namespace watermarks, and still drives the refetch you would have gotten
+* **Eviction is semantically invisible.** Destroying and recreating an engine preserves each key's
+  stale mark and the namespace watermarks, and still drives the refetch you would have gotten
   (`evictedEngine_recreation_semanticallyInvisible`).
 * **Invalidation watermarks survive restart and eviction.** A namespace or global invalidation is
   observed by a key a fresh store has never seen
   (`invalidateNamespace_watermarkIsObservedForKeyUnseenByFreshStore`).
 * **The memory cache never diverges from durable truth** (`memoryCache_neverDivergesFromDurableTruth`).
 
-## Deduplication and single-flighting
+## Deduplication and single flight
 
 * **N concurrent callers share one fetch.** 50 getters and 50 collectors demanding the same key
   produce exactly one fetch, and all 100 observe its outcome
   (`ac2_fiftyGettersAndFiftyCollectorsShareOneFetch`).
-* **A stream arriving during an in-flight fetch piggybacks it** rather than starting a second one
+* **A stream that arrives during a fetch in flight joins that fetch** and does not start a second one
   (same test, plus `cancelledWaiterDoesNotCancelSharedFetch`).
 * **Cancelling a waiter does not cancel the shared fetch.** The work commits and the next caller
   reuses it (`cancelledWaiterDoesNotCancelSharedFetch`,
@@ -2993,14 +3039,14 @@ store-lifecycle guidance.
 
 ## Emission
 
-See [the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md) for the complete result-kind and origin
-semantics.
+See [the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md) for the complete semantics of result
+kinds and origins.
 
-* **Attribution is honest.** A network commit is `Origin.FETCHER`
-  (`preSubscribedCollectors_waitThroughQueuedAbsentThenDeliverWriterCurrentEcho`); an external
-  durable change is `Origin.SOT` (`externalWriteReturned_whileGraceHasOldMemory_convergesMemoryThenSot`);
-  an optimistic write is `Origin.OVERLAY` (`modifyingOverlay_stampsOverlayOrigin`); and a write-handle
-  `apply` echo is attributed `Origin.SOT` with no additional fetch
+* **Attribution reports the real origin.** A network commit is `Origin.FETCHER`
+  (`preSubscribedCollectors_waitThroughQueuedAbsentThenDeliverWriterCurrentEcho`). An external
+  durable change is `Origin.SOT` (`externalWriteReturned_whileGraceHasOldMemory_convergesMemoryThenSot`).
+  An optimistic write is `Origin.OVERLAY` (`modifyingOverlay_stampsOverlayOrigin`). An `apply` echo
+  from a write handle is attributed `Origin.SOT` with no additional fetch
   (`writeHandle_apply_emitsSotData_withoutFetch`).
 * **A slow collector never blocks a fast one, or the engine**
   (`slowCollector_doesNotBlockFastCollector_orEngine_andIsBoundedPerCycle`).
@@ -3008,38 +3054,34 @@ semantics.
   same kind supersedes an older queued one, but another kind never displaces a queued `Loading`,
   `Error`, or `Revalidated` (`slowCollector_getsLatestDataAndEveryLifecycleSignalBeforeCompletion`).
   Every collector eventually observes the latest row (`everyCollector_eventuallyObservesLatestRow`).
-* **A `NotModified` response surfaces as exactly one `Revalidated(age)`** and clears staleness, not
-  as a redundant `Data` frame (`conditionalRefetch_notModified_emitsOwnerRevalidatedAndClearsStaleness`).
-* **A post-clear stream starts absent or loading and never replays pre-clear data**
+* **A `NotModified` response surfaces as exactly one `Revalidated(age)`** and clears staleness. It does not
+  surface as a redundant `Data` frame (`conditionalRefetch_notModified_emitsOwnerRevalidatedAndClearsStaleness`).
+* **A stream that starts after a clear starts absent or loading and never replays data from before the clear**
   (`clear_thenNewStreamEmitsLoadingNeverStaleReplay`,
-  `clearNamespace_thenNewStreamEmitsLoadingNeverPreClearData`). A clear racing an in-flight fetch
+  `clearNamespace_thenNewStreamEmitsLoadingNeverPreClearData`). A clear that races a fetch in flight
   cannot resurrect the discarded commit (`clearDuringInFlightFetch_commitDiscarded_noResurrection`).
-* **Invalidation reaches live streams**, and survives a 10,000-invalidation burst without losing the
+* **Invalidation reaches live streams**, and survives a burst of 10,000 invalidations without losing the
   final staleness (`invalidate_activeStream_observesRefetchedData`,
   `invalidate_burstOf10k_convergesWithoutLosingFinalStaleness`).
 
 ## Reader grace
 
-A re-subscribe within a short window after the last collector leaves resumes the existing pipeline
-rather than starting over with a fresh `Loading` frame. The behavior is exercised by the suite. The
-window's millisecond value is an internal constant, and this page deliberately does not pin it.
+If you subscribe again within a short window after the last collector leaves, the existing pipeline resumes
+and does not start over with a fresh `Loading` frame. The length of the window is an internal
+constant.
 
 ## What is *not* defaulted
 
 * **A fetcher is required**, and installing a source of truth does not substitute for one.
   `store<K, V> { }` without `fetcher { }`, `fetcherOfResult { }`, or `fetcher(Fetcher)` fails at
-  build time with a message that says so (`StoreBuilder.kt:176-179`).
-* **Telemetry is unset**, and the engine takes a null fast path rather than paying for a no-op sink
-  (`StoreBuilder.kt:58`).
-* **Overlay is unset.** With no overlay installed, nothing is projected onto reads
-  (`StoreBuilder.kt:61`).
+  build time with a message that says so.
+* **Telemetry is unset**, and the engine takes a null fast path and does not pay for a sink that does nothing.
+* **Overlay is unset.** With no overlay installed, nothing is projected onto reads.
 
 ***
 
-*Every test named above lives under
-[`store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core/`](https://github.com/matt-ramotar/Store6/tree/main/store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core).*
-
-Source recorded 2026-08-10 · [`main@a6a156e9`](https://github.com/matt-ramotar/Store6/commit/a6a156e99db29cebf7da238263b007802bff2bfb) · pre-6.0.0-alpha01
+*Every test named on this page lives under
+[`core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core/`](https://github.com/MobileNativeFoundation/Store/tree/store6/core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core).*
 
 ---
 
@@ -3051,13 +3093,13 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/invalidate-vs-cl
 
 Source kind: source-synced; source path: docs/store6/invalidate-vs-clear.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
 Both make a value go away. They are not interchangeable, and picking the wrong one produces one of
 two bugs: a spinner where the user expected content, or stale content where the user expected a
 spinner.
 
-The one-line version:
+In short:
 
 * **`invalidate` marks stale.** The value stays, keeps being served, and gets refreshed.
 * **`clear` removes.** The value is gone, and the next read starts from nothing.
@@ -3065,21 +3107,21 @@ The one-line version:
 ## What invalidate does
 
 `invalidate(key)` marks the value stale without removing it. On return, active streams of that key
-have been signaled and will observe refetched data, and the resident value keeps being served as
+have been signaled and then observe refetched data, and the resident value keeps being served as
 stale in the meantime.
 
-Three properties are worth knowing because they are what make it safe to call:
+Three properties make it safe to call:
 
 * **The stale mark is durable.** It survives process restart until a later successful fetch or
   revalidation clears it.
-* **It is level-triggered monotone state**, so a signal issued during any race window is never lost.
+* **It is level triggered monotone state**, so a signal issued during any race window is never lost.
   You do not have to reason about whether a fetch was in flight when you called it.
 * **A live collector observes the refetch**, not a gap. This holds under load: a burst of 10,000
   invalidations converges without losing the final staleness.
 
-What the user sees: the content stays on screen, and updates in place when the fetch lands. That is
-the stale-while-revalidate shape, and it is what you want for pull-to-refresh, for a "data changed"
-push, and for anything where showing the previous answer beats showing nothing.
+What the user sees: the content stays on screen and updates in place when the fetch lands. That is
+the stale while revalidate shape, and it is what you want for pull to refresh, for a "data changed"
+push, and for any case where showing the previous answer is better than showing nothing.
 
 ```kotlin
 import kotlinx.coroutines.flow.Flow
@@ -3114,20 +3156,22 @@ fun observeUser(
 
 ## What clear does
 
-`clear(key)` destructively removes the value. On return the resident value is gone: active streams
-observe the absent-value transition (a `Loading` frame) and then refetched data. Removal includes
-the configured source-of-truth row and its freshness bookkeeping.
+`clear(key)` destructively removes the value. On return, the resident value is gone. Active streams
+observe the transition to an absent value (a `Loading` frame) and then refetched data. While the call is
+in flight, an active collector might receive one queued duplicate data frame. Under a fast refetch,
+that frame might carry the refetched value and interleave with the `Loading` transition. Removal
+includes the configured source of truth row and its freshness bookkeeping.
 
 Two properties matter here:
 
-* **An in-flight fetch that started before the clear can no longer commit.** Its waiters observe
-  `StoreError.Missing`. A clear racing a fetch cannot resurrect the discarded value.
-* **A post-clear stream never replays pre-clear data.** It starts absent or loading. This is a
-  guarantee, not a timing accident, and it is what makes clear safe for sign-out.
+* **A fetch in flight that started before the clear can no longer commit.** Its waiters observe
+  `StoreError.Missing`. A clear that races a fetch cannot resurrect the discarded value.
+* **A stream that starts after a clear never replays data from before the clear.** It starts absent or loading. This
+  guarantee makes clear safe for signing out.
 
 What the user sees: the content disappears and a loading state appears. That is correct when the old
-value is not just outdated but *wrong to show*: a different user's data, data the current session is
-no longer entitled to, a record the server says no longer exists.
+value is *wrong to show* and not merely outdated: a different user's data, data the current session is
+no longer entitled to, or a record the server says no longer exists.
 
 ```kotlin
 import org.mobilenativefoundation.store6.core.Store
@@ -3185,28 +3229,22 @@ suspend fun onOrganizationRevoked(
 | "Everything for this tenant is revoked" | `clearNamespace`      | Each affected screen empties, then loads |
 | "Sign out"                              | `clearAll`            | Everything empties                       |
 
-The test that decides it: **would showing the old value for another few hundred milliseconds be
+The deciding test: **would showing the old value for another few hundred milliseconds be
 wrong, or merely imperfect?** Wrong means clear. Imperfect means invalidate.
 
-## The stale-while-revalidate consequence
-
-This is where the two diverge most visibly.
+## The stale while revalidate consequence
 
 After `invalidate`, the next read serves the stale resident value **immediately** and refreshes in
-the background. The refresh produces exactly one terminal outcome: one fresh `Data`, or one
-served-stale `Error` if the fetch fails, or one `Revalidated(age)` if the server says nothing
-changed. Never two. If the fetch fails, the user still has the old content and an error, rather than
-an empty screen.
+the background. The refresh produces exactly one terminal outcome: one fresh `Data`, or one `Error`
+with the stale value already served if the fetch fails, or one `Revalidated(age)` if the server says nothing
+changed. It never produces two. If the fetch fails, the user still has the old content and an error, and does not
+see an empty screen.
 
 After `clear`, there is nothing to serve. The next read is a cold read: `Loading`, then whatever the
 fetcher returns. If the fetch fails, the user has an empty screen and an error.
 
-That asymmetry is the whole decision. `invalidate` degrades gracefully when the network is bad.
-`clear` does not, because it cannot. You told it the old value was not safe to show.
-
-***
-
-Source recorded 2026-07-26 · [`main@c4fbaf4`](https://github.com/matt-ramotar/Store6/commit/c4fbaf442f61a59c57f3d8dd98650b4066508d66) · pre-6.0.0-alpha01
+That asymmetry decides the choice. `invalidate` keeps the old content on screen when the network is bad.
+`clear` cannot, because you told it the old value was not safe to show.
 
 ---
 
@@ -3218,13 +3256,12 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/key-design.md
 
 Source kind: source-synced; source path: docs/store6/key-design.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-Key design is the one thing Store asks you to get right. Everything else has a sensible default. A
-key does not, because only you know how your data is shaped.
+Store has a default for everything except the key. You design the key, because only you know how
+your data is shaped.
 
-It is worth the attention because a `StoreKey` is doing two jobs at once, and they have different
-consequences when you get them wrong.
+A `StoreKey` does two jobs: identity and bulk operations.
 
 ## The two jobs
 
@@ -3235,19 +3272,19 @@ public interface StoreKey {
 }
 ```
 
-**`canonicalId()` is identity.** Two keys with the same namespace and the same canonical id are the
-same key: they share one in-flight fetch, one resident value, one stale mark. Two keys with
-different canonical ids share nothing. This is the lever that controls deduplication. Get it too
-narrow and you fetch the same thing twice under two names. Get it too wide and two different things
+**`canonicalId()` is identity.** Two keys with the same namespace and the same canonical ID are the
+same key: they share one fetch in flight, one resident value, and one stale mark. Two keys with
+different canonical IDs share nothing. This is the lever that controls deduplication. Make it too
+narrow and you fetch the same thing twice under two names. Make it too wide and two different things
 collide on one cache entry.
 
-**`namespace` is the unit of bulk operations.** It is what `invalidateNamespace` and `clearNamespace`
-act on, and the durable watermark it carries covers keys the store has never even seen. This is the
+**`namespace` is the unit of bulk operations.** `invalidateNamespace` and `clearNamespace`
+act on it, and the durable watermark it carries covers keys the store has never seen. This is the
 lever that controls how much you can invalidate in one call.
 
-Because identity is a `String`, the rule is simple: **the canonical id must be stable for the
+Because identity is a `String`, the rule is: **the canonical ID must be stable for the
 lifetime of the key, and it must contain everything that makes the result different.** If two
-requests would return different bytes, their canonical ids must differ.
+requests would return different bytes, their canonical IDs must differ.
 
 ## The smallest correct key
 
@@ -3262,14 +3299,14 @@ class UserKey(val id: String) : StoreKey {
 }
 ```
 
-One namespace per record type, the record's own identifier as the canonical id. Start here. Most
-keys never need to be more than this.
+Use one namespace per record type and the record's own identifier as the canonical ID. Start here. Most
+keys never need more than this.
 
-## When the id needs more than an identifier
+## When the ID needs more than an identifier
 
 If the same record can come back differently depending on the request, the difference belongs in the
-canonical id. A user record fetched with expanded relationships is not the same value as the same
-user fetched without them, and it must not overwrite it.
+canonical ID. A user record fetched with expanded relationships is not the same value as the same
+user fetched without them, and it must not overwrite that value.
 
 ```kotlin
 import org.mobilenativefoundation.store6.core.StoreKey
@@ -3286,19 +3323,19 @@ class UserKey(
 }
 ```
 
-Two things to avoid here. Do not put anything in the canonical id that changes between two requests
-you *want* deduplicated, such as a timestamp, a request id, or a nonce. And do not put a secret in
-it, because the canonical id is a cache key and it will be written to your source of truth.
+Avoid two things here. Do not put anything in the canonical ID that changes between two requests
+you *want* deduplicated, such as a timestamp, a request ID, or a nonce. Do not put a secret in
+it, because the canonical ID is a cache key and it is written to your source of truth.
 
 ## Choosing namespaces
 
 Namespaces are cheap. Use one per record type as the default, and split further when you want a
 smaller blast radius for bulk invalidation.
 
-The question to ask is: *what do I want to invalidate together?* A pull-to-refresh on a user's
-profile screen should invalidate the user, not everything. A sign-out should clear everything. A
-"this organization's data changed" push notification is exactly the case for a per-organization
-namespace, because it lets one call invalidate the right subset instead of all of it.
+The question to ask is: *what do I want to invalidate together?* A pull to refresh on a user's
+profile screen should invalidate the user, not everything. Signing out should clear everything. A
+"this organization's data changed" push notification is the case for a namespace per organization,
+because it lets one call invalidate the right subset and not all of it.
 
 ```kotlin
 import org.mobilenativefoundation.store6.core.Store
@@ -3326,17 +3363,17 @@ suspend fun onOrganizationChanged(
 
 ## The payoff
 
-Once keys are right, the namespace-level operations become the tool you reach for:
+With keys designed this way, you can use the operations at the namespace level:
 
 * `invalidate(key)` and `invalidateNamespace(namespace)` mark values stale without removing them.
   Active streams are signaled on return and observe refetched data, and the resident value keeps
   serving in the meantime.
 * `clear(key)`, `clearNamespace(namespace)`, and `clearAll()` destructively remove values.
 * The namespace and global watermarks are **durable**, so they cover keys that are not currently
-  resident and survive process restart. Invalidating a namespace before a key has ever been fetched
-  still makes that key's first read honest.
+  resident and survive process restart. If you invalidate a namespace before a key has ever been fetched,
+  that key's first read still observes the invalidation.
 
-Which of invalidate and clear you want is its own decision, and it has its own guide:
+Whether you want invalidate or clear is a separate decision with its own guide:
 [Invalidate or Clear](https://store.mobilenativefoundation.org/llms/store6/invalidate-vs-clear.md).
 
 ## Namespace equality
@@ -3350,19 +3387,15 @@ namespace in both.
 
 ## One store or many
 
-Namespaces partition the maintenance blast radius within one store: use them when records share a
+Namespaces partition the maintenance blast radius within one store. Use them when records share a
 typed Store boundary but need separate `invalidateNamespace` or `clearNamespace` scopes.
 
-Freshness is not a store-topology choice. Each `stream` or `get` call selects its own `Freshness`
+Freshness does not depend on store topology. Each `stream` or `get` call selects its own `Freshness`
 policy, so callers using one store can make different read decisions.
 
 Use separate stores when domains need independent typed value, failure, and lifecycle boundaries.
-This separation does not make operations across stores atomic; no cross-store transaction is part
+This separation does not make operations across stores atomic. No transaction across stores is part
 of the `Store` contract.
-
-***
-
-Source recorded 2026-08-10 · [`main@a6a156e9`](https://github.com/matt-ramotar/Store6/commit/a6a156e99db29cebf7da238263b007802bff2bfb) · pre-6.0.0-alpha01
 
 ---
 
@@ -7165,6 +7198,80 @@ Source recorded 2026-08-16 · [`main@5a8c956b`](https://github.com/matt-ramotar/
 
 ---
 
+# Platform targets
+
+Canonical page: https\://store.mobilenativefoundation.org/docs/store6/platforms
+
+Markdown: https\://store.mobilenativefoundation.org/llms/store6/platforms.md
+
+Source kind: source-synced; source path: docs/store6/platforms.md
+
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
+
+This page lists the Kotlin targets of each Store 6 library and the platform limitations that affect
+how you use them. For the 6.0.0-alpha01 coordinates, see the [quickstart](https://store.mobilenativefoundation.org/docs/store6/quickstart#install).
+For API tiers, see the [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+
+## Library targets
+
+The **full set** contains 12 Kotlin targets: `android`, `jvm`, `iosX64`, `iosArm64`,
+`iosSimulatorArm64`, `macosArm64`, `watchosArm64`, `tvosArm64`, `linuxX64`, `mingwX64`,
+`js`, and `wasmJs`. Five libraries declare smaller sets.
+
+| Library                                                                                                                           | 6.0.0-alpha01 | Targets                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------- |
+| [core](https://github.com/MobileNativeFoundation/Store/blob/store6/core/build.gradle.kts)                                         | Included      | Full set                                                                                                   |
+| [testing](https://github.com/MobileNativeFoundation/Store/blob/store6/testing/build.gradle.kts)                                   | Included      | Full set                                                                                                   |
+| [sqldelight](https://github.com/MobileNativeFoundation/Store/blob/store6/sqldelight/build.gradle.kts)                             | Included      | Full set                                                                                                   |
+| [room](https://github.com/MobileNativeFoundation/Store/blob/store6/room/build.gradle.kts)                                         | Included      | `android`, `jvm`, `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `watchosArm64`, `tvosArm64`, `linuxX64`   |
+| [compose](https://github.com/MobileNativeFoundation/Store/blob/store6/compose/build.gradle.kts)                                   | Included      | Full set                                                                                                   |
+| [graphql](https://github.com/MobileNativeFoundation/Store/blob/store6/graphql/build.gradle.kts)                                   | Included      | Full set                                                                                                   |
+| [realtime](https://github.com/MobileNativeFoundation/Store/blob/store6/realtime/build.gradle.kts)                                 | Included      | Full set                                                                                                   |
+| [mutations](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations/build.gradle.kts)                               | Included      | Full set                                                                                                   |
+| [mutations-testing](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations-testing/build.gradle.kts)               | Included      | Full set                                                                                                   |
+| [mutations-sqldelight](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations-sqldelight/build.gradle.kts)         | Included      | Full set                                                                                                   |
+| [devtools](https://github.com/MobileNativeFoundation/Store/blob/store6/devtools/build.gradle.kts)                                 | Deferred      | Full set                                                                                                   |
+| [devtools-inspector](https://github.com/MobileNativeFoundation/Store/blob/store6/devtools-inspector/build.gradle.kts)             | Deferred      | `android`, `jvm`, `iosX64`, `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `js` (Node), `wasmJs` (browser) |
+| [mutations-drain](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations-drain/build.gradle.kts)                   | Deferred      | Full set                                                                                                   |
+| [mutations-drain-meeseeks](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations-drain-meeseeks/build.gradle.kts) | Deferred      | `android`, `jvm`, `iosX64`, `iosArm64`, `iosSimulatorArm64`, `js` (Node)                                   |
+| [mutations-conflicts](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations-conflicts/build.gradle.kts)           | Included      | Full set                                                                                                   |
+| [paging-androidx](https://github.com/MobileNativeFoundation/Store/blob/store6/paging-androidx/build.gradle.kts)                   | Included      | Full set except `iosX64`                                                                                   |
+| [file](https://github.com/MobileNativeFoundation/Store/blob/store6/file/build.gradle.kts)                                         | Included      | Full set                                                                                                   |
+| [ktor](https://github.com/MobileNativeFoundation/Store/blob/store6/ktor/build.gradle.kts)                                         | Included      | Full set                                                                                                   |
+| [opentelemetry](https://github.com/MobileNativeFoundation/Store/blob/store6/opentelemetry/build.gradle.kts)                       | Included      | `android`, `jvm`                                                                                           |
+
+The [BOM](https://github.com/MobileNativeFoundation/Store/blob/store6/bom/build.gradle.kts) constrains the 15 included libraries and has no target of its
+own. The four deferred libraries are not on Maven Central.
+
+## Limitations
+
+* `watchosArm64` and `tvosArm64` are device targets. No watchOS or tvOS simulator target is
+  declared.
+* `room` has no `iosX64`, `mingwX64`, `js`, or `wasmJs` target.
+* `sqldelight` and `mutations-sqldelight` require a synchronous SQLDelight driver. On `js` and
+  `wasmJs`, they compile but do not run. See the [SQLDelight adapter](https://store.mobilenativefoundation.org/llms/store6/sqldelight.md).
+* On `wasmJs`, `devtools-inspector` supports only the browser.
+
+## Toolchain
+
+The libraries are built with Kotlin 2.3.20. The Android artifacts use `minSdk = 24` and Java 11
+bytecode. `mutations-drain-meeseeks` requires a Java 17 toolchain on the JVM because of its
+Meeseeks dependency.
+
+## Swift
+
+6.0.0-alpha01 does not include the [Swift facade](https://github.com/MobileNativeFoundation/Store/blob/store6/store6-swift/README.md). Its local
+XCFramework declares `iosArm64`, `iosSimulatorArm64`, `iosX64`, and `macosArm64`. The
+[Swift package](https://github.com/MobileNativeFoundation/Store/blob/store6/store6-swift/Package.swift) supports iOS 15 and macOS 12 or later. It declares no watchOS
+or tvOS product.
+
+Some raw Kotlin maintenance failures, acknowledgement/status failures, and failures on a closed
+Store lack declared Swift error conversion and can terminate the process. Swift `async throws`
+alone does not make them catchable. See the facade's
+[boundaries](https://github.com/MobileNativeFoundation/Store/blob/store6/store6-swift/README.md#boundaries).
+
+---
+
 # Quickstart
 
 Canonical page: https\://store.mobilenativefoundation.org/docs/store6/quickstart
@@ -7173,14 +7280,115 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/quickstart.md
 
 Source kind: source-synced; source path: docs/store6/quickstart.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-Store needs two things from you: a **key** that identifies what you want, and a **fetcher** that
-knows how to go get it. Everything else, including sharing one in-flight request across concurrent callers,
-serving what is already resident, tracking staleness, and bounding memory, is what Store does with
-those two things.
+> Store 6 is in alpha. The latest release is **6.0.0-alpha01**, on Maven Central. APIs can change
+> before the beta01 freeze candidate.
 
-Here is the whole idea in five lines.
+Store needs two things from you: a key that identifies what you want, and a fetcher that knows how
+to fetch it. Store shares requests that are in flight, serves resident values, and tracks
+staleness. `maxIdleKeys` bounds idle engine residency. The default source of truth and bookkeeper
+keep their entries in memory, and they retain the entries for distinct keys for the lifetime of the
+Store. Configure persistent implementations when key cardinality can grow without limit.
+
+## Install
+
+Store 6 artifacts use the group `org.mobilenativefoundation.store` and are on Maven Central. Add
+`store6-core`:
+
+```kotlin
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("org.mobilenativefoundation.store:store6-core:6.0.0-alpha01")
+}
+```
+
+In a Kotlin Multiplatform module, declare it in `commonMain`:
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.mobilenativefoundation.store:store6-core:6.0.0-alpha01")
+        }
+    }
+}
+```
+
+### Align versions with the BOM
+
+When you use more than one Store 6 artifact, import `store6-bom` and leave the versions off. The
+BOM pins every Store 6 library of a release to the same version:
+
+```kotlin
+dependencies {
+    implementation(platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+    implementation("org.mobilenativefoundation.store:store6-core")
+    implementation("org.mobilenativefoundation.store:store6-sqldelight")
+    testImplementation("org.mobilenativefoundation.store:store6-testing")
+}
+```
+
+In a Kotlin Multiplatform module, import the BOM through `project.dependencies.platform`:
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project.dependencies.platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+            implementation("org.mobilenativefoundation.store:store6-core")
+        }
+        commonTest.dependencies {
+            implementation("org.mobilenativefoundation.store:store6-testing")
+        }
+    }
+}
+```
+
+The 6.0.0-alpha01 BOM covers these 15 libraries. The artifact table in
+[STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md) gives the tier of each one.
+
+| Artifact                      | What it is                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `store6-core`                 | The read engine: `store { }`, `Store`, `StoreResult`, freshness, and invalidation. |
+| `store6-testing`              | Contract kits and test doubles for your sources of truth and bookkeepers.          |
+| `store6-sqldelight`           | SQLDelight source of truth and bookkeeper.                                         |
+| `store6-room`                 | Room source of truth and bookkeeper.                                               |
+| `store6-compose`              | Compose Multiplatform state holders.                                               |
+| `store6-graphql`              | Fetcher kit for GraphQL operations.                                                |
+| `store6-realtime`             | Bindings from server messages onto stores.                                         |
+| `store6-mutations`            | The write path: journal, optimistic overlays, and push.                            |
+| `store6-mutations-testing`    | Contract kits for journal storage and mutator purity.                              |
+| `store6-mutations-sqldelight` | SQLDelight storage for the durable mutation journal.                               |
+| `store6-mutations-conflicts`  | Canned conflict merge policies.                                                    |
+| `store6-paging-androidx`      | AndroidX Paging 3 interop.                                                         |
+| `store6-opentelemetry`        | OpenTelemetry telemetry sink (JVM and Android).                                    |
+| `store6-ktor`                 | Ktor HTTP fetcher kit.                                                             |
+| `store6-file`                 | Filesystem source of truth and bookkeeper.                                         |
+
+`store6-core` is on the stable track, and its API is not frozen until the beta01 freeze candidate.
+Every other library is experimental. Opt in to `@ExperimentalStoreApi` where you use one.
+
+### Use snapshot builds
+
+Between releases, maintainers can publish a `6.0.0-SNAPSHOT` build to the Maven Central snapshot
+repository. Snapshots are not published automatically, so a current snapshot might not exist. A
+snapshot can change or disappear at any time. To try one, add the repository and use
+`6.0.0-SNAPSHOT` as the version:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://central.sonatype.com/repository/maven-snapshots/")
+}
+```
+
+## Create a store in five lines
+
+The following five lines show the whole idea.
 
 ```kotlin
 val users = store<UserKey, User> {
@@ -7191,18 +7399,15 @@ users.stream(UserKey("1")).collect { result -> render(result) }
 val user = users.get(UserKey("2"))
 ```
 
-The `store { }` block is verbatim from a module this repository compiles and runs in CI. The last
-two lines are shown in their simplest form so the shape is legible. The program below is the exact
-one CI executes, and it is where the real `stream` and `get` call sites live.
+The last two lines show the calls in their simplest form. The next section has a complete program
+with the full `stream` and `get` call sites.
 
 ## The whole program
 
-**This exact program compiles and runs on every pull request.** It is the `store6-quickstart`
-module, executed by the `./gradlew :store6-quickstart:run` step in
-[`.github/workflows/store6.yml`](https://github.com/matt-ramotar/Store6/blob/main/.github/workflows/store6.yml). If it broke, this page
-would not be shipping.
+This program is the `quickstart` module of the repository. To run it from a checkout, use
+`./gradlew :quickstart:run`.
 
-Supporting declarations (the key, the model, and a stand-in service):
+The supporting declarations are the key, the model, and a fake service:
 
 ```kotlin
 package org.mobilenativefoundation.store6.quickstart
@@ -7248,10 +7453,9 @@ private object FakeApi {
 
 A `StoreKey` gives Store two things: a `namespace`, which groups related records so you can
 invalidate or clear them together, and a `canonicalId()`, which distinguishes one record from
-another inside that namespace. Key design is the one skill Store asks you to learn, and it has its
-own guide: [Keys and Namespaces](https://store.mobilenativefoundation.org/llms/store6/key-design.md).
+another inside that namespace. For key design, see [Keys and Namespaces](https://store.mobilenativefoundation.org/llms/store6/key-design.md).
 
-And `main`:
+The `main` function builds the store, collects two results, and reads one value:
 
 ```kotlin
 public fun main(): Unit =
@@ -7275,21 +7479,21 @@ public fun main(): Unit =
 
 ## Reading the output
 
-`stream` gives you a `StoreResult`, and there are exactly four kinds. Handle all four and there is
-no fifth case waiting to surprise you:
+`stream` emits `StoreResult` values, and there are exactly four kinds. When you handle all four,
+you handle every case:
 
-* **`Loading`**: demand has been registered and no value is available yet.
-* **`Data`**: a value carrying an `origin` that tells you where it came from (`FETCHER`, `SOT`,
-  `MEMORY`, `OVERLAY`) and whether it is stale or refreshing. The example prints the origin because
-  attribution honesty is a contract, not a debugging aid.
-* **`Revalidated`**: the server said nothing changed. You get one of these with the resident value's
-  age, rather than a redundant `Data` frame.
-* **`Error`**: the fetch failed. If a stale value was resident, you will have been served it first.
+* `Loading`: Store has registered demand, and no value is available yet.
+* `Data`: a value. Its `origin` (`FETCHER`, `SOT`, `MEMORY`, or `OVERLAY`) tells you where the
+  value came from. `Data` also tells you whether the value is stale or refreshing.
+* `Revalidated`: the server reported that nothing changed. Store emits this result with the age of
+  the resident value instead of a redundant `Data` frame.
+* `Error`: a fetch or persistence operation failed. The read policy and the available freshness
+  evidence determine whether Store serves a resident value before the error.
 
-One detail worth naming so it does not read as magic: **`take(2)` is what ends this program.**
-`stream` is an unbounded flow that stays live for as long as you collect it. The example takes the
-first two frames (`Loading`, then `Data`) and stops. In an app you collect for the lifetime of the
-screen instead, and `close()` the store when you are done with it.
+The `take(2)` call is what ends this program. `stream` is an unbounded flow that stays live for as
+long as you collect it. The example takes the first two frames, `Loading` and then `Data`, and
+stops. In an app, you collect for the lifetime of the screen instead, and you call `close()` on the
+store when you are done with it.
 
 Continue with [the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md) for result and failure
 semantics, then [freshness policies](https://store.mobilenativefoundation.org/llms/store6/concepts/freshness.md) for choosing how each read
@@ -7299,16 +7503,16 @@ uses resident and fetched data.
 
 > **Warning**
 >
-> **Experimental.** `store6-mutations` is a separate artifact and every public symbol is
-> `@ExperimentalStoreApi`. It ships **with** 6.0.0-alpha01. Nothing here is published yet.
+> **Experimental.** `store6-mutations` is a separate artifact, and every public symbol is
+> `@ExperimentalStoreApi`. Add `org.mobilenativefoundation.store:store6-mutations`, on its own or
+> through the BOM in [Install](https://store.mobilenativefoundation.org/docs/store6/quickstart#install).
 >
-> **The spelling below is the current API surface.** The module is still experimental, so shapes
-> can change in any release. The snippet below matches the implementation.
+> The API of this module can change in any release.
 
-Optimistic writes use a journal. The default journal is in memory and keeps queued writes only for
-that instance's lifetime. To preserve queued writes across process death, configure persistent
-journal storage and reopen the same durable store.
-You get a mutation store instead of a plain one, and it is a `Store`. Everything above still works.
+Optimistic writes go through a journal, and Store can queue them while the device is offline. The
+default journal is in memory. Recovery after process death requires durable journal storage, such
+as [`mutations-sqldelight`](https://github.com/MobileNativeFoundation/Store/tree/store6/mutations-sqldelight). A mutation store implements `Store`, so
+the read operations from the earlier sections still work.
 
 ```kotlin
 @OptIn(ExperimentalStoreApi::class)   // required: the whole module is experimental
@@ -7328,85 +7532,101 @@ users.mutate(key, renameRef, Rename("new name"))   // journalled — the only wr
 users.drain(key)                                   // push pending intents and adopt each ack
 ```
 
-The flow, end to end:
+A write moves through four stages:
 
-1. **Offline enqueue.** `mutate` appends one intent and returns a mutation id. Nothing is pushed.
-2. **Optimistic visibility.** `stream(key)` emits `Data(value = optimistic, origin = OVERLAY)`.
-3. **Reconnect and acknowledge.** `drain(key)` pushes the pending intents and adopts each ack.
-4. **Confirmed.** By the acknowledgement contract, the server's echo becomes the committed value,
-   attributed `SOT` or `MEMORY`, and the optimistic frame is retired rather than replayed. A stream
-   opened after the acknowledgement sees the echo. Convergence for a collector that was *already*
-   active across the acknowledgement is the subject of open engine work and is not yet a behavior
-   this page will promise. No redundant fetch happens anywhere in this sequence.
+1. **Enqueue offline.** `mutate` appends one intent and returns a mutation id. It pushes nothing.
+2. **Show the optimistic value.** `stream(key)` emits `Data(value = optimistic, origin = OVERLAY)`.
+3. **Reconnect and acknowledge.** `drain(key)` pushes the pending intents and adopts each
+   acknowledgement. For background draining that the OS schedules, see
+   [`mutations-drain`](https://github.com/MobileNativeFoundation/Store/blob/store6/mutations-drain/README.md).
+4. **Confirm.** The server's echo becomes the committed value. An active collector that observes
+   proven source adoption stops applying the acknowledged optimistic head. Later writes that are
+   still queued remain projected over the echo. The journal retains recovery data until
+   retirement. Adoption does not fetch the echo again. Later invalidations, or freshness evidence
+   lost after a restart, an eviction, or a change of canonical key, can still cause the read policy
+   to refresh.
 
-Two properties that are design decisions rather than accidents:
+Two properties of a mutation store affect how you use it:
 
-* **`runtime()` returns `null` on a mutation store, by design.** That withholds the raw write handle,
-  which is the library-granted way to write around the journal. Every consumer write stays
-  journalled, and there is no second path that could commit a value the journal never saw.
-* **A pending write is `origin == OVERLAY`, not `isStale`.** `isStale` is never set on an overlay
-  frame, because an optimistic value genuinely is new. Drive a "saving…" indicator off the origin and
-  narrate the `OVERLAY` → `SOT` flip. See [the stability policy](https://store.mobilenativefoundation.org/docs/store6/stability#9-reading-pending-writes-and-staleness)
-  for the full consumer guidance, and
-  note that `get` is unprojected: overlays apply only to `stream`.
+* **`runtime()` returns `null` on a mutation store.** A mutation store withholds the raw write
+  handle, so every write goes through the journal.
+* **A pending write has `origin == OVERLAY`, and `isStale` is not set.** Store never sets `isStale`
+  on an overlay frame. Drive a "saving…" indicator from the origin, and watch for the change from
+  `OVERLAY` to `SOT`. See
+  [the stability policy](https://store.mobilenativefoundation.org/docs/store6/stability#9-reading-pending-writes-and-staleness). Also,
+  `get` is unprojected: overlays apply only to `stream`.
 
-The alpha ships a two-step durable acknowledgement path, which means a crash in the acknowledgement
-window leaves a replayable pending intent rather than losing your write, at the cost of the same
-push possibly being re-sent. That tradeoff is stated in full in
+Store records `ACKED` durably before it adopts the server echo, and then it retires the journal
+row after adoption and effects. Recovery from durable `ACKED` resumes those steps without another
+push. If a crash happens before the acknowledgement receipt is durable, Store can send the same
+idempotency key again. This recovery after process death requires durable journal storage. See
 [the stability policy](https://store.mobilenativefoundation.org/docs/store6/stability#mutations).
 
 ***
 
-Source recorded 2026-08-10 · [`main@a6a156e9`](https://github.com/matt-ramotar/Store6/commit/a6a156e99db29cebf7da238263b007802bff2bfb) · pre-6.0.0-alpha01
+The runnable examples are in the `quickstart` and `mutations-quickstart` modules of the repository.
 
 ---
 
-# store6-realtime
+# realtime
 
 Canonical page: https\://store.mobilenativefoundation.org/docs/store6/realtime
 
 Markdown: https\://store.mobilenativefoundation.org/llms/store6/realtime.md
 
-Source kind: source-synced; source path: store6-realtime/README.md
+Source kind: source-synced; source path: realtime/README.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-Maps application-owned realtime frames onto Store operations. The application supplies a
-`Flow<RealtimeMessage<K, V>>` (or calls `apply` per frame). This artifact does not open a
-WebSocket or SSE connection and does not choose a wire format.
+This artifact maps realtime frames that the application owns onto Store operations. The
+application supplies a `Flow<RealtimeMessage<K, V>>` or calls `apply` for each frame. This artifact
+does not open a WebSocket or SSE connection and does not choose a wire format.
 
 Every public entry point is `@ExperimentalStoreApi`. The Store seams it consumes
 (`StoreWriteHandle`, `Store.runtime()`, `Store.invalidate*`, `Store.clear`) are freeze
-candidates, not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+candidates and are not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
 ## Install
+
+`store6-realtime` is on Maven Central. Import the BOM to keep it on the same version as
+`store6-core`:
+
+```kotlin
+repositories {
+    mavenCentral()
+    google()
+}
+```
 
 ```kotlin
 kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation(
-                    "org.mobilenativefoundation.store:store6-realtime:6.0.0-SNAPSHOT",
-                )
+                implementation(project.dependencies.platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+                implementation("org.mobilenativefoundation.store:store6-realtime")
             }
         }
     }
 }
 ```
 
-The module uses Store6's full 12-target convention: Android, JVM, `iosArm64`,
+Without the BOM, put the version on each artifact, for example `org.mobilenativefoundation.store:store6-realtime:6.0.0-alpha01`.
+For `6.0.0-SNAPSHOT` builds, see [Use snapshot builds](https://store.mobilenativefoundation.org/docs/store6/quickstart#use-snapshot-builds) in the quickstart.
+
+The module uses the full Store6 convention of 12 targets: Android, JVM, `iosArm64`,
 `iosSimulatorArm64`, `iosX64`, `macosArm64`, `watchosArm64`, `tvosArm64`, JS, WasmJS,
 `linuxX64`, and `mingwX64`.
 
 ## Entry points
 
-* `realtimeBinding(store)`: adopting mode. Requires `store.runtime()`. `Upsert` commits
-  through `StoreWriteHandle.apply` then `confirmFresh`. `Unchanged` calls `confirmFresh`.
+* `realtimeBinding(store)`: adopting mode. It requires `store.runtime()`. `Upsert` commits
+  through `StoreWriteHandle.applyAcknowledgement` with captured freshness evidence.
+  `Unchanged` calls `confirmFresh`.
 * `invalidatingRealtimeBinding(store)`: works on any `Store`, including `FakeStore` and
-  `MutationStore`. `Upsert` becomes `Store.invalidate(key)`. `Unchanged` is ignored.
-* `RealtimeBinding.apply(message)`: one frame, serialized per binding.
-* `RealtimeBinding.consume(messages)`: sequential pass until the flow completes.
+  `MutationStore`. `Upsert` becomes `Store.invalidate(key)`. The binding ignores `Unchanged`.
+* `RealtimeBinding.apply(message)`: applies one frame. Each binding applies its frames one at a time.
+* `RealtimeBinding.consume(messages)`: makes a sequential pass until the flow completes.
 
 `realtimeBinding` throws `IllegalArgumentException` when `store.runtime()` is `null`:
 
@@ -7419,17 +7639,17 @@ when the store itself should stop.
 
 ## Vocabulary
 
-| Message                       | Adopting binding                             | Invalidating binding        |
-| ----------------------------- | -------------------------------------------- | --------------------------- |
-| `Upsert(key, value, etag)`    | `writeHandle.apply` then `confirmFresh`      | `Store.invalidate(key)`     |
-| `Unchanged(key, etag)`        | `writeHandle.confirmFresh`                   | no-op                       |
-| `Changed(key)`                | `writeHandle.markStale` (`Store.invalidate`) | `Store.invalidate(key)`     |
-| `ChangedNamespace(namespace)` | `Store.invalidateNamespace`                  | `Store.invalidateNamespace` |
-| `ChangedAll`                  | `Store.invalidateAll`                        | `Store.invalidateAll`       |
-| `Deleted(key)`                | `Store.clear(key)`                           | `Store.clear(key)`          |
+| Message                       | Adopting binding                                            | Invalidating binding        |
+| ----------------------------- | ----------------------------------------------------------- | --------------------------- |
+| `Upsert(key, value, etag)`    | `writeHandle.captureFreshness`, then `applyAcknowledgement` | `Store.invalidate(key)`     |
+| `Unchanged(key, etag)`        | `writeHandle.confirmFresh`                                  | Does nothing                |
+| `Changed(key)`                | `writeHandle.markStale` (`Store.invalidate`)                | `Store.invalidate(key)`     |
+| `ChangedNamespace(namespace)` | `Store.invalidateNamespace`                                 | `Store.invalidateNamespace` |
+| `ChangedAll`                  | `Store.invalidateAll`                                       | `Store.invalidateAll`       |
+| `Deleted(key)`                | `Store.clear(key)`                                          | `Store.clear(key)`          |
 
-`etag` is written as the new resident tag, including `null`. `confirmFresh` without a
-resident value is a no-op.
+The binding writes `etag` as the new resident tag, including `null`. `confirmFresh` without a
+resident value does nothing.
 
 ## Minimal example
 
@@ -7442,36 +7662,41 @@ val pushes = realtimeBinding(users)
 pushes.consume(incoming) // Flow<RealtimeMessage<UserKey, User>> from the app transport
 ```
 
-The executable sample is `./gradlew :store6-realtime-sample:run`.
+To run the executable sample, use `./gradlew :realtime-sample:run`.
 
 ## Transport, reconnect, and gaps
 
-Reconnect, backoff, and connectivity are host policy. After a gap in which frames may have
-been missed, apply `ChangedAll` or `ChangedNamespace` for the affected space before resuming
-per-key messages. The binding does not detect gaps.
+Reconnect, backoff, and connectivity are host policy. After a gap in which the host might have
+missed frames, apply `ChangedAll` or `ChangedNamespace` for the affected space before you resume
+messages for individual keys. The binding does not detect gaps.
 
 `consume` applies messages in arrival order and backpressures the flow while a Store
-operation is in flight. Cross-key order is preserved. Failures propagate as thrown
-`StoreException` or `IllegalStateException` (`Store is closed.`); already-applied messages
-stay applied.
+operation is in flight. It preserves order across keys. Failures propagate as a thrown
+`StoreException` or `IllegalStateException` (`Store is closed.`). Messages that the binding
+already applied stay applied.
 
-An adopting `Upsert` pair is not atomic. Cancelling `apply` after `StoreWriteHandle.apply`
-and before `confirmFresh` can leave the value committed without bookkeeping success. A fetch
-already in flight is not cancelled; a fetch commit that runs after `apply` is later
-source-of-truth authority.
+An adopting `Upsert` commits the value and resident ETag under one engine writer lock. Freshness
+depends on evidence captured before that operation. A later key, namespace, or global invalidation
+remains stale. The binding does not cancel a fetch that is already in flight. If that fetch commits
+afterward, its value and metadata become the later authority in the source of truth.
+
+A custom write handle that inherits the default `applyAcknowledgement` marks the key stale and
+applies the value without claiming freshness. Implementations need their own writer and freshness
+fences to provide the engine's stronger acknowledgement behavior.
 
 ## MutationStore
 
-`MutationStore` withholds `store.runtime()` so `realtimeBinding` cannot adopt through the
+`MutationStore` withholds `store.runtime()`, so `realtimeBinding` cannot adopt through the
 write handle. Use `invalidatingRealtimeBinding(mutationStore)`. On reconnect, the host still
-calls `MutationStore.drain()` / `drain(key)` to flush the mutation journal. Those are
+calls `MutationStore.drain()` or `drain(key)` to flush the mutation journal. Those are
 separate passes.
 
 ## Telemetry
 
 `Store.invalidate*` and `Store.clear` produce `KeyEvents` and, when telemetry is configured,
-`StoreTelemetry` callbacks. `StoreWriteHandle.apply` emits `KeyEvents.Written(origin = SOT)`.
-`confirmFresh` emits no events. An active stream that re-emits after either fires
+`StoreTelemetry` callbacks. Engine `StoreWriteHandle.applyAcknowledgement` emits
+`KeyEvents.Written(origin = SOT)`.
+`confirmFresh` emits no events. An active stream that emits again after either one fires
 `StoreTelemetry.onServe` when telemetry is configured. This artifact adds no event vocabulary
 and does not decide a wire format.
 
@@ -7485,119 +7710,76 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/roadmap.md
 
 Source kind: source-synced; source path: ROADMAP.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-Store 6's plan, with dates on it. Some of those dates will move. What will not move is the rule
-that governs how they move, stated in the first section below. Where a window is an estimate, this
-page says so and gives the range.
-
-This is the roadmap [#534][534] asked for.
-
-## Operating principles
-
-These are commitments, not aspirations.
-
-1. **Cut scope, never cadence.** A slip threatens a release's contents, never its date.
-2. **The read core never waits on an extension.** If paging, the Swift facade, or Store 5 interop
-   slips, 6.0 still ships as a complete, stable read library without it. Mutations are not an
-   extension for this rule's purposes: writing is functionality Store 5 already shipped, and Store 6
-   is not publishable to this community without it. It lives in a separate artifact because its API
-   is experimental, which is a packaging decision, not a dependency one.
-3. **Experimental code lives in separate artifacts.** Never annotation-gated inside a stable
-   artifact, so a tier is always visible on the thing you depend on.
-4. **Docs are launch gates, not follow-ups.** A release without its documentation is not done, and
-   migration guides ship with the migration.
-5. **Gates are written down before the work starts**, so a feature ships when its criteria pass
-   rather than when enthusiasm peaks.
+This page lists what each Store 6 release contains and when it is planned. Dates are targets. For
+API tiers, the deprecation cycle, and the release cadence, see [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
 ## Release train
 
-### Foundation (Q3–Q4 2026)
+| Release       | Target        | Contents                                                           |
+| ------------- | ------------- | ------------------------------------------------------------------ |
+| 6.0.0-alpha01 | Q4 2026       | The read core, mutations, and the first adapters and integrations. |
+| 6.0.0-beta01  | Q1 to Q2 2027 | Core API freeze candidate, the Swift facade, and Store 5 interop.  |
+| 6.0.0         | Q3 2027       | Stable core, testing, adapters, Store 5 interop, and BOM.          |
+| 6.1           | After 6.0.0   | First review of mutations for graduation to stable.                |
+| 6.3           | After 6.0.0   | Target for mutations graduation to stable.                         |
 
-The build, the target matrix, the CI lanes, and the API-review discipline, proven end to end before
-depth is added. Binary-compatibility and generated-Swift dumps gated in CI from the first alpha.
-Store 6 is developed in a fork and lands in this repository under `store6.*` before the alpha01 cut.
-History, stars, and watchers stay here.
+### 6.0.0-alpha01: target Q4 2026
 
-### 6.0.0-alpha01 — target Q4 2026 (confidence range Q4 2026 – Q1 2027)
+| Artifact                                                  | Contents                                                                         |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `store6-core`, `store6-testing`                           | The engine and its conformance kit.                                              |
+| `store6-mutations`                                        | The write path: journal, drain, rebase, conflict stack, restart replay.          |
+| `store6-mutations-sqldelight`, `store6-mutations-testing` | Journal storage backed by SQLDelight, and the journal and mutator contract kits. |
+| `store6-mutations-conflicts`                              | A pack of conflict strategies.                                                   |
+| `store6-sqldelight`, `store6-room`, `store6-compose`      | Persistence and UI adapters.                                                     |
+| `store6-graphql`, `store6-realtime`                       | GraphQL fetcher integration and bindings from server messages onto stores.       |
+| `store6-paging-androidx`                                  | Paging 3 interop.                                                                |
+| `store6-opentelemetry`                                    | An OpenTelemetry sink for JVM and Android.                                       |
+| `store6-ktor`                                             | A Ktor fetcher kit.                                                              |
+| `store6-file`                                             | Persistence backed by files.                                                     |
+| `store6-bom`                                              | Version alignment for the fifteen libraries.                                     |
 
-The list is split into a floor that defines the release and deliverables that may slip a month
-under principle 1. The confidence range above is real: treat Q1 2027 as the honest outer bound.
+Every artifact except `store6-core` and `store6-bom` is experimental. The
+[stability table](https://store.mobilenativefoundation.org/llms/store6/stability.md) lists the tier of each artifact.
 
-**The alpha01 floor:**
+Not in alpha01: the devtools artifacts (`store6-devtools`, `store6-devtools-inspector`), the drain
+scheduler (`store6-mutations-drain`, `store6-mutations-drain-meeseeks`), and the Swift facade.
 
-|                                 |                                                                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `store6-core`, `store6-testing` | The engine and its conformance kit.                                                                                                        |
-| `store6-mutations`              | The write path: journal, drain, rebase, conflict stack, restart replay. Experimental artifact, in the floor rather than the may-slip list. |
-| STABILITY.md + this roadmap     | The published policy: tiers, deprecation cycle, cadence commitment.                                                                        |
-| Quickstart + Important Defaults | The mental model before the API reference.                                                                                                 |
+### 6.0.0-beta01: target Q1 to Q2 2027
 
-**May slip one alpha:** the SQLDelight, Room, and Compose adapters, the devtools MVP, and the
-remaining documentation pages. Anything that slips gets its target alpha named in the release notes.
+* beta01 is the core API freeze candidate. From beta01 forward, no core change breaks source
+  compatibility without an RC reset.
+* Atomicity on the mutation acknowledgement path.
+* The Swift Package Manager facade.
+* Store 5 interop with migration lint.
 
-### Mutations beta train + 6.0.0-beta01 (Q1–Q2 2027)
+### 6.0.0: target Q3 2027
 
-Ack-path atomicity and its crash matrix, the Paging 3 interop adapter, the Swift SPM facade against
-the freeze-candidate core, the outbox inspector demo, and Store 5 interop with migration lint.
+* Core, testing, the adapters, Store 5 interop, and the BOM are in the stable tier.
+* Paging stays a supported experimental artifact.
+* The migration guides from Store 5 and from Store 4 ship with 6.0.0.
+* Store 5 moves to maintenance that ships only fixes. Its end of life date is published with 6.0.0.
 
-beta01 is the **core API freeze candidate**. From beta01 forward, no source-breaking core change
-without an RC reset.
+### After 6.0.0
 
-A word on what "freeze" means here, because it is the promise most worth being precise about. The
-seam you implement to plug in your own fetcher, source of truth, bookkeeper, clock, telemetry, or
-overlay becomes a freeze **candidate** once a real producer has exercised it end to end, which the
-mutations work does before alpha01. It becomes **frozen** only after the ack-path atomicity work and
-its test matrix are green. If that work misses beta01, the overlay and write-handle surfaces ship
-experimental outside the frozen tier and the rest of the core freezes on schedule. Two stages, both
-stated, neither skipped.
-
-### 6.0.0 GA — target Q3 2027 (confidence range Q3 – Q4 2027)
-
-Core, testing, the adapters, Store 5 interop, and the BOM in the stable tier, the adapters having
-run the contract kit throughout the alpha line. Paging ships alongside as a supported experimental
-artifact with the tier on the tin. The 5→6 and "Store 4 → 6 in an afternoon" migration guides both
-block GA. Store 5 moves to fixes-only maintenance with a dated end-of-life published at GA.
-
-### After GA
-
-6.1 brings the first mutations graduation review. 6.2 is gated rather than dated. 6.3 is the target
-window for mutations graduation to stable.
+Mutations stay experimental past 6.0.0. The first graduation review is at 6.1, and the target for
+graduation to stable is roughly 6.3. No date triggers graduation. For the criteria, see
+[STABILITY.md](https://store.mobilenativefoundation.org/docs/store6/stability#mutations).
 
 ## Cadence
 
-**Monthly alphas from 6.0.0-alpha01.** Each release names the next release's target month, and each
-one closes at least one community issue with a link to the named guarantee that resolves it: a
-conformance test, not a changelog line.
+Alphas ship monthly from 6.0.0-alpha01. Each release's notes name the next release's target month.
+For the full policy, see [STABILITY.md](https://store.mobilenativefoundation.org/docs/store6/stability#cadence).
 
-Full policy, including the deprecation cycle and how to verify any of this from a released tag, is
-in [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+## Contributing
 
-## Mutations graduation
-
-Mutations stay experimental past GA. The first review is at 6.1, and the target window for
-graduation is roughly 6.3. Graduation requires the API unchanged across two consecutive minors,
-crash-matrix and soak lanes green in production-representative apps, and at least three external
-production adopters reporting. If those are not met, it stays experimental and the review repeats.
-There is no date-driven graduation.
-
-## How to contribute
-
-* **Documentation.** Every page in this line names the source it was written from, and code blocks
-  come from modules CI compiles. If a page loses you, open an issue saying where. That is a useful
-  bug report, and it is the one we most want.
-* **Semantics.** The conformance suite under
-  [`store6-core/src/commonTest`](https://github.com/matt-ramotar/Store6/tree/main/store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core)
-  is the specification. If you can describe a behavior you expected and a test that would have
-  caught it, that is a complete contribution before a line of implementation.
-* **Adapters and platforms.** The source-of-truth seam is small on purpose. An adapter for a store
-  we do not cover is a self-contained contribution.
-* **Where to talk.** The [#store](https://kotlinlang.slack.com/archives/C06007Z01HU) channel on
-  Kotlin Slack, or an issue on this repository.
-
-Issues that name a concrete expectation get answered with a test. That is the on-ramp.
-
-[534]: https://github.com/MobileNativeFoundation/Store/issues/534
+* To report a behavior you did not expect, open an issue on this repository. The conformance suite under
+  [`core/src/commonTest`](https://github.com/MobileNativeFoundation/Store/tree/store6/core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core)
+  specifies the behavior Store guarantees.
+* To ask a question, use the [#store](https://kotlinlang.slack.com/archives/C06007Z01HU) channel on
+  Kotlin Slack.
 
 ---
 
@@ -7607,25 +7789,25 @@ Canonical page: https\://store.mobilenativefoundation.org/docs/store6/room
 
 Markdown: https\://store.mobilenativefoundation.org/llms/store6/room.md
 
-Source kind: source-synced; source path: store6-room/README.md
+Source kind: source-synced; source path: room/README.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-`store6-room` connects Store6 to an existing Room database. Your DAO remains the
+`room` connects Store6 to an existing Room database. Your DAO remains the
 source of truth for application values. The adapter adds two sidecar tables for
 freshness metadata and durable invalidation.
 
-The Store6 seam is a **freeze candidate, not frozen**. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+The Store6 seam is a freeze candidate and is not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
-## 15-minute existing-database walkthrough
+## Add Store6 to an existing database
 
-The runnable sample starts with a version-1 database that contains only a
-`users` table. It seeds a row and closes the database before Store6 is added.
+The runnable sample starts with a database at version 1 that contains only a
+`users` table. It seeds a row and closes the database before it adds Store6.
 
-### 1. Add the dependencies (2 minutes)
+### 1. Add the dependencies
 
-Use the same Store6 version for `store6-core`, `store6-room`, and
-`store6-testing`. Replace `<version>` with the release you consume:
+Store6 is on Maven Central. Import the BOM so `core`, `room`, and `testing` stay on one
+version:
 
 ```kotlin
 plugins {
@@ -7643,26 +7825,27 @@ kotlin {
 }
 
 dependencies {
-    implementation("org.mobilenativefoundation.store:store6-core:<version>")
-    implementation("org.mobilenativefoundation.store:store6-room:<version>")
+    implementation(platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+    implementation("org.mobilenativefoundation.store:store6-core")
+    implementation("org.mobilenativefoundation.store:store6-room")
     implementation("androidx.room3:room3-runtime:3.0.0")
     implementation("androidx.sqlite:sqlite-bundled:2.7.0")
     ksp("androidx.room3:room3-compiler:3.0.0")
 }
 ```
 
-The `androidx.room3` Gradle plugin registers its extension as `room3` (not Room 2's `room`),
-so a schema directory is declared with `room3 { schemaDirectory(...) }`. This release line also
-requires Kotlin ≥2.3 and, on Android, AGP ≥8.10.
+The `androidx.room3` Gradle plugin registers its extension as `room3` (Room 2 uses `room`),
+so you declare a schema directory with `room3 { schemaDirectory(...) }`. This release line also
+requires Kotlin 2.3 or later and, on Android, AGP 8.10 or later.
 
 Use the corresponding source set if your database is in a multiplatform
-module. This source-set opt-in also covers Room's generated DAO implementation;
-a file-level opt-in covers only the file that declares it.
+module. Opting in on the source set also covers Room's generated DAO implementation.
+Opting in at the file level covers only the file that declares it.
 
-The sample module uses project dependencies, so it is runnable directly from
+The sample module uses project dependencies, so you can run it directly from
 this checkout.
 
-### 2. Make the three-declaration database diff (3 minutes)
+### 2. Add three declarations to the database
 
 Keep every existing entity and DAO. Add the two adapter entities and one DAO
 accessor:
@@ -7682,11 +7865,10 @@ abstract class AppDatabase : RoomDatabase() {
 }
 ```
 
-This is the precise schema claim: Store6 changes no columns or constraints in
-your tables. It adds two sidecar tables, which requires one database-version
-bump and one migration.
+Store6 changes no columns or constraints in your tables. It adds two sidecar
+tables, which requires one bump of the database version and one migration.
 
-### 3. Add the migration (2 minutes)
+### 3. Add the migration
 
 ```kotlin
 val addStore6Tables =
@@ -7704,7 +7886,7 @@ Room.databaseBuilder<AppDatabase>(name = databasePath)
 `Store6RoomSchema.createTables` creates `store6_bookkeeping` and
 `store6_watermarks`. It does not alter `users`.
 
-### 4. Wire Store6 to your DAO (5 minutes)
+### 4. Wire Store6 to your DAO
 
 ```kotlin
 @file:OptIn(ExperimentalStoreApi::class)
@@ -7737,62 +7919,42 @@ val users =
 The adapter needs the same `RoomDatabase` for the source of truth and
 bookkeeper so their operations use the same database lifecycle.
 
-### 5. Run and inspect the walkthrough (3 minutes)
+### 5. Run and inspect the walkthrough
 
 ```shell
-./gradlew :store6-room-sample:run
+./gradlew :room-sample:run
 ```
 
 The program checks four observable behaviors and exits nonzero if any check
 fails:
 
-1. The legacy row is served from the source of truth with no fetch.
+1. The source of truth serves the legacy row with no fetch.
 2. A cold key emits `Loading`, then `Data` from the fetcher.
-3. A new Store and Room instance over the same file serves that row fresh and
-   non-refreshing from the source of truth, without another fetch, because its
-   metadata is durable.
+3. A new Store and Room instance over the same file serves that row from the
+   source of truth as fresh and not refreshing, without another fetch, because
+   its metadata is durable.
 4. Namespace invalidation survives another rebuild and forces a refetch.
 
 Durability lives in your Room rows plus the adapter sidecar tables, not in
-retained Store engines. Quiescent engine residency is bounded by `maxIdleKeys`
-(128 by default). `close()` is synchronous and idempotent, cancels active Store
+retained Store engines. `maxIdleKeys` (128 by default) bounds quiescent engine
+residency. `close()` is synchronous and idempotent, cancels active Store
 work, and releases engine residence. An operation started after close fails
 immediately with `IllegalStateException("Store is closed.")`.
 
-### Honest timing checklist
-
-Run this against a real existing Room project before calling the 15-minute
-claim verified:
-
-* [ ] Start a timer before editing.
-* [ ] By 2:00, add the five dependency lines and source-set opt-in.
-* [ ] By 5:00, add the two entities and DAO accessor.
-* [ ] By 7:00, add and register the migration.
-* [ ] By 12:00, map the existing DAO into `RoomSourceOfTruth` and add
-  `RoomBookkeeper`.
-* [ ] By 15:00, run one legacy read, one cold fetch, one rebuild, and one
-  invalidation/rebuild.
-* [ ] Record the date, machine, starting project, elapsed time, and any
-  corrections: `________________________________________`.
-
 ## Testing your wiring
 
-Add `org.mobilenativefoundation.store:store6-testing:<version>` to the test
+Add `org.mobilenativefoundation.store:store6-testing` (the BOM sets its version) to the test
 source set. Extend `SourceOfTruthContractKit<K, V>` for your
 `RoomSourceOfTruth` fixture and `BookkeeperContractKit` for your
-`RoomBookkeeper` fixture. Return a fresh database-backed adapter from each
+`RoomBookkeeper` fixture. Return a fresh adapter backed by a database from each
 factory method.
 
-The inherited suites cover 15 source-of-truth contracts and 6 bookkeeping
-contracts on every target where you execute them. Their close and lifecycle
-semantics are final.
+The inherited suites cover 15 source of truth contracts and 6 bookkeeping
+contracts on every target where you execute them.
 
-## Compatibility statement
+## Compatibility
 
-store6-room targets **androidx.room3 3.0.0** (Room's KMP-first line),
-pinned with Kotlin **2.3.20** and androidx.sqlite **2.7.0**. These versions are
-KLIB-ABI locked and Renovate-frozen; they move only with the repository's
-toolchain.
+`room` targets `androidx.room3` 3.0.0 with Kotlin 2.3.20 and `androidx.sqlite` 2.7.0.
 
 Supported targets:
 
@@ -7805,31 +7967,30 @@ Supported targets:
 * tvosArm64
 * linuxX64
 
-**Gaps vs `store6-core`'s 12 targets: js, wasmJs, mingwX64, and iosX64.**
-`androidx.room3` publishes no iosX64 variant. js and wasmJs *are* supported by that release line and are planned
-as a follow-up. They require a suspend schema API and async SQLite integration.
-Use `store6-sqldelight` or a custom source of truth on those targets meanwhile.
+Compared with the 12 targets of `core`, the gaps are js, wasmJs, mingwX64, and iosX64.
+`androidx.room3` publishes no iosX64 variant. `androidx.room3` supports js and wasmJs, but this
+artifact does not support them yet. On those targets, use `sqldelight` or a custom source of
+truth.
 
-Android consumers need **compileSdk 34+** (the floor room3's AAR metadata
-declares) and **minSdk 24+**. This repository builds the AAR at compileSdk 36.
-An AAR built at minSdk 24 cannot be consumed by an application with a lower
-minimum.
+Android consumers need compileSdk 34 or later, which is the floor that the room3 AAR metadata
+declares, and minSdk 24 or later.
 
-**Room 2.x is not supported by this artifact.** store6-room launched on the `androidx.room3` line;
-it never shipped a Room 2 release. That line uses new coordinates, packages, and
-type identity, and its native KLIBs require Kotlin ≥2.3 with AGP ≥8.10. It is
-gated on both a toolchain move and a migration, not one or the other. Room 2
-applications should migrate the app database to `androidx.room3` (Google documents 2.x/3.x
-coexistence) or use `store6-sqldelight`.
+**This artifact does not support Room 2.x.** `androidx.room3` uses new coordinates, packages, and
+type identity, and its native KLIBs require Kotlin 2.3 or later with AGP 8.10 or later. Migrate
+the app database to `androidx.room3` (Google documents 2.x/3.x coexistence) or use `sqldelight`.
 
-Tests execute on jvm, linuxX64, iosSimulatorArm64, and macosArm64. Android,
-iosArm64, watchosArm64, and tvosArm64 are compile-only in this repository. CI
-also exercises cross-module Room code generation, where user databases reference
-adapter entities and DAO types from a dependency KLIB.
+Cancellation aborts an operation that is suspended while it waits for admission to the
+source of truth database. After admission, the root source transaction runs under `NonCancellable`,
+together with the notification that is critical to its commit or the settlement of its rollback. An explicit cancellation
+exception thrown inside a source mutation rolls back and propagates. See the `RoomSourceOfTruth`
+KDoc for notification and backpressure.
 
-One conservative edge remains at the exact transaction commit boundary:
-cancellation can commit a Room mutation while surfacing cancellation to the
-caller. `RoomSourceOfTruth` documents the recovery behavior in its KDoc.
+Bookkeeping transactions reject a caller that is already cancelled at entry, and they protect
+connection and transaction settlement after admission. Maintenance failures roll back and
+propagate. The operational calls `recordSuccess`, `recordFailure`, and `forget` retain the
+containment of storage failures that the Bookkeeper contract defines. They can absorb a
+cancellation exception thrown internally while the caller remains active. Status reads are
+fallible and remain cancellable.
 
 ---
 
@@ -7839,41 +8000,41 @@ Canonical page: https\://store.mobilenativefoundation.org/docs/store6/sqldelight
 
 Markdown: https\://store.mobilenativefoundation.org/llms/store6/sqldelight.md
 
-Source kind: source-synced; source path: store6-sqldelight/README.md
+Source kind: source-synced; source path: sqldelight/README.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
-`store6-sqldelight` persists Store6 values and durable freshness metadata in one SQLDelight database. The adapter leaves your generated schema unchanged and creates its own four `store6_meta*` sidecar tables when it is constructed.
+`sqldelight` persists Store6 values and durable freshness metadata in one SQLDelight database. The adapter leaves your generated schema unchanged and creates its own four `store6_meta*` sidecar tables when it is constructed.
 
-The Store6 seam is a **freeze candidate, not frozen**. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
+The Store6 seam is a freeze candidate and is not frozen. See [STABILITY.md](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
-## 15-minute existing-schema walkthrough
+## Add Store6 to an existing schema
 
 ### 0. Prerequisites
 
-Use Kotlin 2.3, SQLDelight 2.1.0, a JDK supported by your build, and a synchronous SQLDelight driver. This repository's executable sample uses JDK 11 bytecode and the JDBC SQLite driver. Until the snapshot is published remotely, publish `store6-core` and `store6-sqldelight` to Maven Local:
+Use Kotlin 2.3, SQLDelight 2.1.0, a JDK supported by your build, and a synchronous SQLDelight driver. This repository's executable sample uses JDK 11 bytecode and the JDBC SQLite driver.
 
-```shell
-./gradlew :store6-core:publishToMavenLocal :store6-sqldelight:publishToMavenLocal
-```
-
-On Linux, native executables also require the SQLite development package and `pkg-config`; the module resolves SQLite's host library directory through `pkg-config` when linking its native-driver tests.
+On Linux, native executables also require the SQLite development package and `pkg-config`.
 
 ### 1. Add the adapter
 
-Keep the SQLDelight plugin and the driver for your platform, then add the Store6 adapter:
+Keep the SQLDelight plugin and the driver for your platform, then add the Store6 adapter from Maven Central. The BOM keeps it on the same version as `store6-core`:
 
 ```kotlin
 repositories {
-    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
-    implementation("org.mobilenativefoundation.store:store6-sqldelight:6.0.0-SNAPSHOT")
+    implementation(platform("org.mobilenativefoundation.store:store6-bom:6.0.0-alpha01"))
+    implementation("org.mobilenativefoundation.store:store6-sqldelight")
     implementation("app.cash.sqldelight:sqlite-driver:2.1.0") // JVM sample
 }
 ```
+
+Without the BOM, write the version on the adapter instead:
+`org.mobilenativefoundation.store:store6-sqldelight:6.0.0-alpha01`. For `6.0.0-SNAPSHOT`
+builds, see [Use snapshot builds](https://store.mobilenativefoundation.org/docs/store6/quickstart#use-snapshot-builds) in the quickstart.
 
 ### 2. Keep your existing schema
 
@@ -7903,7 +8064,7 @@ Create or migrate that schema as usual, then construct the adapter. It idempoten
 
 ### 3. Wire generated queries to Store6
 
-For this schema, `UserKey` implements `StoreKey`, uses `StoreNamespace("users")`, and returns its `id` from `canonicalId()`. `fakeApi` represents your network source and `fetches` is only a counter for the restart demonstration.
+For this schema, `UserKey` implements `StoreKey`, uses `StoreNamespace("users")`, and returns its `id` from `canonicalId()`. `fakeApi` represents your network source, and `fetches` is only a counter for the restart demonstration.
 
 ```kotlin
 val sot = SqlDelightSourceOfTruth<UserKey, User>(
@@ -7924,54 +8085,42 @@ val store = store<UserKey, User> {
 Three rules keep the boundary sound:
 
 1. **Round trip:** after `writeRow(key, value)` returns, `readQuery(key)` must return the equivalent `value`.
-2. **One driver:** `driver`, `transacter`, every generated query, every mutation callback, and `SqlDelightBookkeeper` must address the same database through the same `SqlDriver`. That is what makes each value-and-meta update atomic. Construct both adapters before exposing the driver to concurrent work because sidecar schema setup is synchronous; afterward, adapter reads and transactions sharing that driver are serialized.
-3. **Synchronous transactions:** `withTransaction` is for same-database statements that complete without suspension and remain on the calling thread. Do network, delays, dispatcher changes, and other asynchronous work before or after it. A block that genuinely suspends throws `IllegalStateException`, cancels its child job, and rolls the transaction back; non-cooperative suspension is unsupported.
+2. **One driver:** `driver`, `transacter`, every generated query, every mutation callback, and `SqlDelightBookkeeper` must address the same database through the same `SqlDriver`. Sharing one driver is what makes each update of a value and its metadata atomic. Construct both adapters before you expose the driver to concurrent work, because sidecar schema setup is synchronous. Afterward, adapter reads and transactions that share that driver are serialized.
+3. **Synchronous transactions:** `withTransaction` is for statements on the same database that complete without suspension and remain on the calling thread. Do network calls, delays, dispatcher changes, and other asynchronous work before or after it. A block that actually suspends throws `IllegalStateException`, cancels its child job, and rolls the transaction back. Noncooperative suspension is unsupported.
 
-Adapter-owned writes and deletes notify matching active readers after commit, including equal-value rewrites. Reader signals are instance-scoped: direct SQL inside `withTransaction` and commits made through another adapter instance do not wake an already-active reader. A new collection still reads those external changes from the database.
+Writes and deletes that the adapter owns notify matching active readers after commit, including rewrites of an equal value. Reader signals are scoped to one instance: direct SQL inside `withTransaction` and commits made through another adapter instance do not wake a reader that is already active. A new collection still reads those external changes from the database.
 
-Use one logical Store per database and namespace set. Instances sharing a database also share the sidecar's monotone sequence and watermarks.
+Use one logical Store per database and namespace set. Instances that share a database also share the sidecar's monotone sequence and watermarks.
 
 ### 4. Run twice
 
 The included sample stores its database at `build/sample.db`. Reset it for the first process, then run the same binary again without resetting:
 
 ```shell
-./gradlew :store6-sqldelight-sample:run --args=--reset
-./gradlew :store6-sqldelight-sample:run
+./gradlew :sqldelight-sample:run --args=--reset
+./gradlew :sqldelight-sample:run
 ```
 
-The first process fetches once and atomically persists the user plus durable metadata. The second process includes:
+The first process fetches once and atomically persists the user plus durable metadata. The output of the second process includes:
 
 ```text
 served from SQLDelight without a refetch (durable meta survived the restart): fetches=0
 ```
 
-Call `close()` when the Store is no longer needed. It is synchronous and idempotent, cancels active collectors, and makes every later operation fail immediately with `IllegalStateException("Store is closed.")`. A Store retains at most `maxIdleKeys` quiescent key engines (default 128); active collectors and in-flight work remain resident until they become quiescent. The sample uses one key.
+Call `close()` when the Store is no longer needed. It is synchronous and idempotent, cancels active collectors, and makes every later operation fail immediately with `IllegalStateException("Store is closed.")`. A Store retains at most `maxIdleKeys` quiescent key engines (default 128). Active collectors and work in flight remain resident until they become quiescent. The sample uses one key.
 
 ## Drivers and current limitations
 
-| Platform              | SQLDelight dependency                         | Typical driver                   | Status                                                                 |
-| --------------------- | --------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------- |
-| Android               | `app.cash.sqldelight:android-driver:2.1.0`    | `AndroidSqliteDriver`            | Supported                                                              |
-| Apple, Linux, Windows | `app.cash.sqldelight:native-driver:2.1.0`     | native driver / `inMemoryDriver` | Supported                                                              |
-| JVM desktop/server    | `app.cash.sqldelight:sqlite-driver:2.1.0`     | `JdbcSqliteDriver`               | Supported                                                              |
-| JS and Wasm           | `app.cash.sqldelight:web-worker-driver:2.1.0` | web-worker driver                | Not yet supported; this adapter currently requires synchronous drivers |
+| Platform              | SQLDelight dependency                         | Typical driver                   | Status                                                                  |
+| --------------------- | --------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------- |
+| Android               | `app.cash.sqldelight:android-driver:2.1.0`    | `AndroidSqliteDriver`            | Supported                                                               |
+| Apple, Linux, Windows | `app.cash.sqldelight:native-driver:2.1.0`     | native driver / `inMemoryDriver` | Supported                                                               |
+| JVM desktop/server    | `app.cash.sqldelight:sqlite-driver:2.1.0`     | `JdbcSqliteDriver`               | Supported                                                               |
+| JS and Wasm           | `app.cash.sqldelight:web-worker-driver:2.1.0` | web worker driver                | Not yet supported. This adapter currently requires synchronous drivers. |
 
-The published KMP artifact covers the canonical Store6 targets, but driver-backed execution is limited to targets for which SQLDelight provides a synchronous driver. JS and Wasm remain compile-only for this adapter today. Each source-of-truth write stamps the sidecar's write time and clears its stored ETag. If Store later needs to fetch, the conditional request therefore carries no ETag until a later successful fetch records one.
+The published KMP artifact covers the canonical Store6 targets, but it runs only on targets for which SQLDelight provides a synchronous driver. On JS and Wasm, this adapter compiles but does not run.
 
-## Timing
-
-The walkthrough was measured on July 22, 2026 from a clean external consumer. The consumer referenced only Maven Local coordinates, not repository projects. Commands used `/usr/bin/time -p`; the edit interval used epoch seconds immediately before and after creating the clean Gradle files, unchanged `User.sq`, and wiring. Machine: macOS 26.2 arm64, OpenJDK 17.0.18, Gradle 8.11.1. The shared Gradle dependency cache was warm, while the consumer had no `.gradle`, `build`, or database state.
-
-| Step                                                                      |     Measured wall time |
-| ------------------------------------------------------------------------- | ---------------------: |
-| Publish `store6-core` and `store6-sqldelight` snapshots to Maven Local    |                11.80 s |
-| Create the clean consumer and add dependency, existing schema, and wiring |                40.00 s |
-| First clean build and `run --args=--reset`                                |                 9.96 s |
-| Second process and durable-meta zero-refetch check                        |                 0.96 s |
-| **Total**                                                                 | **62.72 s (1m 2.72s)** |
-
-This automated run is evidence that the documented path fits comfortably inside 15 minutes on this machine.
+Each write to the source of truth stamps the sidecar's write time and clears its stored ETag. If Store later needs to fetch, the conditional request therefore carries no ETag until a later successful fetch records one.
 
 ---
 
@@ -7983,78 +8132,83 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/stability.md
 
 Source kind: source-synced; source path: STABILITY.md
 
-Source revision: ad435df1095673709a22f1b52a82aa03748cd9b3
+Source revision: 232eb2c08664f907276442957b58d531ebe25e90
 
 ## 1. What this document is
 
-What each `store6-*` artifact promises, how an API is allowed to change, how often we ship, and how
-you can verify all of it from a released tag. Where a promise is not yet earned, this document says
-so rather than rounding up.
+This document states what each Store 6 artifact promises, how an API is allowed to change, and how
+often releases ship.
 
-It is also the standing answer to [#570][570] on binary compatibility and [#534][534] on a published
-roadmap.
-
-Scope: the `store6-*` artifacts, effective with the 6.0.0-alpha01 release. Store 5 continues under
-its own coordinates, and [§6](https://store.mobilenativefoundation.org/docs/store6/stability#6-migrating-from-store-5) covers living with both.
+This policy covers the Store 6 artifacts and takes effect with the 6.0.0-alpha01 release. Store 5 continues under
+its own coordinates, and [section 6](https://store.mobilenativefoundation.org/docs/store6/stability#6-migrating-from-store-5) covers how to use both.
 
 ## 2. API tiers
 
 <a id="tiers"></a>
 
-Store 6 uses three opt-in markers. Each is a real annotation in `store6-core`, and the meaning below
-is the one carried in its own KDoc.
+Store 6 uses three markers that require you to opt in. Each is an annotation in `core`, and the table
+gives the meaning that the annotation's own KDoc states.
 
-| Marker                  | Means                                                                                                                                                                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@ExperimentalStoreApi` | API under active development that **may change or be removed in any release**. Experimental API ships in separate artifacts wherever possible; the marker exists for the cases where an experimental member must live beside stable API. |
-| `@DelicateStoreApi`     | API that is **stable but easy to misuse**: for example, implementing `Store` directly instead of building one through the `store { }` DSL. Opting in asserts that you uphold the documented contract of the marked declaration.          |
-| `@InternalStoreApi`     | API **internal to the Store libraries**. It may change or disappear without notice even in patch releases, and must never be used outside `org.mobilenativefoundation.store` artifacts.                                                  |
+| Marker                  | Means                                                                                                                                                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@ExperimentalStoreApi` | API under active development that can change or be removed in any release. Experimental API ships in separate artifacts wherever possible. The marker exists for the cases where an experimental member must live beside stable API.    |
+| `@DelicateStoreApi`     | API that is stable but easy to misuse. One example is implementing `Store` directly instead of building one through the `store { }` DSL. When you opt in, you assert that you uphold the documented contract of the marked declaration. |
+| `@InternalStoreApi`     | API internal to the Store libraries. It can change or disappear without notice, even in patch releases. Never use it outside `org.mobilenativefoundation.store` artifacts.                                                              |
 
-All three are `RequiresOptIn.Level.ERROR`: you cannot use them by accident. `Store` additionally
-carries `@SubclassOptInRequired(DelicateStoreApi::class)`, so implementing the interface yourself is
-a deliberate act, not a default.
-
-**Experimental code lives in separate artifacts, never annotation-gated inside a stable one.** When
-a capability needs its own release rhythm, it gets its own artifact, and the tier is stated on the
-artifact rather than buried in an annotation on a member you have already depended on.
+All three are `RequiresOptIn.Level.ERROR`, so you cannot use them by accident. `Store` also
+carries `@SubclassOptInRequired(DelicateStoreApi::class)`, so you must opt in explicitly to implement
+the interface yourself.
 
 **SemVer is scoped to the stable tier.** A breaking change to an `@ExperimentalStoreApi` surface in
-a minor release is not a SemVer violation, because that surface never claimed the guarantee. That is
-the whole point of stating the tier on the tin.
+a minor release is not a SemVer violation.
 
 ## 3. Artifacts and tiers, as of 6.0.0-alpha01
 
-Group coordinates are unchanged: `org.mobilenativefoundation.store`. Packages are
-`org.mobilenativefoundation.store6.*`.
+The group coordinates are unchanged: `org.mobilenativefoundation.store`. Every artifact ID starts with
+`store6-`. Gradle project paths such as `:core` do not. Packages are `org.mobilenativefoundation.store6.*`.
 
-| Artifact                    | Tier                                                                                                                                                                     | In 6.0.0-alpha01            |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
-| `store6-core`               | Stable-track. The API is **not frozen** until the beta01 freeze candidate.                                                                                               | alpha01                     |
-| `store6-testing`            | Experimental (`@ExperimentalStoreApi`): every public declaration in the artifact carries the marker today.                                                               | alpha01                     |
-| `store6-sqldelight`         | Experimental adapter (`@ExperimentalStoreApi`). Graduates to stable at 6.0.0, having run the contract kit throughout the alpha line.                                     | alpha01, may slip one alpha |
-| `store6-room`               | Experimental adapter, same graduation.                                                                                                                                   | alpha01, may slip one alpha |
-| `store6-compose`            | Experimental adapter, same graduation.                                                                                                                                   | alpha01, may slip one alpha |
-| `store6-mutations`          | **Experimental, separate artifact: every public symbol is `@ExperimentalStoreApi`.** See [§8](https://store.mobilenativefoundation.org/docs/store6/stability#mutations). | alpha01                     |
-| `store6-bom`                | Version alignment only; no API surface of its own.                                                                                                                       | alpha01                     |
-| `store6-devtools`           | Experimental (`@ExperimentalStoreApi`).                                                                                                                                  | alpha02 (target)            |
-| `store6-devtools-inspector` | Experimental (`@ExperimentalStoreApi`).                                                                                                                                  | alpha02 (target)            |
+| Artifact                          | Tier                                                                                                                                                                        | In 6.0.0-alpha01                                      |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `store6-core`                     | Stable track. The API is **not frozen** until the beta01 freeze candidate.                                                                                                  | alpha01                                               |
+| `store6-testing`                  | Experimental (`@ExperimentalStoreApi`). Every public declaration in the artifact carries the marker.                                                                        | alpha01                                               |
+| `store6-sqldelight`               | Experimental adapter (`@ExperimentalStoreApi`). Graduates to stable at 6.0.0.                                                                                               | alpha01                                               |
+| `store6-room`                     | Experimental adapter, same graduation.                                                                                                                                      | alpha01                                               |
+| `store6-compose`                  | Experimental adapter, same graduation.                                                                                                                                      | alpha01                                               |
+| `store6-graphql`                  | Experimental (`@ExperimentalStoreApi`). Fetcher integration for GraphQL operations.                                                                                         | alpha01                                               |
+| `store6-realtime`                 | Experimental (`@ExperimentalStoreApi`). Bindings from server messages onto stores.                                                                                          | alpha01                                               |
+| `store6-mutations`                | Experimental, separate artifact. Every public symbol is `@ExperimentalStoreApi`. See [section 8](https://store.mobilenativefoundation.org/docs/store6/stability#mutations). | alpha01                                               |
+| `store6-mutations-sqldelight`     | Experimental artifact in the mutations family (`@ExperimentalStoreApi`). Durable journal storage backed by SQLDelight.                                                      | alpha01                                               |
+| `store6-mutations-testing`        | Experimental artifact in the mutations family (`@ExperimentalStoreApi`). Contract kits for journal storage and mutator purity, plus deterministic storage for crash tests.  | alpha01                                               |
+| `store6-paging-androidx`          | Experimental (`@ExperimentalStoreApi`). Paging 3 interop.                                                                                                                   | alpha01                                               |
+| `store6-opentelemetry`            | Experimental (`@ExperimentalStoreApi`). Telemetry sink over the OpenTelemetry API. JVM and Android only.                                                                    | alpha01                                               |
+| `store6-ktor`                     | Experimental (`@ExperimentalStoreApi`). HTTP fetcher kit.                                                                                                                   | alpha01                                               |
+| `store6-file`                     | Experimental (`@ExperimentalStoreApi`). Filesystem source of truth and bookkeeper.                                                                                          | alpha01                                               |
+| `store6-mutations-conflicts`      | Experimental (`@ExperimentalStoreApi`). Canned conflict merge policies registered in the `conflicts { }` door of `mutationStore`.                                           | alpha01                                               |
+| `store6-bom`                      | Version alignment only. No API surface of its own.                                                                                                                          | alpha01                                               |
+| `store6-devtools`                 | Experimental (`@ExperimentalStoreApi`).                                                                                                                                     | alpha02 (target)                                      |
+| `store6-devtools-inspector`       | Experimental (`@ExperimentalStoreApi`).                                                                                                                                     | alpha02 (target)                                      |
+| `store6-mutations-drain`          | Experimental (`@ExperimentalStoreApi`).                                                                                                                                     | alpha02 (target)                                      |
+| `store6-mutations-drain-meeseeks` | Experimental (`@ExperimentalStoreApi`).                                                                                                                                     | alpha02 (target)                                      |
+| `store6-swift`                    | Prerelease Swift facade. You build the XCFramework locally.                                                                                                                 | Distribution deferred. Not an alpha01 Maven artifact. |
 
-Inside `store6-core`, the `org.mobilenativefoundation.store6.core.seam` package (the 13 files you
-implement to plug in your own fetcher, source of truth, bookkeeper, clock, telemetry, or overlay)
-is a **freeze candidate, not frozen.** Today these types are `@ExperimentalStoreApi`, so
-implementing one is an explicit opt-in; that is the exception §2 names, and it is why the seam sits
-inside a stable-track artifact rather than shipping separately.
+`store5-interop` targets 6.0.0 and is not in alpha01.
 
-The candidate-versus-frozen distinction is load-bearing and we state it in two stages deliberately.
-A real producer has to exercise a seam end to end before we will call it a candidate. The
-`Overlay` and `StoreWriteHandle` surfaces become frozen only once the ack-path atomicity work and
-its test matrix are green; if that work misses beta01, those two ship `@ExperimentalStoreApi`
-outside the frozen tier and the rest of core freezes on schedule. CI enforces the 13-file list on
-every pull request, so the seam cannot grow quietly.
+Inside `core`, the `org.mobilenativefoundation.store6.core.seam` package holds the extension points for
+fetchers, persistence, bookkeeping, clocks, telemetry, overlays, and acknowledgement evidence.
+These types are `@ExperimentalStoreApi`, so you must opt in explicitly to implement one. The package
+is a **freeze candidate and is not frozen.**
 
-Promised: `store6-store5-interop`, tracking to 6.0.0 and not in the alpha01 line, and
-`store6-paging-androidx`, which joins the line in the first release it is green for. An artifact
-that misses a train gets its target release named here. It does not get dropped silently.
+The `Overlay` and `StoreWriteHandle` surfaces become frozen only after the atomicity work on the
+acknowledgement path is complete. If that work is not complete at beta01, those two ship
+`@ExperimentalStoreApi` outside the frozen tier and the rest of core freezes.
+
+Recompile custom `StoreWriteHandle` and `Overlay` implementations against this version. The new
+acknowledgement methods and the projection methods that take adoption into account have Kotlin source defaults, but the
+JVM build emits abstract interface methods with `DefaultImpls`. Previously compiled implementations
+do not gain binary compatibility from those defaults. The default acknowledgement implementation
+marks stale and applies without confirming freshness or supplying adoption proof.
+
+For the supported targets, see the [platform matrix](https://store.mobilenativefoundation.org/llms/store6/platforms.md).
 
 ## 4. Deprecation cycle
 
@@ -8063,131 +8217,152 @@ that misses a train gets its target release named here. It does not get dropped 
 Every removal from the stable tier goes through three stages:
 
 1. **`WARNING` with `ReplaceWith`.** The replacement is mechanical wherever the shape allows it.
-2. **`ERROR`, no earlier than two minor releases later.** You get at least two minors of warning
+2. **`ERROR`, no earlier than two minor releases later.** You get at least two minor releases of warning
    before your build breaks.
 3. **`HIDDEN` at the next major.** Binary compatibility is preserved until then.
 
-**No silent capability drops.** A removed capability gets the same cycle and a migration note. You
-should never find out a capability is gone by upgrading.
+A removed capability gets the same cycle and a migration note.
 
 ## 5. Release cadence
 
 <a id="cadence"></a>
 
-**Monthly alphas from 6.0.0-alpha01.** The governing rule is **cut scope, never cadence**: a slip
-threatens a release's contents, never its date. If something is not ready, it ships in the next
-alpha a month later and the release notes say so.
+**Alphas ship monthly from 6.0.0-alpha01.** A delay changes a release's contents, never its date. If
+something is not ready, it ships in the next alpha a month later and the release notes say so.
 
-We will not repeat a 30-month alpha line, and we will not break API in beta again.
-
-Each alpha closes at least one community issue with a link to the named guarantee that resolves it:
-a conformance test, not a changelog line. The next alpha's target month is stated in each release's
-notes. This document states the policy. Each release states the date.
+Each release's notes state the next alpha's target month. Each alpha closes at least one community
+issue, and its release notes link the conformance test that resolves it.
 
 The public roadmap is at [ROADMAP.md](https://store.mobilenativefoundation.org/llms/store6/roadmap.md).
 
 ## 6. Migrating from Store 5
 
-`store5.*` and `store6.*` coordinates live **side by side for the whole 6.x major**. You can depend
-on both in one build and migrate a screen at a time. There is no flag day.
+Store 5 and Store 6 artifacts live **side by side for the whole 6.x major** in
+`org.mobilenativefoundation.store`. You can depend on both in one build and migrate one screen at a
+time.
 
-`store6-store5-interop` is supported for all of 6.x. The 5→6 and 4→6 migration guides are launch
-gates for 6.0.0. They block GA and are not follow-ups.
+`store5-interop` is supported for all of 6.x. The 5→6 and 4→6 migration guides ship with 6.0.0.
 
 ## 7. How stability is verified
 
 <a id="verification"></a>
 
-Every claim in this document is checkable from a released tag.
+You can check the public API of any release from its tag.
 
-* **`explicitApi()` strict** on every `store6-*` library module. Nothing becomes public by omission.
-* **Binary-compatibility-validator (0.17.0) with klib validation enabled.** Each module commits a
-  JVM `.api` dump and a `.klib.api` dump, for example, `store6-core/api/jvm/store6-core.api` and
-  `store6-core/api/store6-core.klib.api`. The check runs as part of `build` on every pull request,
-  so an unintended ABI change fails CI before review.
-* **Generated-Swift dumps diffed on every pull request** across the supported bridges: Obj-C export
-  and SKIE today (`store6-core/api/swift/objc`, `store6-core/api/swift/skie`). The supported bridge set
-  may change, so read this as a commitment to the mechanism rather than to a fixed list of lanes.
-* **ABI dumps are committed at every released tag**, so the surface of any release is diffable from
-  the repository without resolving artifacts.
-* **The conformance suite is public documentation of what is guaranteed.** The behaviors this
-  library promises are named tests you can read:
-  [`store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core/`](https://github.com/matt-ramotar/Store6/tree/main/store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core)
-  (`*ConformanceTest.kt`). When a release closes one of your issues, the notes link the test, not a
-  bullet point.
+* **`explicitApi()` is strict** on every Store 6 library module. Nothing becomes public by omission.
+* **ABI dumps are committed at every released tag** and checked on every pull request. Each module
+  commits a JVM `.api` dump and a `.klib.api` dump, for example `core/api/jvm/core.api` and
+  `core/api/core.klib.api`. You can diff the surface of any release from the repository without
+  resolving artifacts.
+* **Generated Swift dumps are committed** for the Objective-C export and SKIE bridges
+  (`core/api/swift/objc`, `core/api/swift/skie`) and diffed on every pull request.
+* **The conformance suite documents what is guaranteed.** The behaviors this library promises are
+  named tests you can read:
+  [`core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core/`](https://github.com/MobileNativeFoundation/Store/tree/store6/core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core)
+  (`*ConformanceTest.kt`).
 
 ## 8. Mutations at 6.0.0-alpha01
 
 <a id="mutations"></a>
 
-`store6-mutations` is in the alpha01 floor, not the may-slip list: an app that writes should not
-have to wait for a later alpha. Three things about it are worth stating plainly.
+`store6-mutations` ships in 6.0.0-alpha01. The following subsections state what it guarantees.
 
 ### (a) The tier
 
-Experimental, in its own artifact, every public symbol `@ExperimentalStoreApi`. The written
-graduation criteria are published alongside the 6.0.0-alpha01 release and linked from this section
-then; the first review is at 6.1. The target window for graduation to stable is roughly 6.3, and it
-is a target rather than a schedule: graduation requires the API unchanged across two consecutive
-minors,
-crash-matrix and soak lanes green in production-representative apps, and at least three external
-production adopters reporting. If those are not met, it stays experimental and the review repeats.
-Nothing graduates because a date arrived.
+The module is experimental and ships in its own artifact, and every public symbol is
+`@ExperimentalStoreApi`. Shapes can change in any release.
+
+The first graduation review is at 6.1. The target for graduation to stable is roughly 6.3. That is
+a target and not a schedule. Graduation requires all of the following:
+
+* The API is unchanged across two consecutive minors.
+* The crash matrix and soak tests pass in apps that represent production use.
+* At least three external production adopters report.
+
+If those are not met, the module stays experimental and the review repeats.
 
 ### (b) The durable acknowledgement posture
 
-Every public mutation store has a journal storage, including the in-memory default, which does not
+Every public mutation store has a journal storage. That includes the default, which is held in memory and does not
 survive process restart. After the server returns an acknowledgement, Store records the receipt, any
 pending alias or tombstone, and the `ACKED` execution phase in one journal transaction. Only after
 it commits does Store adopt the result, apply effects, and finalize retirement.
 
-If the server accepts a push before the local acknowledgement commits, the intent remains `INFLIGHT`;
-a later drain can resend the same immutable generation and key. Durable storage preserves that replay.
-This is the same conservative crash-window stance used for reads: prefer doing work twice over
-losing it.
+If the server accepts a push before the local acknowledgement commits, the intent remains `INFLIGHT`.
+A later drain can resend the same immutable generation and key. Durable storage preserves that replay.
 
 Once `ACKED` is committed, recovery resumes adoption, effects, and retirement without calling
-`MutationServer.push` again for that generation. Those post-acknowledgement steps may repeat
+`MutationServer.push` again for that generation. The steps after the acknowledgement can repeat
 conservatively after a failure, but the accepted write is not sent twice from that durable phase.
 
-The consequence: design mutation endpoints to treat a repeated idempotency key as the same request.
-This covers the remote-acceptance window before the local acknowledgement transaction commits.
+As a result, design mutation endpoints to treat a repeated idempotency key as the same request.
+This covers the window after the remote accepts the write and before the local acknowledgement transaction commits.
 
-### (c) The current surface stays experimental
+### (c) The API surface
 
-The entry point is the required-input `mutationStore` factory with an overlay-free builder,
-restart-safe key recovery is a compile-time-required resolver, the value state is an explicit
-presence algebra, and the persistence a caller installs is retained for the transactional ack-path
-decorator. The module remains experimental. Shapes can change in any release, and this document
-still deliberately freezes no mutations signature into policy prose.
+The entry point is the `mutationStore` factory, which takes required inputs and has a builder
+without an overlay. Key recovery that is safe across restarts is a resolver required at compile
+time.
+
+### (d) Parked work and retained history
+
+A `PARKED` intent remains durable and appears in `MutationStore.deadLetters()`. It is not
+automatically retried. Its client sequence can pin the retirement high water mark, so later
+completed work does not make all older history eligible for confirmed pruning. Storage can
+continue growing behind that gap.
+
+Inspect the dead letter and retain the codec versions needed to read existing history before
+changing the application. Correcting future writes does not retire an already parked intent.
+The alpha exposes no discard or requeue API for parked work. Recovery that requires changing
+that intent needs a journal migration specific to the application. Normal drain retries do not
+provide it. An `ACKED` adoption failure is a different state: recovery resumes its stored
+acknowledgement without pushing that generation again.
+
+### (e) Installation identity
+
+Every push carries a client ID, `MutationPush.clientId`, and every idempotency key starts with it,
+followed by the intent's client sequence. Retirement checkpoints carry the same ID. Servers should
+scope deduplication and retirement watermarks to that ID.
+
+The journal owns the ID. On first use, a store adopts the single client row already in its journal
+storage. When the storage holds no client row, the store generates a random UUID and writes its
+client row in the same transaction, so every later store opened over that storage adopts it.
+
+A journal created by an earlier snapshot holds a row for the fixed ID `client-0` and keeps using
+it, so its queued work drains under the ID it was written with. Nothing removes a client row, so
+such a journal shares `client-0` with every other upgraded installation indefinitely. To leave it,
+either reset the journal storage, or drain it and then set `MutationStoreBuilder.clientId` to a
+value that the app supplies and that is unique per installation.
+
+`MutationStoreBuilder.clientId` fixes the ID instead of adopting one. It is required when the
+storage holds rows for more than one client ID (without it, the store's first read or write
+fails), and setting it over storage that already has a row
+for another ID creates that second row, so keep the setter in place from then on. Changing the ID
+over storage that still holds pending mutations for the previous ID leaves those mutations
+undrained.
+
+A store built on the default journal storage, which is held in memory, starts with no client row, so each such
+store instance generates a new ID.
 
 ## 9. Reading pending writes and staleness
 
-Two affordances that look similar are not, and getting them backwards produces UI bugs that are
-hard to trace.
+Two affordances look similar but are different.
 
 * **A "pending write" affordance keys on `origin == OVERLAY`.**
 * **A "stale cache" affordance keys on `isStale`.**
 
-`isStale` is **never set on an `OVERLAY` frame.** Overlay frames are fresh by definition: they are
-stamped `age = Duration.ZERO` and `isStale = false` unconditionally, because an optimistic value
-genuinely is new. The user just wrote it. On an overlay frame, only `refreshing` is live. So a
-spinner driven by `isStale` will never fire for a pending write, and that is intended. Drive the
-pending-write indicator off the origin and narrate the `OVERLAY` → `SOT` flip.
+`isStale` is **never set on an `OVERLAY` frame.** Overlay frames are stamped `age = Duration.ZERO`
+and `isStale = false` unconditionally. On an overlay frame, only `refreshing` is live. A
+spinner driven by `isStale` never fires for a pending write. Drive the
+indicator for a pending write off the origin and narrate the `OVERLAY` → `SOT` flip.
 
 **`Store.get` is unprojected.** Overlays apply only to `stream`, so an optimistic mutation is
-invisible to `get`. This is a documented consequence of the read contract, not a defect: `get` is a
-point read of committed truth. If you need to observe your own optimistic write, observe `stream`.
+invisible to `get`. `get` is a point read of committed truth. To observe your own optimistic write,
+observe `stream`.
 
 ## 10. Kotlin floor
 
-The `store6` line requires **Kotlin 2.3**, raised only in minor releases and with notice.
+The `store6` line requires **Kotlin 2.3**. The floor is raised only in minor releases and with notice.
 
-The floor is what the published artifacts actually imply, not an aspiration: every published
-`store6-core` variant (JVM, Android, JS, wasmJs, and each native target) declares
-`org.jetbrains.kotlin:kotlin-stdlib:2.3.20`, and the build sets no `apiVersion` or `languageVersion`
-compatibility pin that would lower it.
-
-[570]: https://github.com/MobileNativeFoundation/Store/issues/570
-
-[534]: https://github.com/MobileNativeFoundation/Store/issues/534
+Every published `core` variant (JVM, Android, JS, wasmJs, and each native target) declares
+`org.jetbrains.kotlin:kotlin-stdlib:2.3.20`.

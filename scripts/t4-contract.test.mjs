@@ -35,6 +35,7 @@ const STORE6_TARGETS = [
   "content/docs/store6/important-defaults.mdx",
   "content/docs/store6/invalidate-vs-clear.mdx",
   "content/docs/store6/key-design.mdx",
+  "content/docs/store6/platforms.mdx",
   "content/docs/store6/stability.mdx",
   "content/docs/store6/roadmap.mdx",
   "content/docs/store6/contributing.mdx",
@@ -1197,7 +1198,7 @@ test("copied indented source examples are fenced before MDX compilation", () => 
 
 test("copy sanitation states the changing Swift bridge boundary directly", () => {
   const stability = readFileSync(resolve(ROOT, "content/docs/store6/stability.mdx"), "utf8");
-  assert.match(stability, /The supported bridge set\s+may change/);
+  assert.match(stability, /Generated Swift dumps are committed\*\*\s+for the Objective-C export and SKIE bridges/);
   assert.doesNotMatch(stability, /disposition recorded|follows the supported export bridges/);
 });
 
@@ -1237,19 +1238,19 @@ test("rewritten Store6-relative links use the current public source repository",
   const expectedDestinations = new Map([
     [
       "content/docs/store6/quickstart.mdx",
-      "https://github.com/matt-ramotar/Store6/blob/main/.github/workflows/store6.yml",
+      "https://github.com/MobileNativeFoundation/Store/tree/store6/mutations-sqldelight",
     ],
     [
       "content/docs/store6/important-defaults.mdx",
-      "https://github.com/matt-ramotar/Store6/tree/main/store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core",
+      "https://github.com/MobileNativeFoundation/Store/tree/store6/core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core",
     ],
     [
       "content/docs/store6/roadmap.mdx",
-      "https://github.com/matt-ramotar/Store6/tree/main/store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core",
+      "https://github.com/MobileNativeFoundation/Store/tree/store6/core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core",
     ],
     [
       "content/docs/store6/stability.mdx",
-      "https://github.com/matt-ramotar/Store6/tree/main/store6-core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core",
+      "https://github.com/MobileNativeFoundation/Store/tree/store6/core/src/commonTest/kotlin/org/mobilenativefoundation/store6/core",
     ],
   ]);
 
