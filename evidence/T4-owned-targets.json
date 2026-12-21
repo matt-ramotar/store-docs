@@ -4,11 +4,11 @@
     "build-agent-docs": [
       {
         "path": "public/llms-full.txt",
-        "sha256": "d808e895f1733d25adb53638914a26a5cf0323229d6b06c53e2688ce74f923ca"
+        "sha256": "a2eb77e45b25785e921d8d341bd36f94638fb68d12ae497dd18689bbbe93712a"
       },
       {
         "path": "public/llms/store6-manifest.json",
-        "sha256": "bb850082c3d2510ac72bf5edf475244b1c1605fec847f68db71d84dd09f09a5f"
+        "sha256": "c01a8fe657a89edec46fa73f3fbda0f74f0ada10eb5db7e3635ffde5bce73c13"
       },
       {
         "path": "public/llms/store6/agents/agent-skills.md",
@@ -148,7 +148,7 @@
       },
       {
         "path": "public/llms/store6/mutations/quickstart.md",
-        "sha256": "42a72732a342bca23c7115b20b9b3add56f49d8c49ff5f42edd0e9a52603c1d4"
+        "sha256": "a5bce2026d13263848e832d9c95615d1e7777b6b2260f2577b247e9cf6a5b520"
       },
       {
         "path": "public/llms/store6/mutations/server.md",

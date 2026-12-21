@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bundleId": "sha256:c10554c2a2de6c2e2ef3559babdd73ff4b8f511d2ab2dd9e05494883a82b7a77",
+  "bundleId": "sha256:23d0c2542b0d86904352c0c2e6192982ccd5a61dfe4967756ca9998ff5e95c3d",
   "origin": "https://store.mobilenativefoundation.org",
   "sourceRevision": "232eb2c08664f907276442957b58d531ebe25e90",
   "verifiedArtifacts": [],
@@ -486,12 +486,12 @@
       "title": "Mutations quickstart",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/quickstart",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/quickstart.md",
-      "sha256": "42a72732a342bca23c7115b20b9b3add56f49d8c49ff5f42edd0e9a52603c1d4",
+      "sha256": "a5bce2026d13263848e832d9c95615d1e7777b6b2260f2577b247e9cf6a5b520",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/quickstart.mdx",
         "sourceRevision": null,
-        "sourceSha256": "f8e128f3abaf858d82288c45d65145de6b434572185493d68668ac636b9c313c",
+        "sourceSha256": "7caac3f75541d3bec99a60bda1c7eaeb5c49d0e60810149aeb77cb73dd6bcd30",
         "recordedAttribution": null
       }
     },

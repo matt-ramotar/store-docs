@@ -88,7 +88,7 @@ jobs:
         run: |
           git clone --no-checkout https://github.com/MobileNativeFoundation/Store ../Store6
           if [[ -z "$STORE6_REF" ]]; then
-            STORE6_REF="$(git -C ../Store6 -c versionsort.suffix=- tag --list 'v6.*' --sort=-v:refname | head -n 1)"
+            STORE6_REF="$(git -C ../Store6 -c versionsort.suffix=- for-each-ref --count=1 --sort=-v:refname --format='%(refname:short)' 'refs/tags/v6.*')"
             [[ -n "$STORE6_REF" ]] || {
               echo "No v6.* release tag exists to re-pin."
               exit 1
