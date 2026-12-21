@@ -194,19 +194,19 @@ Read `origin` for the source, then read `isStale` and `refreshing` for lifecycle
 | Origin           | Resolution boundary | Meaning                                                                         |
 | ---------------- | ------------------- | ------------------------------------------------------------------------------- |
 | `Origin.MEMORY`  | Resident replay     | The collector receives a value already resident in this engine.                 |
-| `Origin.SOT`     | Source of truth     | A source-of-truth read or write supplied the confirmed value.                   |
+| `Origin.SOT`     | Source of truth     | A read from or write to the source of truth supplied the confirmed value.       |
 | `Origin.FETCHER` | Fetcher             | The configured fetcher produced or revalidated the authoritative value.         |
 | `Origin.OVERLAY` | Stream projection   | An overlay projected over confirmed residence or confirmed absence for streams. |
 
 > **Info: Important default**
 >
-> With Store 6's default freshness validator, wall-clock age alone never makes` Freshness.CachedOrFetch` fetch. It fetches when no resident value exists, freshness metadata is missing, the resident is invalidated, or durable status marks it stale. Use `Freshness.MaxAge` when elapsed age should participate. A custom` FreshnessValidator` may plan differently, and` Freshness.MustBeFresh` follows different serving and failure rules.
+> With Store 6's default freshness validator, wall clock age alone never makes` Freshness.CachedOrFetch` fetch. It fetches when no resident value exists, freshness metadata is missing, the resident is invalidated, or durable status marks it stale. Use `Freshness.MaxAge` when elapsed age should participate. A custom` FreshnessValidator` may plan differently, and` Freshness.MustBeFresh` follows different serving and failure rules.
 
 With Store 6's default freshness validator and` Freshness.CachedOrFetch`, the first cold stream after restart serves a durably invalidated persisted row as` Data(origin=Origin.SOT, isStale=true, refreshing=true)`. If its refresh fails, the stream emits `Error(StoreError.Fetch, servedStale=true)` without an intervening `Loading`, and the stream stays live.
 
 `Bookkeeper.recordFailure` completes before that fetch error is emitted. Hydrated resident metadata does not reuse the persisted ETag, so a fetch planned from that state sees `etag=null`. After the first hydrated emission, a later resident emission may use `Origin.MEMORY`.
 
-Read the [read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md) for the complete stream and point-read semantics. Use the [freshness policies](https://store.mobilenativefoundation.org/llms/store6/concepts/freshness.md) to choose when a fetch participates.
+Read the [read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md) for the complete stream and point read semantics. Use the [freshness policies](https://store.mobilenativefoundation.org/llms/store6/concepts/freshness.md) to choose when a fetch participates.
 
 ## Next steps
 

@@ -279,7 +279,7 @@ test("B5 Store6 overview preserves the entry contract and exposes the complete a
     [...readResolutionContent.matchAll(/\blabel: "(Origin\.[A-Z]+)"/g)].map((match) => match[1]),
     ["Origin.MEMORY", "Origin.SOT", "Origin.FETCHER", "Origin.OVERLAY"],
   );
-  assert.match(readResolutionContent, /wall-clock age alone never makes/);
+  assert.match(readResolutionContent, /wall clock age alone never makes/);
   assert.match(readResolutionContent, /Data\(origin=Origin\.SOT, isStale=true, refreshing=true\)/);
   assert.deepEqual(
     [...readResolutionContent.matchAll(/\bhref: "([^"]+)"/g)].map((match) => match[1]),
@@ -318,17 +318,17 @@ test("B5 Store6 overview preserves the entry contract and exposes the complete a
       {
         module: "store6-compose",
         tier: "Experimental",
-        release: "alpha01, may slip one alpha",
+        release: "alpha01",
       },
       {
         module: "store6-sqldelight",
         tier: "Experimental",
-        release: "alpha01, may slip one alpha",
+        release: "alpha01",
       },
       {
         module: "store6-room",
         tier: "Experimental",
-        release: "alpha01, may slip one alpha",
+        release: "alpha01",
       },
       {
         module: "store6-devtools",

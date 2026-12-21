@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bundleId": "sha256:17268d5b7a70acdb75de4cf721079768c92cab55ecb90096dd50a7ccd6786bc9",
+  "bundleId": "sha256:c10554c2a2de6c2e2ef3559babdd73ff4b8f511d2ab2dd9e05494883a82b7a77",
   "origin": "https://store.mobilenativefoundation.org",
   "sourceRevision": "232eb2c08664f907276442957b58d531ebe25e90",
   "verifiedArtifacts": [],
@@ -122,7 +122,7 @@
       "title": "The read contract: stream, get, and origins",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/read-contract",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md",
-      "sha256": "387f42edd6008400e4ada947a1bf4eaa19999346764eecb55d9e90d82a2c3a2a",
+      "sha256": "2b8c32dd57887052f4eb0b49d052decf60c2fda966da94674a69bd2eecd88a6e",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/read-contract.mdx",
@@ -528,12 +528,12 @@
       "title": "Introduction",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/overview",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/overview.md",
-      "sha256": "a0739736d9725b295665e940ff06718877698150fa84403eabb66fd35779f12a",
+      "sha256": "03e764451a02c016d2b69dc8875e3859c91024ddad23df925705486c35cb40fd",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/overview.mdx",
         "sourceRevision": null,
-        "sourceSha256": "f61836eef68a0a26823b2b3b09cc2f7c1912fa9284af71d941130c7d7ec3b500",
+        "sourceSha256": "297ce0dcc4fe50a0e4e6e1880d36e54b4bc6a66e8ab41073cab36ee82a5d63e3",
         "recordedAttribution": null
       }
     },

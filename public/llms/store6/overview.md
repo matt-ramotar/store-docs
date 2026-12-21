@@ -38,7 +38,7 @@ Store 6 has these primary areas:
 * **Core reads** (`store6-core`): the `stream` and `get` read contract, with explicit
   [origins, freshness, and failure states](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md).
 * **Mutations** (`store6-mutations`, experimental): the
-  [journalled write path](https://store.mobilenativefoundation.org/llms/store6/mutations.md) with optimistic overlays and acknowledgements.
+  [journaled write path](https://store.mobilenativefoundation.org/llms/store6/mutations.md) with optimistic overlays and acknowledgements.
 * **Integrations**: [Room](https://store.mobilenativefoundation.org/llms/store6/room.md) and [SQLDelight](https://store.mobilenativefoundation.org/llms/store6/sqldelight.md)
   persistence adapters, and the [Compose](https://store.mobilenativefoundation.org/llms/store6/compose.md) extensions.
 * **Migration**: [move from Store 5 one screen at a time](https://store.mobilenativefoundation.org/llms/store6/migration/from-store5.md)
@@ -50,7 +50,7 @@ Choose the guide for what you need to add next.
 
 * **Build your first store**
 
-  Build a fetcher-backed Store and make the first read.
+  Build a Store with a fetcher and make the first read.
 
   [Quickstart](https://store.mobilenativefoundation.org/llms/store6/quickstart.md)
 
@@ -74,7 +74,7 @@ Choose the guide for what you need to add next.
 
 * **Mutations** (Experimental)
 
-  Adopt the journalled write path and its acknowledgement contract.
+  Adopt the journaled write path and its acknowledgement contract.
 
   [Mutations](https://store.mobilenativefoundation.org/llms/store6/mutations.md)
 
@@ -91,16 +91,16 @@ adapter runs only where its database runtime is available.
 
 Read the [Stability](https://store.mobilenativefoundation.org/llms/store6/stability.md) policy and [API tiers](https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md) guidance for these classifications.
 
-| Module                      | API tier     | Release target              | Targets                                                                                                       | Notes                                                    |
-| --------------------------- | ------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `store6-core`               | Stable track | alpha01                     | Canonical 12                                                                                                  | The API is not frozen until the beta01 freeze candidate. |
-| `store6-testing`            | Experimental | alpha01                     | Canonical 12                                                                                                  |                                                          |
-| `store6-mutations`          | Experimental | alpha01                     | Canonical 12                                                                                                  |                                                          |
-| `store6-compose`            | Experimental | alpha01, may slip one alpha | Canonical 12                                                                                                  |                                                          |
-| `store6-sqldelight`         | Experimental | alpha01, may slip one alpha | Canonical 12 artifacts. Drivers run on Android, JVM, Apple, Linux, and Windows. JS and Wasm are compile-only. |                                                          |
-| `store6-room`               | Experimental | alpha01, may slip one alpha | Android, JVM, iosArm64, iosSimulatorArm64, macosArm64, watchosArm64, tvosArm64, and linuxX64.                 |                                                          |
-| `store6-devtools`           | Experimental | alpha02 (target)            | Canonical 12                                                                                                  |                                                          |
-| `store6-devtools-inspector` | Experimental | alpha02 (target)            | Inspector 8                                                                                                   |                                                          |
+| Module                      | API tier     | Release target   | Targets                                                                                                                                | Notes                                                    |
+| --------------------------- | ------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `store6-core`               | Stable track | alpha01          | Canonical 12                                                                                                                           | The API is not frozen until the beta01 freeze candidate. |
+| `store6-testing`            | Experimental | alpha01          | Canonical 12                                                                                                                           |                                                          |
+| `store6-mutations`          | Experimental | alpha01          | Canonical 12                                                                                                                           |                                                          |
+| `store6-compose`            | Experimental | alpha01          | Canonical 12                                                                                                                           |                                                          |
+| `store6-sqldelight`         | Experimental | alpha01          | Canonical 12 artifacts. Drivers run on Android, JVM, Apple, Linux, and Windows. On JS and Wasm, the adapter compiles but does not run. |                                                          |
+| `store6-room`               | Experimental | alpha01          | Android, JVM, iosArm64, iosSimulatorArm64, macosArm64, watchosArm64, tvosArm64, and linuxX64.                                          |                                                          |
+| `store6-devtools`           | Experimental | alpha02 (target) | Canonical 12                                                                                                                           |                                                          |
+| `store6-devtools-inspector` | Experimental | alpha02 (target) | Inspector 8                                                                                                                            |                                                          |
 
 Canonical 12: Android, JVM, iosArm64, iosSimulatorArm64, iosX64, macosArm64, watchosArm64, tvosArm64, JS, WasmJS, linuxX64, and mingwX64.
 
