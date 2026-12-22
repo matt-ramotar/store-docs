@@ -179,8 +179,8 @@ class MyBookkeeperContractTest : BookkeeperContractKit() {
 
 ### Run the checks without `@Test`
 
-Extending a kit doesn't run every check. Some checks are public functions without `@Test`, and each
-one needs a test in your class that calls it:
+Extending a kit doesn't run every check. The checks that are public functions without `@Test` each
+need a test in your class that calls them:
 
 ```kotlin
 @Test

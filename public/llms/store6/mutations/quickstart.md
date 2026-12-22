@@ -15,12 +15,13 @@ Source kind: site-authored; source path: content/docs/store6/mutations/quickstar
 > **Note**
 >
 > **Your mutation endpoint must handle a repeated push.** If the server accepts a push but Store fails
-> or dies before the local acknowledgement receipt commits, the last durable phase stays `INFLIGHT`.
-> A later explicit drain can push the same generation and `idempotencyKey` again. To replay after
-> process death, the journal storage must survive a restart, and the default in memory journal on
-> this page doesn't. Once `ACKED` is durable, recovery can repeat adoption, invalidation effects, and
-> retirement, but never the push. Keep the endpoint idempotent. The
-> [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines the full acknowledgement contract.
+> or dies before the local acknowledgement receipt commits, the last durable phase stays `INFLIGHT`. A
+> later explicit drain can push the same generation and `idempotencyKey` again. To replay after
+> process death, the journal storage must survive a restart, and the default in memory journal on this
+> page doesn't. Once `ACKED` is durable, recovery can repeat adoption, invalidation effects, and
+> retirement, but never the push. Keep the endpoint idempotent. See [the
+> terms](https://store.mobilenativefoundation.org/docs/store6/mutations#learn-the-terms) and the acknowledgement contract in the [server
+> guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md).
 
 ## Know what you build
 
@@ -239,7 +240,8 @@ public fun main(): Unit =
 
 `mutate` appends one intent, returns its opaque mutation id, and pushes nothing. `drain(key)` then
 runs one idempotent foreground pass for the effective key, independent of any scheduler. It pushes
-the pending FIFO prefix once, doesn't fetch, and doesn't retry or back off.
+the pending FIFO prefix once and doesn't retry or back off. It fetches only to resume an intent that
+is in conflict.
 
 ## Watch OVERLAY become confirmed
 

@@ -33,11 +33,11 @@ The adapter depends on `androidx.paging:paging-common`. Types from that artifact
 
 ## Choose an integration
 
-You can drive androidx paging from a Store in two ways. They don't combine, so pick one.
+You can drive androidx paging from a Store in two ways. A `Pager` can use either or both.
 
 | Path | What it is | How it reads Store |
 |---|---|---|
-| `Store.pagingSourceFactory { }` | An `InvalidatingPagingSourceFactory` over `Store.stream` | Each load consumes at most one final stream outcome. Values projected by an overlay stay visible, because loads never call `Store.get`. |
+| `Store.pagingSourceFactory { }` | An `InvalidatingPagingSourceFactory` over `Store.stream` | Each load uses the first stream result that isn't `Loading`. Values projected by an overlay stay visible, because loads never call `Store.get`. |
 | `StoreRemoteMediator` | A `RemoteMediator` that drives freshness from paging boundary signals | Refresh invalidates the initial page key, then `Store.get`. Append and prepend `get` under `Freshness.CachedOrFetch`. |
 
 `pagingSourceFactory` keeps a generation's stream collectors alive, so later Store writes
@@ -103,9 +103,9 @@ append of `pageSize`.
 
 ## Invalidate pages
 
-Each load consumes at most one final outcome from `Store.stream`. After a page is ready, that
-generation keeps the same stream collection active. Any later `Data` frame, including an equal or
-stale rewrite, and any `Loading` for a missing value invalidates the paging source. `Revalidated`
+Each load uses the first result from `Store.stream` that isn't `Loading`. After a page is ready,
+that generation keeps the same stream collection active. Any later `Data` frame, including an equal
+or stale rewrite, and any `Loading` for a missing value invalidates the paging source. `Revalidated`
 and `Error` frames don't.
 
 Calling `invalidate()` on the returned factory invalidates every paging source previously
@@ -114,8 +114,10 @@ close the Store. Either releases the generation's active stream collectors.
 
 `Store.invalidate(key)` on a page that a generation watches triggers that invalidation. A namespace
 watermark also covers pages that the generation never fetched. `invalidateNamespace` marks those
-keys stale, so the next append reads them with `get` under the configured freshness instead of
-serving an old local row.
+keys stale, so the next append loads them with `stream` under the configured freshness, which treats
+an old local row as stale. Under `CachedOrFetch`, the append returns the stale row, and the
+refetched `Data` then invalidates the generation. Under `MaxAge` or `MustBeFresh`, the append waits
+for the fetch. A watermark is the durable record of a namespace or global invalidation.
 
 Jumping isn't supported, so `PagingSource.jumpingSupported` is `false`.
 
@@ -165,8 +167,8 @@ process. It checks four scenes:
 
 - A cold page 0, then an append of page 1.
 - Invalidation of one key, which regenerates page 0.
-- A namespace watermark that makes a page 2 that was never fetched fetch instead of serving an
-  older local row.
+- A namespace watermark that covers page 2 before its first load. The sample appends under
+  `Freshness.MaxAge`, so page 2 fetches instead of serving an older local row.
 - A `MutationStore` pager that observes an `Origin.OVERLAY` frame, then adoption from the source of
   truth with no fetch on the acknowledgement path.
 

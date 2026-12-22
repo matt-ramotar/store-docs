@@ -176,13 +176,7 @@ on the rebuilt `key` change which backend entity you select.
 
 ## Stay idempotent across a crash
 
-The backend can accept a push and return an acknowledgement before Store's local transaction
-persists the complete receipt and the `ACKED` phase. If Store fails or dies before that commit, the
-last durable phase is `INFLIGHT`. A later explicit drain can push the same generation and
-`idempotencyKey` again. A replay in a new process happens only when the journal storage survives
-the restart. Once `ACKED` is durable, a later drain can repeat adoption, effects, or retirement, but
-it never calls `push` for that generation again.
-
+After a crash, a later drain can push an `INFLIGHT` generation again with the same `idempotencyKey`.
 For each `idempotencyKey`, keep enough of the successful result to return the same acknowledgement
 for a repeated request. The acknowledgement type, the authoritative value when present, the etag,
 and the canonical target must all match. A changed payload isn't a retry. Conflict resolution

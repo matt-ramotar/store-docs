@@ -90,9 +90,9 @@ freshness, or observation works, use the seam instead. The
 
 ## Find the tier on the artifact
 
-**Experimental code ships in separate artifacts, not behind annotations inside a stable one.** A
-capability that needs its own release rhythm gets its own artifact. The artifact you depend on
-states the tier.
+**Experimental code ships in separate artifacts where possible.** The seam package and the builder
+options that install seams are the exceptions in `store6-core`. A capability that needs its own
+release rhythm gets its own artifact. The artifact you depend on states the tier.
 
 The artifact sets the scope of the compatibility promise. **SemVer applies to the stable tier.** A
 breaking change to an `@ExperimentalStoreApi` surface in a minor release doesn't violate SemVer,
@@ -103,11 +103,11 @@ In 6.0.0-alpha01, the split is:
 - **`store6-core`** is on the stable track. The API is **not frozen** until the beta01 freeze
   candidate.
 - **Every other artifact with an API surface** is experimental (`@ExperimentalStoreApi`). This
-  includes `store6-testing`, the `store6-sqldelight`, `store6-room`, and `store6-compose`
-  adapters, `store6-mutations`, and the devtools artifacts. Every public symbol in
-  `store6-mutations` carries the marker. See the
-  [graduation criteria in the stability policy](/docs/store6/stability#mutations), and the
-  [mutations overview](/docs/store6/mutations) for its journaled write model.
+  includes `store6-testing`, the `store6-sqldelight`, `store6-room`, and `store6-compose` adapters,
+  and `store6-mutations`. The devtools artifacts are also experimental, but they are not in
+  6.0.0-alpha01. Every public symbol in `store6-mutations` carries the marker. See the [graduation
+  criteria in the stability policy](/docs/store6/stability#mutations), and the [mutations
+  overview](/docs/store6/mutations) for its journaled write model.
 
 The [stability policy](/docs/store6/stability) has the full artifact table, release targets, and
 the deprecation cycle.
@@ -130,8 +130,8 @@ the opt in, including a `fetcherOfResult` lambda.
 
 ## Know what opting in commits you to
 
-**`@ExperimentalStoreApi`**: expect shapes to change between alphas, and pin your versions. A change
-to an experimental surface in a minor release is expected, not a bug.
+**`@ExperimentalStoreApi`**: expect shapes to change between alphas and in minor releases, and pin
+your versions.
 
 **`@DelicateStoreApi`**: read the contract KDoc of the declaration, and uphold every documented
 rule. The KDoc on these declarations is the contract. Run the contract kits in `store6-testing`

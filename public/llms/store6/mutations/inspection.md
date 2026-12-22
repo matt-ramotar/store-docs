@@ -15,11 +15,12 @@ Source kind: site-authored; source path: content/docs/store6/mutations/inspectio
 > **Note**
 >
 > **An acknowledgement event is not settlement.** Remote acceptance followed by process death before
-> the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can
-> replay the same immutable generation with the same idempotency key. Once the receipt is durable and
+> the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can replay the same
+> immutable generation with the same idempotency key. Once the receipt is durable and
 > `MutationAcknowledged` can be emitted, restart can repeat adoption, effect application, or
-> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent, or
-> key it by mutation identity. The [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines this contract.
+> retirement finalization, but it doesn't push that generation again. The endpoint must treat a
+> repeated `idempotencyKey` as the same request. The [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md)
+> defines this contract.
 
 ## Two kinds of observability
 
@@ -41,7 +42,7 @@ depending on inspection after restart. See [Journal storage](https://store.mobil
 > collectors can start too late, and restart supplies no completed history. A flow is never a drain,
 > acknowledgement, retry, or settlement protocol. Read the journal through the inspection functions.
 
-## Durable truth
+## Durable inspection
 
 ### `pending(key)`
 
@@ -187,8 +188,8 @@ the open hierarchy in more detail.
 ## Relationship to Store telemetry
 
 `telemetry(...)` in the mutation store configure lambda installs `StoreTelemetry` on the delegated
-core Store. Its callbacks observe fetches, public serves, invalidations, and clears without
-participating in correctness. The mutation store's `events` flow is a separate vocabulary for the
+core Store. Its callbacks observe fetches, public serves, invalidations, and clears. Store's
+behavior doesn't depend on them. The mutation store's `events` flow is a separate vocabulary for the
 journaled write lifecycle, while `keyEvents` remains the core writer event stream.
 
 Use [Devtools and the inspector](https://store.mobilenativefoundation.org/llms/store6/guides/devtools.md) for telemetry sinks and

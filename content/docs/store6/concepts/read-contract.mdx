@@ -38,6 +38,7 @@ cases:
 - A concurrent `clear` removed the key while its fetch was in flight.
 - `Freshness.LocalOnly` found no local value.
 - The server reported a deletion.
+- `FetcherResult.NotModified` or `FetchPlan.Skip` applied with no resident value.
 
 Both operations throw `IllegalStateException` with the message `Store is closed.` when the store is
 closed. That is a bug in the caller, which kept a reference after `close()`, not a retrieval
@@ -48,12 +49,13 @@ vocabulary behind `StoreResult.Error` and `StoreException`.
 
 `StoreResult` is a sealed interface with four kinds, so an exhaustive `when` covers every case:
 
-- **`Loading`**: the store has no resident value it can serve under the policy in effect. This
-  depends on the policy. A resident value that `Freshness.MustBeFresh` withholds produces `Loading`
-  even though the value is in memory.
+- **`Loading`**: the store has no resident value it can serve under the policy in effect. A resident
+  value is one that Store holds in memory for the key. When `Freshness.MustBeFresh` withholds a
+  resident value, the stream emits `Loading`.
 - **`Data(value, origin, age, isStale, refreshing)`**: a value, with its source, the time since it
-  was committed, whether it is invalidated or past the age bound of the policy, and whether a fetch
-  was in flight for the key when Store emitted the result.
+  was committed, whether it is stale, and whether a fetch was in flight for the key when Store
+  emitted the result. A value is stale when it is invalidated, past the age bound of the policy, or
+  missing freshness metadata.
 - **`Revalidated(age)`**: the not modified result of a conditional fetch. The server confirmed that
   the current value is still fresh, and Store refreshed its metadata. `age` is the time since the
   last commit, measured at revalidation. Store emits no new `Data` frame, because there is no new
@@ -119,14 +121,15 @@ latest row. [Important defaults](/docs/store6/important-defaults) lists these gu
 
 ## Render servedStale errors
 
-`StoreResult.Error` carries `servedStale`. It is `true` when an invalidated resident value was
-served and its refresh failed under `Freshness.CachedOrFetch` or `Freshness.StaleIfError`. It is
-`false` when no resident value was served or the policy withheld it.
+`StoreResult.Error` carries `servedStale`. It is `true` when a refresh or a source of truth read
+fails while Store is serving a stale resident value under `Freshness.CachedOrFetch` or
+`Freshness.StaleIfError`. Otherwise it is `false`.
 
 When `servedStale` is `true`, the user still sees usable content, because the stale value was
 emitted before the failure. Show the error over that content, and don't blank the screen. When
-`servedStale` is `false`, nothing on screen needs preserving, so show a full error state. See
-[Errors and failure handling](/docs/store6/concepts/errors) for the `StoreError` vocabulary that
+`servedStale` is `false`, a value can still be on screen, such as an optimistic value or the last
+value before a source of truth read failed. Show a full error state only when no value is on screen.
+See [Errors and failure handling](/docs/store6/concepts/errors) for the `StoreError` vocabulary that
 says *what* failed.
 
 ## Failure trace: invalidated persisted data
@@ -156,9 +159,12 @@ collection continues.
 <Callout type="Tip">
 
 Don't wrap stream collection in `try` and `catch` to handle retrieval errors. Errors arrive as
-`StoreResult.Error` values, and the stream usually stays live after one. A `catch` block around
-`collect` sees only the `IllegalStateException` of a closed store and cancellation. If you handle
-failures there, your UI never renders them.
+`StoreResult.Error` values, and the stream stays live after one, except when the initial cycle of
+`Freshness.MustBeFresh` fails. If you handle failures in a `catch` block, your UI never renders
+those values. A `catch` block around `collect` sees the `IllegalStateException` of a closed store,
+cancellation, and an exception from a custom `Overlay`, `FreshnessValidator`, or `StoreTelemetry`. A
+fetcher that throws `CancellationException`, which includes a `withTimeout` timeout, cancels the
+stream and emits no `Error`.
 
 </Callout>
 

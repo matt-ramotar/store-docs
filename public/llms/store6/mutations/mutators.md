@@ -172,8 +172,8 @@ isn't null. It can project `Present` or `Absent`, but it can't decline.
 
 ## Express presence explicitly
 
-Mutation values don't use a nullable `V`. The base, the optimistic value, and the adoption boundary
-each carry one of two explicit states:
+Mutation values don't use a nullable `V`. The base, the optimistic value, and the adopted value are
+each `Present` or `Absent`. A projector can return either state, or `null`:
 
 | Projector result                  | Meaning                                          |
 | --------------------------------- | ------------------------------------------------ |
@@ -181,10 +181,10 @@ each carry one of two explicit states:
 | `MutationPresence.Absent`         | The entity should not exist. This is a deletion. |
 | `null`                            | Decline this intent without applying it.         |
 
-A declined head stays pending and blocks only the later intents for the same effective key. It
-isn't a delete, and Store doesn't skip it to reach later work for that key. As a base, `Absent` is
-also a precondition. It means apply only while the entity is still absent, not write
-unconditionally.
+A declined intent at the head of the queue stays pending and blocks only the later intents for the
+same effective key. It isn't a delete, and Store doesn't skip it to reach later work for that key.
+As a base, `Absent` is also a precondition. It means apply only while the entity is still absent,
+not write unconditionally.
 
 ## Keep projectors pure
 

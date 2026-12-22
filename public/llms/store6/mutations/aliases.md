@@ -120,11 +120,11 @@ MutationStore persists an ACKED receipt and PENDING alias before adopting the ec
 >
 > **Acknowledgement receipt and retirement are separate durable steps.** The pending alias,
 > acknowledgement receipt, and `ACKED` phase commit in one local transaction before Store adopts the
-> echo. Remote acceptance followed by process death before that local transaction
-> commits leaves the intent `INFLIGHT`. Restart can replay the same immutable generation with the same
-> idempotency key. Once the receipt is durable, restart can repeat adoption, effect application, or
-> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent or
-> key it by mutation identity.
+> echo. Remote acceptance followed by process death before that local transaction commits leaves the
+> intent `INFLIGHT`. Restart can replay the same immutable generation with the same idempotency key.
+> Once the receipt is durable, restart can repeat adoption, effect application, or retirement
+> finalization, but it doesn't push that generation again. The endpoint must treat a repeated
+> `idempotencyKey` as the same request.
 
 Durable identity is exactly the string pair `(namespace.value, canonicalId())`. It is never object
 identity, a hash, or the key's class. Ordinary journal pruning does not remove pending or active

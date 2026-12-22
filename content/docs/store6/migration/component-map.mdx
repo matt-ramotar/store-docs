@@ -115,8 +115,9 @@ Every `StoreResult.Data` reports `isStale`, and `invalidate`, `invalidateNamespa
 `invalidateAll` record staleness directly.
 
 The seam still contains a `FreshnessValidator`, but it doesn't check each item the way a Store 5
-validator does. Its pure `plan(context)` function returns one of the `FetchPlan` outcomes `Skip`, `Fetch`, or
-`Conditional` for one coherent read snapshot. Most applications should use the native policies.
+validator does. Its pure `plan(context)` function returns one of the `FetchPlan` outcomes `Skip`,
+`Fetch`, or `Conditional` for one coherent read snapshot. Use the native policies unless they can't
+express your read planning decision.
 
 ## MutableStore and Updater to mutationStore, mutate, and drain
 

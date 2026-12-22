@@ -229,9 +229,9 @@ On Android or iOS:
 
 ## Know the cost of telemetry
 
-Installed telemetry has a cost. Each monitor event updates a `StateFlow` with compare and set and
-rebuilds an immutable snapshot of the key summaries and bounded log. Each logger event formats one
-line and calls its emitter synchronously, so the emitter's work adds to the cost.
+Each monitor event updates a `StateFlow` with compare and set and rebuilds an immutable snapshot of
+the key summaries and bounded log. Each logger event formats one line and calls its emitter
+synchronously, so the emitter's work adds to the cost.
 
 With telemetry unset, the engine keeps its null path. Each call site checks for null and skips the
 work, and the engine allocates no fetch duration mark. See the

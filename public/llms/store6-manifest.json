@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bundleId": "sha256:9dda0730b646fba19d500d52079f67e0eb48b18c0f2da581741e61969a4e5c5f",
+  "bundleId": "sha256:55f019a88e56a291121a027bd9d939c2b1b8b4b1661c486c197aaf0ac7487405",
   "origin": "https://store.mobilenativefoundation.org",
   "sourceRevision": "232eb2c08664f907276442957b58d531ebe25e90",
   "verifiedArtifacts": [],
@@ -10,12 +10,12 @@
       "title": "Agent skills",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/agents/agent-skills",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/agents/agent-skills.md",
-      "sha256": "4ebffaa181508029611acc286708c61543f13004a9a79b9ea30929e57c716698",
+      "sha256": "9899014d8392df176aa7e3553e98614243f9a950a9657c5c9e31d4fab47d6e39",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/agents/agent-skills.mdx",
         "sourceRevision": null,
-        "sourceSha256": "f3f1380ec667aa46c45a2504c584642fbdc156a1755dd03c11b3e9de98fa415d",
+        "sourceSha256": "2e46c637f67ed36e9593063fee329c0f474461822ffb52cdfbc17c7f03713f69",
         "recordedAttribution": null
       }
     },
@@ -24,12 +24,12 @@
       "title": "LLM context",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/agents/llm-context",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/agents/llm-context.md",
-      "sha256": "8b657d1510b8b0471f03c973041be448a42edf15e08e495d99ac186c5857d9ae",
+      "sha256": "97cf9a8d5f65c8f986480b49cfa4e6e0666fdca737b40d7f404c238cc7ba05a3",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/agents/llm-context.mdx",
         "sourceRevision": null,
-        "sourceSha256": "5bcaeb50a8d634314747f9feb38991745fa6eb62ddc7b861aa682c309e75a31f",
+        "sourceSha256": "fb2bcf1cf53a2d08eb24625dce76405dc16809988fb8e525ac47eeb911803c2e",
         "recordedAttribution": null
       }
     },
@@ -38,12 +38,12 @@
       "title": "Agents and LLMs",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/agents/overview",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/agents/overview.md",
-      "sha256": "237e3bcae703031cb25b6b0e8f0d1b787ce45f863e3bbf91610d1371e576eaf1",
+      "sha256": "38a73896ffa6b872fa058a5a08555111bab809b077833717df6e273b1295a6e5",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/agents/overview.mdx",
         "sourceRevision": null,
-        "sourceSha256": "67926673ef98974ed2459ce1d75f947520ad14b97f60fdeec6c15ddba9d8bd6a",
+        "sourceSha256": "557353af723c61936c209dcd583dccc96915c672eb8b1557f7c452847774bf35",
         "recordedAttribution": null
       }
     },
@@ -66,12 +66,12 @@
       "title": "API tiers and opt in annotations",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/api-tiers",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/api-tiers.md",
-      "sha256": "539b0fa062e2f04e5530ffa8ce5d72a16e5cc3c14fc64e9677423f3015b5701c",
+      "sha256": "b29b901052efedbde4baf3d79fabb85f1ac29c7d0054664ee1a7c8c9661254d7",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/api-tiers.mdx",
         "sourceRevision": null,
-        "sourceSha256": "b7f51a25614619aef852daeab78a1689f8b652bb913f5da89489a1ed09ae19f3",
+        "sourceSha256": "5a8ab1da4eae2017e64f8d9e29525b3c57c8d227c0df19af589e8df16f5067fa",
         "recordedAttribution": null
       }
     },
@@ -80,12 +80,12 @@
       "title": "Errors and failure handling",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/errors",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md",
-      "sha256": "e8e758bc0d29a5e1c0f699a8426455892c92c491bb67a49c26d339e0544e88b7",
+      "sha256": "5ee9164626f8b87ff28b98738b8a03081b02515df3348a124e573efe0c3692b3",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/errors.mdx",
         "sourceRevision": null,
-        "sourceSha256": "f5ae13f959d3efeb19380c0af534e7fe433a26fbb018c618fa12bdddee6a075f",
+        "sourceSha256": "310701c0ec1e41eb969a1bd91c457df46911014676aaca841c336faa197935f9",
         "recordedAttribution": null
       }
     },
@@ -94,12 +94,12 @@
       "title": "Freshness policies",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/freshness",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/freshness.md",
-      "sha256": "a8b9163cad346f9c37bd549cbf7b2ae0a1b1d4d01321b8d15c2e272e9443bfd8",
+      "sha256": "c79acc75ab4021c88c80012e80969c4050e30a74fd6d4814a6f055ea492045c6",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/freshness.mdx",
         "sourceRevision": null,
-        "sourceSha256": "cc7ad1fd36ea3ae5b425e387d95078b322f9988be8a90d97108a6c17d1ef071d",
+        "sourceSha256": "4ed210694f2c787e90f257ea2ce7f22f24b4574f9c995229a456f6d70a0ee4be",
         "recordedAttribution": null
       }
     },
@@ -108,12 +108,12 @@
       "title": "Memory, eviction, and store lifecycle",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/memory-and-lifecycle",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/memory-and-lifecycle.md",
-      "sha256": "2562e8554eb004c2c1dbf698c9a3d87f29ce00bc34c4d3399e38da5b109ce667",
+      "sha256": "096cf25ce9a492632a351ab18dfb2fedf3ef173ab82e6530bb71f63bf33ef407",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/memory-and-lifecycle.mdx",
         "sourceRevision": null,
-        "sourceSha256": "10c68e1a91436253ba4665123cc95fbcca499a5671db385e89f52abbef9da7e9",
+        "sourceSha256": "19ee12b1657315114ef7c587579a1f08ab28e97ba474a3432249ddd2febfa788",
         "recordedAttribution": null
       }
     },
@@ -122,12 +122,12 @@
       "title": "The read contract: stream, get, and origins",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/concepts/read-contract",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md",
-      "sha256": "2b8c32dd57887052f4eb0b49d052decf60c2fda966da94674a69bd2eecd88a6e",
+      "sha256": "7ff3ea055a71b25b7a04860e8f200c58ddbefbe75c41a401d7659147ad63fde5",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/concepts/read-contract.mdx",
         "sourceRevision": null,
-        "sourceSha256": "6210a58a80dcf8d0cc42b6242bb2ca02877e27c23dbac58dcdddcf1f323abbd8",
+        "sourceSha256": "4dc78f8e222ba85219f51875d5dcc256b2199d45fd913ee44f1805f1338d057e",
         "recordedAttribution": null
       }
     },
@@ -164,12 +164,12 @@
       "title": "Devtools and the inspector",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/devtools",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/devtools.md",
-      "sha256": "c3d92cbb0ae73a8f920e1f59804f649dd71c03daac714bf3db845a043577ea6e",
+      "sha256": "3aaa21709ec1cf79e2b63dd726c287f433ee38adf6343a55704c06d26edd5e21",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/devtools.mdx",
         "sourceRevision": null,
-        "sourceSha256": "b6f26aba7a3ad939cd57eb8a3e57f6cf7d9a06af8e93baa3c0ff4db31bdcc4cb",
+        "sourceSha256": "96773ba5eda433f351c93a9b3fa9a24c39c5f758e138586a0467a0658178a115",
         "recordedAttribution": null
       }
     },
@@ -178,12 +178,12 @@
       "title": "Extending Store through the seam",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/extending",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/extending.md",
-      "sha256": "783fde6042f65ec37dfa575e2b6fa37e995606f5bc08a5a34c0ecb457d235d69",
+      "sha256": "ef3d40b3ad7dcb5012f983085bef5e39b3f1c2548879fb6de3101fec7cdc3f44",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/extending.mdx",
         "sourceRevision": null,
-        "sourceSha256": "57ff8c7c0b69e12720d430bcc0fb317a0afc28f309d368d30c322ffa02986a0e",
+        "sourceSha256": "990656a53d12bf3171b83e1302a5e59651a4b024dae565f28ef67bf82ce241da",
         "recordedAttribution": null
       }
     },
@@ -192,12 +192,12 @@
       "title": "Fetchers: results, errors, and conditional fetch",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/fetchers",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/fetchers.md",
-      "sha256": "89448db74ad1efcfb2b877d1888315b4a03195c83cd53842373a7e2e6290614c",
+      "sha256": "6d053751cbbcaf522675314a3b5de9c2e23a5e46b6369b6b47d2390cb1b56b8c",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/fetchers.mdx",
         "sourceRevision": null,
-        "sourceSha256": "5069244774498898b9a356261cbcb2fde0c71bf7504eaa100901ef0cd4161224",
+        "sourceSha256": "83a7a7e1b5c341fb919b846c011efac15870baaa57b6eea1c6013125bd8e5dab",
         "recordedAttribution": null
       }
     },
@@ -220,12 +220,12 @@
       "title": "Persistence: the SourceOfTruth contract",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/persistence",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/persistence.md",
-      "sha256": "466b9832140f56573408f47a4bbf7e0f72084bc1df2f7445edbbd6725975daa8",
+      "sha256": "7519764cb617ebf11e71c8d34509449ac43f9b00560e666caa4e1f0e042cce85",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/persistence.mdx",
         "sourceRevision": null,
-        "sourceSha256": "3339ea3cbcefb21f6fdf06065593498696ce4de340e4c04fa3275c02e1a7c8f2",
+        "sourceSha256": "13e4f393009b0b8f80a89b32a9ec0b2f93e79c0e11d7d2a929a850757a600e4b",
         "recordedAttribution": null
       }
     },
@@ -234,12 +234,12 @@
       "title": "Store 6 from Swift",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/swift",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/swift.md",
-      "sha256": "32e32fda5ea63b6695e7c4b61f9f2d60530c11b201cd397ef0a2f8b59b594ac3",
+      "sha256": "451c1fee5dedb3a62409e32a8d3f0176b470a022be0486a8e81d0cf37cba8724",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/swift.mdx",
         "sourceRevision": null,
-        "sourceSha256": "6ba5cf998cd26ec5c45b3ed59febec39b1557df033c8d70839fdf6d824d6c732",
+        "sourceSha256": "e3f44c4860267c66b917f9f1999f1e485917daf17e5ce329c618391e368ea628",
         "recordedAttribution": null
       }
     },
@@ -248,12 +248,12 @@
       "title": "Testing with store6-testing",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/guides/testing",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/guides/testing.md",
-      "sha256": "fb98249a24ad4bc78ae0df616e647856db707c7c3e07777fbfe7a82ad585a0c4",
+      "sha256": "a3daf14c7b09fb605763442db5c526f2406512a14c893bc29eb1d33710fdbbb8",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/guides/testing.mdx",
         "sourceRevision": null,
-        "sourceSha256": "7b58410b790e38768f0234596825393f392752195196522e4ffed6c5f5ced99b",
+        "sourceSha256": "7653f78322b9b45ffb57d03608d3d18af15b3d2bf438fb63a21b7d22896ae902",
         "recordedAttribution": null
       }
     },
@@ -318,12 +318,12 @@
       "title": "Store 5 component to Store 6 map",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/migration/component-map",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/migration/component-map.md",
-      "sha256": "a921e50b6ab248164915faa732b0837b5f11286ece2c7e90fd48e034f6cd27f6",
+      "sha256": "5a83355e25bdbcfb7c91c144cf7848c4602acf308c2a2a72f90044fe1f369a60",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/migration/component-map.mdx",
         "sourceRevision": null,
-        "sourceSha256": "dd42dd044b377075470ff6527936da93b878ef920787b618abbbf78336789b7d",
+        "sourceSha256": "2bc83ee377dabaa421c048f676265b14ff08b85bd109ce528df8072e1096947a",
         "recordedAttribution": null
       }
     },
@@ -346,12 +346,12 @@
       "title": "Migrating from Store 5",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/migration/from-store5",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/migration/from-store5.md",
-      "sha256": "6bad44f694ed9b53612723d4cb967da104bfd4ddabf93274c2f83b019d1da2ba",
+      "sha256": "30b44ab1644e4b70d8c9748bda13f79febd9821bae6945d0e75177ea92e749e6",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/migration/from-store5.mdx",
         "sourceRevision": null,
-        "sourceSha256": "0056780c0dd745d8d069579c589dd8cf5acdcbc669c56bdeeb6c33957f1f551a",
+        "sourceSha256": "4e40b38e59b5a85af6dd4d37a684291283842b01eb3ea25a2e557bf099a4fd41",
         "recordedAttribution": null
       }
     },
@@ -360,12 +360,12 @@
       "title": "Mutations: the journaled write path",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations.md",
-      "sha256": "77a27906d13bc166d5cd670b2f5197172e31887b2fb9917ed7f37ef2cd87d412",
+      "sha256": "63743c2210d271220d07298270c00733328711669e889ee5b036f700b1d8cf75",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/index.mdx",
         "sourceRevision": null,
-        "sourceSha256": "bd8f6227c2c08621845c40dc2aa449131bd7cd0429e15daf0e6ae07786998abe",
+        "sourceSha256": "50c0736317e7d68ad4518cd091c8f2d5734c5a2936b2d0ff69bbf2245adba7dd",
         "recordedAttribution": null
       }
     },
@@ -374,12 +374,12 @@
       "title": "Aliases and canonical rekeying",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/aliases",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/aliases.md",
-      "sha256": "78af976c1ce6205113d9a491b18e04b8be45b250d14b15a5aceccfd193015264",
+      "sha256": "e25f9fd25cd961d9938a524bdb25baafdeb4689ca867e76bb20b933ecb2ff7c4",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/aliases.mdx",
         "sourceRevision": null,
-        "sourceSha256": "fcfd0b4b991b08b523d0cbf7301f580251e50fc909bc8e5a50fecec2bea65828",
+        "sourceSha256": "02c0e60819756a228b8b66f97f5ea9312f7fcb69839c227bded61ba9217648f5",
         "recordedAttribution": null
       }
     },
@@ -388,12 +388,12 @@
       "title": "Background work",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/background-work",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/background-work.md",
-      "sha256": "3fca5764a71df44f7b9d78d47c29e9c10f84a76f4079c7f8357c053e38061a40",
+      "sha256": "36dcf82afdf017c5223ffdcd1f2acb094a63aeb1a396f53c20599d06a2ce672c",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/background-work.mdx",
         "sourceRevision": null,
-        "sourceSha256": "a653db0c2d5a8e575af93bdaa90b6c645f057fbab373cb60dcaac07ecae91789",
+        "sourceSha256": "8e298329f5677d512118776de86bbbd7ae3a3b06eba42a81919ecf6b6a8dcbca",
         "recordedAttribution": null
       }
     },
@@ -402,12 +402,12 @@
       "title": "Conflict resolution",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/conflicts",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/conflicts.md",
-      "sha256": "6361bb0ee51f0fdace359c00f087b269d385d0ab24448e90250d74524f8fbe85",
+      "sha256": "cb18defdc7ab04a11a97e56147f77ae77b3d8566b92be9f2d1f36c2e86cb7f9c",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/conflicts.mdx",
         "sourceRevision": null,
-        "sourceSha256": "3127d47a8d5e4e19e516d9d8e6d931d69fa3ca519cb43de3d0f00520f3a7eabb",
+        "sourceSha256": "bc8e84ed3254f82895dff7f1f7d248739bd916f0b829e4a760a574f6120a1a7d",
         "recordedAttribution": null
       }
     },
@@ -416,12 +416,12 @@
       "title": "Draining, offline, and restart",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/drain-and-restart",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/drain-and-restart.md",
-      "sha256": "17927b20181d8878482f146aea9e009475a8d6f7772babb0abd647aba36810b3",
+      "sha256": "71e9345f7d38e5b43176cc97f36710103167d5b43b9efd475464a8af204b8517",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/drain-and-restart.mdx",
         "sourceRevision": null,
-        "sourceSha256": "363a2d18394dd28b91933e92bb8c715fbb305cea1588513513c2db972ef0bdc0",
+        "sourceSha256": "9e264615e122269145c05e5429ff5df74bcf5876c777c88116791215b5ce1576",
         "recordedAttribution": null
       }
     },
@@ -430,12 +430,12 @@
       "title": "Inspection and observability",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/inspection",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md",
-      "sha256": "76f83a38d19a026e79b8ec881334cff875ad3eadbefa0692e468dbd31ea435f8",
+      "sha256": "dd1acfb8f9b4aef891fb752a732fe81a3ec21a16d65aea56b5a0398740336c30",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/inspection.mdx",
         "sourceRevision": null,
-        "sourceSha256": "18da297d6f6cbdaab46e24d41f9ae6a88538ec774d559d208bd1000a3fe5104d",
+        "sourceSha256": "cd1b14e1172140474b04a58f29650b69b73db8eb0b26a95b3727a64999aa1a24",
         "recordedAttribution": null
       }
     },
@@ -444,12 +444,12 @@
       "title": "Journal storage",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/journal-storage",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/journal-storage.md",
-      "sha256": "a2d862abbd84c9b9e12cc28ed4f44331dd0d4e43ee124c500b042df1427d9a38",
+      "sha256": "9986f95f62c357d6891d1cddbdf59f4d8930c9234bced51e9faaeec96bf25ded",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/journal-storage.mdx",
         "sourceRevision": null,
-        "sourceSha256": "38a5e1dc5609b3e745c4cdb89e4bed9070c0c8d30d590cef4bf76d5de551fdc0",
+        "sourceSha256": "950cf7d2a0f3059fb1ac7fdc5be70bebd0b7a620c83720d55da39510cc0fbfd3",
         "recordedAttribution": null
       }
     },
@@ -458,12 +458,12 @@
       "title": "Authoring mutators",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/mutators",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/mutators.md",
-      "sha256": "2cdd1e498fc123214a607ed3dc276f283f11aa8d4c969fba6aaa9c71729c8e78",
+      "sha256": "89c253938f1b3c82e86fd8b752aa8f90eb2b8330d1dd8a71378dacf38bef714f",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/mutators.mdx",
         "sourceRevision": null,
-        "sourceSha256": "74fc7ae04362546eb2a1b0404de95621b692e6a8c1fe5cc7d853e60a1a9f35b8",
+        "sourceSha256": "f2a5f02c4bac976e8446a40b103e3cb2e65915faaeaed27d2e43374994722c17",
         "recordedAttribution": null
       }
     },
@@ -472,12 +472,12 @@
       "title": "Pending write UI",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/pending-write-ui",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md",
-      "sha256": "9820a6c6b879bc2a10d7fd35a38c1dc8419a04608c18b4b095d672920f371ae1",
+      "sha256": "1e7eff58b9c2ed13fef2c5fe73c7c5df6099b567a36d2ae4db70b3e7bf3bdebd",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/pending-write-ui.mdx",
         "sourceRevision": null,
-        "sourceSha256": "c370948287ef6107514028a59bb9eddbc1ca10900cc0e6fb24dd12c58b961273",
+        "sourceSha256": "bd64273f8bdd9033e2d40861aa2bddea8f8a5b2d7fcf29014ec64040005f403d",
         "recordedAttribution": null
       }
     },
@@ -486,12 +486,12 @@
       "title": "Mutations quickstart",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/quickstart",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/quickstart.md",
-      "sha256": "20bd75b6350e973065a5ea7711b3e8822614784a4be7333b9d5c9cecdb1e048a",
+      "sha256": "eed7a4d88947677ac18e0473d65a569e173b6fe1c34fe203dd87e5e9b25d6c4c",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/quickstart.mdx",
         "sourceRevision": null,
-        "sourceSha256": "11ab897cd2a536c64a1b0abf1dd90514202d8f756b35469e56578da39d623e0f",
+        "sourceSha256": "38577f6dee2e41d4034f9fccb07b5f67fb9113e3c22b14f45b43fef0d3be4ab8",
         "recordedAttribution": null
       }
     },
@@ -500,12 +500,12 @@
       "title": "Implementing a MutationServer",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/mutations/server",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/mutations/server.md",
-      "sha256": "68f149bde988383da47f4752c8859f77969c2bee02e00dc6a94c32350996a7e6",
+      "sha256": "877dbcddbf2e87716b42ba2f516a6f2b616e65edb847af13131166af6701224b",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/mutations/server.mdx",
         "sourceRevision": null,
-        "sourceSha256": "7dea6310671747d9bc2473e5e646eaf59f45586739d77d8412649f5f1c64e14b",
+        "sourceSha256": "2ba72f07905ed99377b3e8e36bd9b964dae793b6d82368692c0c0946f5f85219",
         "recordedAttribution": null
       }
     },
@@ -542,12 +542,12 @@
       "title": "Paging: androidx PagingSource and RemoteMediator",
       "canonicalUrl": "https://store.mobilenativefoundation.org/docs/store6/paging",
       "markdownUrl": "https://store.mobilenativefoundation.org/llms/store6/paging.md",
-      "sha256": "a3f335b2a81918359220e4ab7621e5f39a91ff8fe5e037b25573d172fb0361a8",
+      "sha256": "1562b2611e2b4531b43111d43284db2d7430e2cb50a330750eabc2b9784f8465",
       "provenance": {
         "kind": "site-authored",
         "sourcePath": "content/docs/store6/paging.mdx",
         "sourceRevision": null,
-        "sourceSha256": "b05bea457070e9ad85b37f10125f9988ccce0ad15fa38d40222502b2cd814ff3",
+        "sourceSha256": "e099c8a5aed3fbb181e44142cd770bffe2f41bde35cce1a41ac89d39528592a9",
         "recordedAttribution": null
       }
     },

@@ -19,10 +19,11 @@ uses `isStale`. These are independent conditions with different meanings.
 
 </Callout>
 
-When the projector returns a different non null value, Store emits a `StoreResult.Data` frame with
-`origin = Origin.OVERLAY`, `age = Duration.ZERO`, and `isStale = false`. That freshness stamp is
-unconditional. The optimistic value is new because the user just wrote it. Only `refreshing` remains
-live on an overlay frame, reflecting whether a fetch is in flight for the key.
+When the projector returns `MutationPresence.Present` with a value that differs from the committed
+base, Store emits a `StoreResult.Data` frame with `origin = Origin.OVERLAY`, `age = Duration.ZERO`,
+and `isStale = false`. That freshness stamp is unconditional. The optimistic value is new because
+the user just wrote it. Only `refreshing` remains live on an overlay frame, reflecting whether a
+fetch is in flight for the key.
 
 Keep the two badges independent in UI code:
 
@@ -56,8 +57,8 @@ the UI needs pending counts or phases independent of whether projection changed 
 ## `get` never sees pending writes
 
 The overlay applies only to `stream`. `MutationStore.get` resolves the terminal canonical key and
-then performs an unprojected point read of committed truth. An optimistic mutation is therefore
-invisible to `get`, even while `stream` can show its projection.
+then reads the committed value without projection. An optimistic mutation is therefore invisible to
+`get`, even while `stream` can show its projection.
 
 Observe `stream` when the screen must see its own optimistic write. The
 [read contract](/docs/store6/concepts/read-contract) explains why Store keeps point reads and
@@ -66,9 +67,9 @@ observation separate.
 ## Follow the change from OVERLAY to SOT
 
 When Store durably records an acknowledgement as `ACKED`, it will not push that generation again. It
-then adopts the server echo as committed truth, applies invalidation effects, and retires the intent.
-After those local steps finish, that intent no longer contributes an optimistic projection. The
-visible transition is:
+then adopts the server echo, which is the value in the acknowledgement, as the committed value,
+applies invalidation effects, and retires the intent. After those local steps finish, that intent no
+longer contributes an optimistic projection. The visible transition is:
 
 | Moment | What the UI can observe |
 | --- | --- |
@@ -76,8 +77,8 @@ visible transition is:
 | Durable acknowledgement and local completion | The server echo is adopted, then the optimistic intent is retired. |
 | A stream opened after the drain completes | The committed echo as `Data` attributed to `SOT` or `MEMORY`. |
 
-The origin distinguishes “saving” from “saved.” `isStale` never represents the pending phase, and
-`refreshing` remains a separate report of the live fetch slot.
+The origin shows whether a projected value is on screen. `isStale` never represents the pending
+phase, and `refreshing` remains a separate report of the live fetch slot.
 
 <Callout type="Note">
 
@@ -98,13 +99,15 @@ adoption, effects, or retirement, but never the push. Keep the endpoint idempote
 
 Projection is defined over both a committed value and committed absence:
 
-| Committed base | Projection result | Stream presentation |
+| Committed base | Projected presence | Stream presentation |
 | --- | --- | --- |
-| Absent (`null`) | A value | Overlay data: an optimistic create. |
-| A value | `null` | The normal absent or loading transition: an optimistic delete. |
+| `Absent` | `Present` | Overlay data: an optimistic create. |
+| `Present` | `Absent` | The normal absent or loading transition: an optimistic delete. |
 
 An optimistic create can render the new item immediately with `origin = OVERLAY`. An optimistic
-delete looks like removal through the normal absence path, not like a mutation error.
+delete looks like removal through the normal absence path, not like a mutation error. Return
+`MutationPresence.Absent` to delete. A projector that returns `null` declines the intent and doesn't
+delete.
 
 ## Richer affordances
 
@@ -128,9 +131,10 @@ The five public pending states are the complete mapping of nonterminal execution
 `events` is useful for transient presentation such as toasts or timeline chips, but it is advisory
 and lossy. Its shared flow has replay `0`, extra buffer capacity `64`, and `DROP_OLDEST` overflow.
 Events can disappear under pressure, new collectors receive no history, and restart replays no
-completed events. Never use event delivery as drain, acknowledgement, retry, or settlement truth.
-Read durable inspection again instead. The [inspection guide](/docs/store6/mutations/inspection) covers
-pending state, dead letters, and advisory telemetry together.
+completed events. Never treat event delivery as proof of a drain, acknowledgement, retry, or
+settlement. Read durable inspection again instead. The [inspection
+guide](/docs/store6/mutations/inspection) covers pending state, dead letters, and advisory telemetry
+together.
 
 ## In Compose
 

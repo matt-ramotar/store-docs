@@ -32,7 +32,11 @@ val users = store<UserKey, User> {
 `StoreBuilder` has three ways to install the store's fetcher:
 
 - `fetcher { key -> value }` returns a value or throws. A returned value becomes
-  `FetcherResult.Success`. A thrown exception becomes a fetch failure.
+  `FetcherResult.Success`. A thrown exception becomes a fetch failure, except
+  `CancellationException`. That exception cancels a waiting stream with no `Error`, and a waiting
+  `get` throws it instead of `StoreException`. A `withTimeout` timeout is a `CancellationException`.
+  To report a timeout as a fetch failure, catch `TimeoutCancellationException` in the fetcher and
+  throw a different exception.
 - `fetcherOfResult { key -> result }` lets the lambda return any `FetcherResult`, which is an
   experimental type. Its name follows the Store 5 `Fetcher.ofResult` form.
 - `fetcher(fetcher)` installs the `Fetcher<K, V>` seam interface. This overload is experimental,
@@ -131,9 +135,8 @@ waiters. The deletion doesn't schedule a refetch.
 
 ## Put retry policy in the fetcher
 
-The engine doesn't retry or back off. One demand cycle calls the configured fetcher once. A failure
-schedules no background retry, and a later Store call is new demand, not a continuation of the
-failed call.
+The engine doesn't retry or back off. A failed fetcher call schedules no background retry, and a
+later Store call is new demand.
 
 Put retries, backoff, circuit breaking, and fallback endpoints inside the fetcher body, as in this
 example. It needs the experimental opt in because it returns `FetcherResult`. `BackendFailure` and
@@ -158,8 +161,8 @@ fetcherOfResult { key ->
 }
 ```
 
-To Store, that whole policy is still one fetcher call for the demand cycle. Your app decides which
-backend failures to retry, how long to wait, and when a fallback is safe.
+To Store, that whole policy is still one fetcher call. Your app decides which backend failures to
+retry, how long to wait, and when a fallback is safe.
 
 ## Respect fetcher boundaries
 

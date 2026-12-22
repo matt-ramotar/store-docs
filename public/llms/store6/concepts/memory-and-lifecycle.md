@@ -18,9 +18,9 @@ An engine whose key has active collectors, work in flight, or a fetch in flight 
 is never evicted. Eviction considers only idle engines, which are keys that nobody is watching or
 fetching.
 
-This holds when demand moves across many keys. Store never evicts an engine in use, and total
-residency stays bounded. [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md) lists this and the
-other memory defaults on this page.
+This holds when demand moves across many keys. Store never evicts an engine in use, and the number
+of idle engines stays bounded. [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md) lists this and
+the other memory defaults on this page.
 
 ## Bound idle keys with maxIdleKeys
 
@@ -43,10 +43,11 @@ in. Every other builder option installs an `@ExperimentalStoreApi` seam. See the
 ## Rely on eviction to keep reads the same
 
 Eviction discards only derived state in memory. Durable rows, freshness metadata, stale marks, and
-invalidation watermarks live in the source of truth and the bookkeeper, not in the engine. A later
-read of an evicted key behaves the same as if it had never been evicted. Destroying and recreating
-an engine keeps the stale marks for each key and the namespace watermarks, and still triggers the
-refetch you would have gotten.
+invalidation watermarks live in the source of truth and the bookkeeper, not in the engine. A
+watermark is the durable record of a namespace or global invalidation. A later read of an evicted
+key behaves the same as if it had never been evicted. Destroying and recreating an engine keeps the
+stale marks for each key and the namespace watermarks, and still triggers the refetch you would have
+gotten.
 
 Invalidation watermarks also survive a restart when the bookkeeper is durable. A namespace or
 global invalidation applies even to a key that a new store has never read.

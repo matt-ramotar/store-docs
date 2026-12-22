@@ -15,23 +15,25 @@ Source kind: site-authored; source path: content/docs/store6/mutations/drain-and
 > **Note**
 >
 > **A mutation endpoint must accept the same push twice.** Remote acceptance followed by process death
-> before the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart
-> can replay the same immutable generation with the same idempotency key. Once the receipt is durable,
-> restart can repeat adoption, effect application, or retirement finalization, but it doesn't push
-> that generation again. Make the endpoint idempotent, or key it by mutation identity. The
+> before the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can replay
+> the same immutable generation with the same idempotency key. Once the receipt is durable, restart
+> can repeat adoption, effect application, or retirement finalization, but it doesn't push that
+> generation again. The endpoint must treat a repeated `idempotencyKey` as the same request. The
 > [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines the full acknowledgement contract.
 
 ## What a drain is
 
 `drain(key)` runs one idempotent foreground pass for the key's terminal canonical identity. It
-captures the unprojected confirmed base, then pushes the pending prefix once in durable
-client sequence FIFO order. The pass does not fetch, retry a failed push, or wait for backoff.
+captures the unprojected confirmed base, then pushes the pending prefix once in durable client
+sequence FIFO order. The pass does not retry a failed push or wait for backoff. It fetches only to
+resume an intent that is in conflict. See [Conflict resolution](https://store.mobilenativefoundation.org/llms/store6/mutations/conflicts.md).
 
 `drain()` is the global form. It takes a snapshot of the durable identities in the journal,
 reconstructs each key through the resolver, and validates the returned namespace and canonical id.
-If an identity cannot be resolved, Store records an `IDENTITY` failure. If the affected head isn't acknowledged yet,
-Store durably parks that head and continues with other identities. Within an effective identity,
-processing is deterministic by durable client sequence. There is no promised order across keys.
+If an identity cannot be resolved, Store records an `IDENTITY` failure. If the first pending intent
+for that identity isn't acknowledged yet, Store durably parks it and continues with other
+identities. Within an effective identity, processing is deterministic by durable client sequence.
+There is no promised order across keys.
 
 > **Note**
 >
@@ -113,11 +115,8 @@ On first use, the replacement store reads one coherent durable snapshot and rebu
 caches. Decode work happens after the storage transaction returns, and hydration itself emits no
 overlay or alias revision. Pending work then remains available to an explicit drain.
 
-A restart can find a generation whose push was accepted remotely but whose local
-acknowledgement receipt did not commit. Its durable phase remains `INFLIGHT`, so Store replays
-the same immutable generation and idempotency key on purpose. Once the receipt is durable,
-restart resumes adoption, effect application, or retirement finalization without pushing again. That
-is why a crash after remote acceptance requires an idempotent endpoint.
+After a restart, a drain replays an `INFLIGHT` generation and resumes the local steps of an `ACKED`
+one, as the note at the top of this page describes.
 
 ## Backoff is internal
 
@@ -136,7 +135,7 @@ eligibility in a global sweep.
 
 ## Observing progress
 
-Treat `pending(key)`, `pendingWrites()`, and `deadLetters()` as durable truth. The `events` flow is
-an advisory lifecycle feed within the process. It has no replay and can drop old events under pressure. It is
-not a settlement or retry protocol. See [Inspecting mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md)
-for the state and recovery surfaces.
+Treat `pending(key)`, `pendingWrites()`, and `deadLetters()` as the durable record. The `events`
+flow is an advisory lifecycle feed within the process. It has no replay and can drop old events
+under pressure. It is not a settlement or retry protocol. See [Inspecting
+mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the state and recovery surfaces.

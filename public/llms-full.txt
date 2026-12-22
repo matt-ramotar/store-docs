@@ -10,10 +10,10 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/agents/agent-ski
 
 Source kind: site-authored; source path: content/docs/store6/agents/agent-skills.mdx
 
-Install the Store6 coding skill and retrieve documentation for your project's source version.
+Install the Store 6 coding skill and retrieve documentation for your project's source version.
 
-The Store6 skill provides task routing and a documentation retrieval helper. It checks the project's
-Store6 identity, selects relevant guides, and requires citations and appropriate verification when
+The Store 6 skill provides task routing and a documentation retrieval helper. It checks the project's
+Store 6 identity, selects relevant guides, and requires citations and appropriate verification when
 generating code. It retrieves current pages only when they match its packaged documentation manifest.
 
 ## Prerequisites
@@ -83,12 +83,12 @@ Ask the agent to inspect your dependency declaration or source checkout. The hel
 be explicitly listed in the packaged manifest. A full source revision must match the manifest
 exactly. Copying the documentation revision into a prompt does not identify your project's version.
 
-Mutable `SNAPSHOT` labels and an unlisted Store6 version are insufficient. When a match cannot be
+Mutable `SNAPSHOT` labels and an unlisted Store 6 version are insufficient. When a match cannot be
 established, resolve the version or supply matching documentation before generating code.
 
 Useful tasks include building a typed repository, adding pull to refresh, selecting a persistence
 adapter, binding collection to a UI lifetime, preserving queued mutations across restart, and
-migrating a Store5 repository. State the desired behavior and platform, and ask for the contracts
+migrating a Store 5 repository. State the desired behavior and platform, and ask for the contracts
 used and the checks actually run.
 
 ## Handle retrieval failures
@@ -107,8 +107,8 @@ packaged manifest.
 ## Source and license
 
 The skill is licensed under Apache-2.0. Its source, license, and notices are maintained in
-[matt-ramotar/store-agent-skills](https://github.com/matt-ramotar/store-agent-skills).
-The skill links to Store6 documentation rather than maintaining a second API manual.
+[matt-ramotar/store-agent-skills](https://github.com/matt-ramotar/store-agent-skills). The skill
+links to the Store 6 documentation and has no API manual of its own.
 
 ---
 
@@ -124,27 +124,27 @@ Find Markdown guides and understand their recorded source identity.
 
 ## Find the right amount of documentation
 
-[/llms.txt](https://store.mobilenativefoundation.org/llms.txt) is the discovery index. It links to individual guides and the complete Store6
+[/llms.txt](https://store.mobilenativefoundation.org/llms.txt) is the discovery index. It links to individual guides and the complete Store 6
 guide corpus. It does not contain the complete documentation itself.
 
 Use **View as Markdown** from a page's dropdown or open a URL such as
 [/llms/store6/quickstart.md](https://store.mobilenativefoundation.org/llms/store6/quickstart.md). **Copy Markdown** copies that complete Markdown
 document, including its title and source information, when your browser permits clipboard access.
 
-**Copy Prompt** copies Store6 environment setup instructions: check skill availability, install
+**Copy Prompt** copies Store 6 environment setup instructions: check skill availability, install
 the skill in the project, and verify discovery and documentation retrieval. Paste it into your coding agent.
 
 The dropdown also links to editor setup guides and opens ChatGPT or Claude with the page's public
 Markdown URL in a prompt. These chats use the public site, so they cannot read unpublished local
 preview changes. If the page is unavailable to the chat, paste its content with **Copy Markdown**.
 
-For a tool with a larger context window, [/llms-full.txt](https://store.mobilenativefoundation.org/llms-full.txt) contains all Store6 guides
-and agent setup pages. It excludes Store5 documentation and generated Dokka API HTML. Links to
+For a tool with a larger context window, [/llms-full.txt](https://store.mobilenativefoundation.org/llms-full.txt) contains all Store 6 guides
+and agent setup pages. It excludes Store 5 documentation and generated Dokka API HTML. Links to
 those references remain available.
 
 ## Read the provenance
 
-[/llms/store6-manifest.json](https://store.mobilenativefoundation.org/llms/store6-manifest.json) records the bundle identity, Store6 source
+[/llms/store6-manifest.json](https://store.mobilenativefoundation.org/llms/store6-manifest.json) records the bundle identity, Store 6 source
 revision, exact page hashes, and canonical and Markdown URLs.
 
 * A page synced from Store (`kind` is `source-synced`) records its upstream path, revision, and source file hash.
@@ -157,7 +157,7 @@ identities before returning retrieved pages.
 
 ## Follow links and select context
 
-Links between complete Store6 guides lead to Markdown when possible. Links to specific sections
+Links between complete Store 6 guides lead to Markdown when possible. Links to specific sections
 keep their canonical HTML destinations so the section anchors remain usable. API links continue
 to the generated reference documentation.
 
@@ -182,24 +182,24 @@ Markdown: https\://store.mobilenativefoundation.org/llms/store6/agents/overview\
 
 Source kind: site-authored; source path: content/docs/store6/agents/overview\.mdx
 
-Give a coding agent Store6 documentation that matches your project.
+Give a coding agent Store 6 documentation that matches your project.
 
-Use Store6 documentation as context when asking an agent to implement reads, persistence,
-mutations, UI collection, or a migration. Start by identifying the Store6 dependency or source
+Use Store 6 documentation as context when asking an agent to implement reads, persistence,
+mutations, UI collection, or a migration. Start by identifying the Store 6 dependency or source
 revision in your project. A matching name or major version alone does not establish API compatibility.
 
 ## Choose your context
 
-| Method                                                                                      | Use it when                                                                                                          |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Copy Prompt**                                                                             | You want a coding agent to check skill availability, install the Store6 skill in your project, and verify its setup. |
-| **Copy Markdown**                                                                           | You want to paste one complete guide into a conversation.                                                            |
-| **View as Markdown** (in the dropdown)                                                      | Your agent can open a documentation URL and select the pages it needs.                                               |
-| **Set up in Cursor / VS Code** (in the dropdown)                                            | You want the skill setup guide for your editor.                                                                      |
-| **Open in ChatGPT / Claude** (in the dropdown)                                              | You want to ask questions about the page in a new chat. The link includes its public Markdown URL.                   |
-| [Store6 skill](https://store.mobilenativefoundation.org/llms/store6/agents/agent-skills.md) | Your coding agent supports skills and should check the project version before retrieving the guides for a task.      |
+| Method                                                                                       | Use it when                                                                                                           |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Copy Prompt**                                                                              | You want a coding agent to check skill availability, install the Store 6 skill in your project, and verify its setup. |
+| **Copy Markdown**                                                                            | You want to paste one complete guide into a conversation.                                                             |
+| **View as Markdown** (in the dropdown)                                                       | Your agent can open a documentation URL and select the pages it needs.                                                |
+| **Set up in Cursor / VS Code** (in the dropdown)                                             | You want the skill setup guide for your editor.                                                                       |
+| **Open in ChatGPT / Claude** (in the dropdown)                                               | You want to ask questions about the page in a new chat. The link includes its public Markdown URL.                    |
+| [Store 6 skill](https://store.mobilenativefoundation.org/llms/store6/agents/agent-skills.md) | Your coding agent supports skills and should check the project version before retrieving the guides for a task.       |
 
-The page actions appear on Store6 guides with a Markdown export. See
+The page actions appear on Store 6 guides with a Markdown export. See
 [LLM context](https://store.mobilenativefoundation.org/llms/store6/agents/llm-context.md) for the index, complete guide corpus, and source records.
 
 ## Start with a concrete task
@@ -209,7 +209,7 @@ Give the agent the repository, desired behavior, and relevant platform. For exam
 **Example prompt**
 
 ```text
-Inspect this project's Store6 dependency or source revision. Use the matching Store6 documentation from https://store.mobilenativefoundation.org/llms.txt to implement a typed user repository. Cite the read and lifetime contracts, then run the project's relevant checks. If the version is unsupported, identify the mismatch before generating code.
+Inspect this project's Store 6 dependency or source revision. Use the matching Store 6 documentation from https://store.mobilenativefoundation.org/llms.txt to implement a typed user repository. Cite the read and lifetime contracts, then run the project's relevant checks. If the version is unsupported, identify the mismatch before generating code.
 ```
 
 For a persistence or mutation task, state what must survive a restart and which database and
@@ -218,7 +218,7 @@ it compiled or exercised in a test.
 
 ## Check the source identity
 
-The documentation manifest records the Store6 source revision and each page's provenance. Some
+The documentation manifest records the Store 6 source revision and each page's provenance. Some
 pages are synced from that source. Others are written for this site and record their own source
 path and hash.
 
@@ -422,9 +422,9 @@ freshness, or observation works, use the seam instead. The
 
 ## Find the tier on the artifact
 
-**Experimental code ships in separate artifacts, not behind annotations inside a stable one.** A
-capability that needs its own release rhythm gets its own artifact. The artifact you depend on
-states the tier.
+**Experimental code ships in separate artifacts where possible.** The seam package and the builder
+options that install seams are the exceptions in `store6-core`. A capability that needs its own
+release rhythm gets its own artifact. The artifact you depend on states the tier.
 
 The artifact sets the scope of the compatibility promise. **SemVer applies to the stable tier.** A
 breaking change to an `@ExperimentalStoreApi` surface in a minor release doesn't violate SemVer,
@@ -435,11 +435,11 @@ In 6.0.0-alpha01, the split is:
 * **`store6-core`** is on the stable track. The API is **not frozen** until the beta01 freeze
   candidate.
 * **Every other artifact with an API surface** is experimental (`@ExperimentalStoreApi`). This
-  includes `store6-testing`, the `store6-sqldelight`, `store6-room`, and `store6-compose`
-  adapters, `store6-mutations`, and the devtools artifacts. Every public symbol in
-  `store6-mutations` carries the marker. See the
-  [graduation criteria in the stability policy](https://store.mobilenativefoundation.org/docs/store6/stability#mutations), and the
-  [mutations overview](https://store.mobilenativefoundation.org/llms/store6/mutations.md) for its journaled write model.
+  includes `store6-testing`, the `store6-sqldelight`, `store6-room`, and `store6-compose` adapters,
+  and `store6-mutations`. The devtools artifacts are also experimental, but they are not in
+  6.0.0-alpha01. Every public symbol in `store6-mutations` carries the marker. See the [graduation
+  criteria in the stability policy](https://store.mobilenativefoundation.org/docs/store6/stability#mutations), and the [mutations
+  overview](https://store.mobilenativefoundation.org/llms/store6/mutations.md) for its journaled write model.
 
 The [stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md) has the full artifact table, release targets, and
 the deprecation cycle.
@@ -462,8 +462,8 @@ the opt in, including a `fetcherOfResult` lambda.
 
 ## Know what opting in commits you to
 
-**`@ExperimentalStoreApi`**: expect shapes to change between alphas, and pin your versions. A change
-to an experimental surface in a minor release is expected, not a bug.
+**`@ExperimentalStoreApi`**: expect shapes to change between alphas and in minor releases, and pin
+your versions.
 
 **`@DelicateStoreApi`**: read the contract KDoc of the declaration, and uphold every documented
 rule. The KDoc on these declarations is the contract. Run the contract kits in `store6-testing`
@@ -483,11 +483,11 @@ Source kind: site-authored; source path: content/docs/store6/concepts/errors.mdx
 
 The six StoreError variants, the StoreException get path, rendering failures over stale values, and why retries belong in your fetcher.
 
-Store has one failure vocabulary and two ways to deliver it. `stream` never throws. Failures
-arrive in the flow as `StoreResult.Error` values that carry a structured `StoreError`. `get` throws
-a `StoreException` that wraps the same `StoreError`. This is the failure rule of
-[the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md): `stream` emits and never throws, and `get`
-throws and never emits. The maintenance operations (`invalidate`, `clear`, and their namespace and
+Store has one failure vocabulary and two ways to deliver it. `stream` never throws retrieval
+failures. They arrive in the flow as `StoreResult.Error` values that carry a structured
+`StoreError`. `get` throws a `StoreException` that wraps the same `StoreError`. This is the failure
+rule of [the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md): `stream` emits retrieval failures,
+and `get` throws them. The maintenance operations (`invalidate`, `clear`, and their namespace and
 global forms) throw the same exception for their own persistence failures.
 
 ## Match the six variants
@@ -545,8 +545,7 @@ Two variants carry structure beyond the message:
   server didn't provide one.
 * `Missing.key` is the `StoreKey` for which no value exists.
 
-Match on those properties instead of parsing message text. Messages are for people, and the
-structure is for code.
+Match on those properties instead of parsing message text.
 
 ## Catch StoreException from get
 
@@ -601,10 +600,9 @@ In every case, `Missing` means no value exists and none could be produced.
 
 ## Render servedStale errors
 
-`StoreResult.Error` carries a second field, `servedStale`. It is `true` when an invalidated
-resident value was served and its refresh failed under `Freshness.CachedOrFetch` or
-`Freshness.StaleIfError`. It is `false` when no resident value was served or the policy withheld
-it.
+`StoreResult.Error` carries a second field, `servedStale`. It is `true` when a refresh or a source
+of truth read fails while Store is serving a stale resident value under `Freshness.CachedOrFetch` or
+`Freshness.StaleIfError`. Otherwise it is `false`.
 
 `servedStale = true` means your user still has usable content on screen. Show the error over that
 content, for example as a banner, a toast, or a retry chip. Don't blank the screen.
@@ -616,7 +614,7 @@ is StoreResult.Error -> {
         // The last-good value is still on screen. Layer the failure over it.
         showErrorBanner(result.error)
     } else {
-        // Nothing was served alongside this failure.
+        // A value can still be on screen. If one is, keep it and show the banner instead.
         showErrorState(result.error)
     }
 }
@@ -628,14 +626,13 @@ an empty screen and an error, because you marked the old value as unsafe to show
 
 ## Put retries in your fetcher
 
-The engine doesn't retry your fetcher or back off. One demand cycle calls the fetcher once. A
-failure schedules no background retry. A later call is new demand, not a continuation of the failed
-one. See [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md).
+The engine doesn't retry your fetcher or back off. A failed fetcher call schedules no background
+retry. A later call is new demand. See [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md).
 
-To retry with backoff, jitter, or a circuit breaker, build it inside your fetcher. There you
-control the policy and can see the transport failure, which Store doesn't interpret. To the engine,
-a fetcher that retries is still one fetch per demand cycle, so shared fetches work the same way. The
-[fetchers guide](https://store.mobilenativefoundation.org/llms/store6/guides/fetchers.md) collects retry patterns.
+To retry with backoff, jitter, or a circuit breaker, build it inside your fetcher. There you control
+the policy and can see the transport failure, which Store doesn't interpret. To the engine, a
+fetcher that retries is still one fetch, so shared fetches work the same way. The [fetchers
+guide](https://store.mobilenativefoundation.org/llms/store6/guides/fetchers.md) collects retry patterns.
 
 ## Construct errors in tests and extensions
 
@@ -674,7 +671,9 @@ The five Freshness policies, what triggers a fetch, serving stale values while r
 
 Freshness is a **parameter on each call**, not store configuration. Every `stream` and every `get`
 takes a `Freshness` policy that says how fresh a value must be before Store serves it. Store plans
-each read from resident availability, invalidation state, typed metadata, and that policy. Both `stream` and `get` default to `Freshness.CachedOrFetch`.
+each read from resident availability, invalidation state, typed metadata, and that policy. A
+resident value is one that Store holds in memory for the key. Both `stream` and `get` default to
+`Freshness.CachedOrFetch`.
 
 Because the policy travels with the call, two screens can read the same key with different needs
 from one store. A list view can accept any resident value, and a checkout flow can require a fresh
@@ -767,9 +766,9 @@ Offline, a user with a stale cache sees data and then one error frame, not a spi
 why `invalidate` is the safe call for pull to refresh. The resident value keeps rendering while the
 refetch runs. See [Invalidate or clear](https://store.mobilenativefoundation.org/llms/store6/invalidate-vs-clear.md) for the comparison.
 
-The refresh doesn't retry. One demand cycle calls the fetcher once, a failure schedules nothing in
-the background, and a later call is new demand. Put retries in your fetcher, where you control the
-policy. See [Errors](https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md) for how failures surface and
+The refresh doesn't retry. A failed fetcher call schedules nothing in the background, and a later
+call is new demand. Put retries in your fetcher, where you control the policy. See
+[Errors](https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md) for how failures surface and
 [Fetchers](https://store.mobilenativefoundation.org/llms/store6/guides/fetchers.md) for writing fetchers.
 
 ## Share one fetch across policies
@@ -809,8 +808,8 @@ serves a row without metadata and revalidates it in the background, while `MaxAg
 > a seam interface, and shapes can change in any release. See
 > [the stability policy](https://store.mobilenativefoundation.org/llms/store6/stability.md).
 
-Most apps don't need this seam. The five policies cover the cases that needed custom validation in
-earlier Store versions. The seam is for a read planning decision that the policies can't express.
+Start with the five policies. They cover the cases that needed custom validation in earlier Store
+versions. Use this seam only for a read planning decision that the policies can't express.
 
 A `FreshnessValidator` picks a fetch plan as a pure function of one consistent `FreshnessContext`.
 The context holds resident availability, the resident value's recorded `StoreMeta` or null, epoch
@@ -877,9 +876,9 @@ An engine whose key has active collectors, work in flight, or a fetch in flight 
 is never evicted. Eviction considers only idle engines, which are keys that nobody is watching or
 fetching.
 
-This holds when demand moves across many keys. Store never evicts an engine in use, and total
-residency stays bounded. [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md) lists this and the
-other memory defaults on this page.
+This holds when demand moves across many keys. Store never evicts an engine in use, and the number
+of idle engines stays bounded. [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md) lists this and
+the other memory defaults on this page.
 
 ## Bound idle keys with maxIdleKeys
 
@@ -902,10 +901,11 @@ in. Every other builder option installs an `@ExperimentalStoreApi` seam. See the
 ## Rely on eviction to keep reads the same
 
 Eviction discards only derived state in memory. Durable rows, freshness metadata, stale marks, and
-invalidation watermarks live in the source of truth and the bookkeeper, not in the engine. A later
-read of an evicted key behaves the same as if it had never been evicted. Destroying and recreating
-an engine keeps the stale marks for each key and the namespace watermarks, and still triggers the
-refetch you would have gotten.
+invalidation watermarks live in the source of truth and the bookkeeper, not in the engine. A
+watermark is the durable record of a namespace or global invalidation. A later read of an evicted
+key behaves the same as if it had never been evicted. Destroying and recreating an engine keeps the
+stale marks for each key and the namespace watermarks, and still triggers the refetch you would have
+gotten.
 
 Invalidation watermarks also survive a restart when the bookkeeper is durable. A namespace or
 global invalidation applies even to a key that a new store has never read.
@@ -1027,6 +1027,7 @@ cases:
 * A concurrent `clear` removed the key while its fetch was in flight.
 * `Freshness.LocalOnly` found no local value.
 * The server reported a deletion.
+* `FetcherResult.NotModified` or `FetchPlan.Skip` applied with no resident value.
 
 Both operations throw `IllegalStateException` with the message `Store is closed.` when the store is
 closed. That is a bug in the caller, which kept a reference after `close()`, not a retrieval
@@ -1037,12 +1038,13 @@ vocabulary behind `StoreResult.Error` and `StoreException`.
 
 `StoreResult` is a sealed interface with four kinds, so an exhaustive `when` covers every case:
 
-* **`Loading`**: the store has no resident value it can serve under the policy in effect. This
-  depends on the policy. A resident value that `Freshness.MustBeFresh` withholds produces `Loading`
-  even though the value is in memory.
+* **`Loading`**: the store has no resident value it can serve under the policy in effect. A resident
+  value is one that Store holds in memory for the key. When `Freshness.MustBeFresh` withholds a
+  resident value, the stream emits `Loading`.
 * **`Data(value, origin, age, isStale, refreshing)`**: a value, with its source, the time since it
-  was committed, whether it is invalidated or past the age bound of the policy, and whether a fetch
-  was in flight for the key when Store emitted the result.
+  was committed, whether it is stale, and whether a fetch was in flight for the key when Store
+  emitted the result. A value is stale when it is invalidated, past the age bound of the policy, or
+  missing freshness metadata.
 * **`Revalidated(age)`**: the not modified result of a conditional fetch. The server confirmed that
   the current value is still fresh, and Store refreshed its metadata. `age` is the time since the
   last commit, measured at revalidation. Store emits no new `Data` frame, because there is no new
@@ -1108,14 +1110,15 @@ latest row. [Important defaults](https://store.mobilenativefoundation.org/llms/s
 
 ## Render servedStale errors
 
-`StoreResult.Error` carries `servedStale`. It is `true` when an invalidated resident value was
-served and its refresh failed under `Freshness.CachedOrFetch` or `Freshness.StaleIfError`. It is
-`false` when no resident value was served or the policy withheld it.
+`StoreResult.Error` carries `servedStale`. It is `true` when a refresh or a source of truth read
+fails while Store is serving a stale resident value under `Freshness.CachedOrFetch` or
+`Freshness.StaleIfError`. Otherwise it is `false`.
 
 When `servedStale` is `true`, the user still sees usable content, because the stale value was
 emitted before the failure. Show the error over that content, and don't blank the screen. When
-`servedStale` is `false`, nothing on screen needs preserving, so show a full error state. See
-[Errors and failure handling](https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md) for the `StoreError` vocabulary that
+`servedStale` is `false`, a value can still be on screen, such as an optimistic value or the last
+value before a source of truth read failed. Show a full error state only when no value is on screen.
+See [Errors and failure handling](https://store.mobilenativefoundation.org/llms/store6/concepts/errors.md) for the `StoreError` vocabulary that
 says *what* failed.
 
 ## Failure trace: invalidated persisted data
@@ -1145,9 +1148,12 @@ collection continues.
 > **Tip**
 >
 > Don't wrap stream collection in `try` and `catch` to handle retrieval errors. Errors arrive as
-> `StoreResult.Error` values, and the stream usually stays live after one. A `catch` block around
-> `collect` sees only the `IllegalStateException` of a closed store and cancellation. If you handle
-> failures there, your UI never renders them.
+> `StoreResult.Error` values, and the stream stays live after one, except when the initial cycle of
+> `Freshness.MustBeFresh` fails. If you handle failures in a `catch` block, your UI never renders
+> those values. A `catch` block around `collect` sees the `IllegalStateException` of a closed store,
+> cancellation, and an exception from a custom `Overlay`, `FreshnessValidator`, or `StoreTelemetry`. A
+> fetcher that throws `CancellationException`, which includes a `withTimeout` timeout, cancels the
+> stream and emits no `Error`.
 
 ## Expect streams to stay open
 
@@ -1636,9 +1642,9 @@ On Android or iOS:
 
 ## Know the cost of telemetry
 
-Installed telemetry has a cost. Each monitor event updates a `StateFlow` with compare and set and
-rebuilds an immutable snapshot of the key summaries and bounded log. Each logger event formats one
-line and calls its emitter synchronously, so the emitter's work adds to the cost.
+Each monitor event updates a `StateFlow` with compare and set and rebuilds an immutable snapshot of
+the key summaries and bounded log. Each logger event formats one line and calls its emitter
+synchronously, so the emitter's work adds to the cost.
 
 With telemetry unset, the engine keeps its null path. Each call site checks for null and skips the
 work, and the engine allocates no fetch duration mark. See the
@@ -1679,9 +1685,8 @@ The patterns below come from `extension-probe`, an unpublished module in the Sto
 shows that the public Store API and the seam package are enough to build these extensions without
 engine access.
 
-Use the module as a reference. It isn't a dependency, has no published coordinates, and isn't a
-reusable library. Copy the pattern you need into your own extension, and keep your public surface
-narrower than the engine capabilities it uses.
+Copy the pattern you need into your own extension, and keep your public surface narrower than the
+engine capabilities it uses.
 
 ## Write a delegating decorator
 
@@ -1949,8 +1954,8 @@ After transaction rollback, restart collection, recapture the authoritative firs
 [Open full-size diagram](https://store.mobilenativefoundation.org/diagrams/extension-lifecycle-rollback.html)
 
 1. Close the key's gate and open the source of truth transaction.
-2. Write the confirmed echo and retire the journal entry in that transaction. Retirement signals
-   sent while the gate is closed are combined into one.
+2. Write the confirmed echo, which is the value that the server returned, and retire the journal
+   entry in that transaction. Retirement signals sent while the gate is closed are combined into one.
 3. After the transaction commits, adopt the echo with `StoreWriteHandle.apply`, then call
    `confirmFresh` with its ETag.
 4. Restart each active source of truth collection. Its first row, which the contract requires
@@ -2008,7 +2013,11 @@ val users = store<UserKey, User> {
 `StoreBuilder` has three ways to install the store's fetcher:
 
 * `fetcher { key -> value }` returns a value or throws. A returned value becomes
-  `FetcherResult.Success`. A thrown exception becomes a fetch failure.
+  `FetcherResult.Success`. A thrown exception becomes a fetch failure, except
+  `CancellationException`. That exception cancels a waiting stream with no `Error`, and a waiting
+  `get` throws it instead of `StoreException`. A `withTimeout` timeout is a `CancellationException`.
+  To report a timeout as a fetch failure, catch `TimeoutCancellationException` in the fetcher and
+  throw a different exception.
 * `fetcherOfResult { key -> result }` lets the lambda return any `FetcherResult`, which is an
   experimental type. Its name follows the Store 5 `Fetcher.ofResult` form.
 * `fetcher(fetcher)` installs the `Fetcher<K, V>` seam interface. This overload is experimental,
@@ -2103,9 +2112,8 @@ waiters. The deletion doesn't schedule a refetch.
 
 ## Put retry policy in the fetcher
 
-The engine doesn't retry or back off. One demand cycle calls the configured fetcher once. A failure
-schedules no background retry, and a later Store call is new demand, not a continuation of the
-failed call.
+The engine doesn't retry or back off. A failed fetcher call schedules no background retry, and a
+later Store call is new demand.
 
 Put retries, backoff, circuit breaking, and fallback endpoints inside the fetcher body, as in this
 example. It needs the experimental opt in because it returns `FetcherResult`. `BackendFailure` and
@@ -2130,8 +2138,8 @@ fetcherOfResult { key ->
 }
 ```
 
-To Store, that whole policy is still one fetcher call for the demand cycle. Your app decides which
-backend failures to retry, how long to wait, and when a fallback is safe.
+To Store, that whole policy is still one fetcher call. Your app decides which backend failures to
+retry, how long to wait, and when a fallback is safe.
 
 ## Respect fetcher boundaries
 
@@ -2356,11 +2364,11 @@ operations share a database.
 Both adapters implement the source of truth contract. Their durable atomicity, reader signaling,
 and target coverage differ:
 
-| Boundary        | Room                                                                                                                                                                                                                                                                                                                                | SQLDelight                                                                                                                                                                                                                                                                   |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Atomicity       | `RoomSourceOfTruth` writes rows in a transaction. Store's value write and the separate `RoomBookkeeper` metadata write are two durable steps that are not atomic together. A crash or an absorbed sidecar failure between them can leave a value without freshness metadata. Store then treats the value as stale with unknown age. | Each row write and its matching metadata write commit in one `Transacter` transaction. The callbacks, transacter, bookkeeper, and adapter must share the same `SqlDriver`.                                                                                                   |
-| Reader behavior | The adapter tracks a generation for each write on top of Room's table level invalidation. For structural value types, a rewrite of an equal value through the instance emits once. A write to another row in the same table doesn't emit an unchanged value again.                                                                  | Signals belong to the instance. Writes through the instance notify matching active readers, including rewrites of an equal value. Direct SQL and commits through another instance don't wake an existing reader. A new collection reads those changes in its first emission. |
-| Targets         | Eight of core's twelve targets: Android, JVM, iosArm64, iosSimulatorArm64, macosArm64, watchosArm64, tvosArm64, and linuxX64. It has no js, wasmJs, mingwX64, or iosX64 target.                                                                                                                                                     | All twelve core targets. On JS and Wasm it compiles but doesn't run, because it requires a synchronous driver.                                                                                                                                                               |
+| Boundary        | Room                                                                                                                                                                                                                                                                                                                                              | SQLDelight                                                                                                                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Atomicity       | `RoomSourceOfTruth` writes rows in a transaction. Store's value write and the separate `RoomBookkeeper` metadata write are two durable steps that are not atomic together. A crash, or a metadata write failure that the bookkeeper absorbs, can leave a value without freshness metadata. Store then treats the value as stale with unknown age. | Each row write and its matching metadata write commit in one `Transacter` transaction. The callbacks, transacter, bookkeeper, and adapter must share the same `SqlDriver`.                                                                                                   |
+| Reader behavior | The adapter tracks a generation for each write on top of Room's table level invalidation. For structural value types, a rewrite of an equal value through the instance emits once. A write to another row in the same table doesn't emit an unchanged value again.                                                                                | Signals belong to the instance. Writes through the instance notify matching active readers, including rewrites of an equal value. Direct SQL and commits through another instance don't wake an existing reader. A new collection reads those changes in its first emission. |
+| Targets         | Eight of core's twelve targets: Android, JVM, iosArm64, iosSimulatorArm64, macosArm64, watchosArm64, tvosArm64, and linuxX64. It has no js, wasmJs, mingwX64, or iosX64 target.                                                                                                                                                                   | All twelve core targets. On JS and Wasm it compiles but doesn't run, because it requires a synchronous driver.                                                                                                                                                               |
 
 Use the [Room adapter](https://store.mobilenativefoundation.org/llms/store6/room.md) or
 [SQLDelight adapter](https://store.mobilenativefoundation.org/llms/store6/sqldelight.md) walkthrough for concrete schema and wiring steps.
@@ -2470,8 +2478,9 @@ dumps of both bridges.
 >
 > `store6-core` is on the stable track, but its API is not frozen until the beta01 freeze candidate.
 > The seam package is a freeze candidate and is not frozen. Every public `store6-mutations` symbol is
-> `@ExperimentalStoreApi`, including symbols visible through generated Swift. The Swift facade is not
-> in 6.0.0-alpha01. See [Stability and compatibility](https://store.mobilenativefoundation.org/llms/store6/stability.md) for the tiers.
+> `@ExperimentalStoreApi`, including symbols visible through generated Swift. `store6-swift`, a
+> separate Swift package that wraps the core, is not in 6.0.0-alpha01. See [Stability and
+> compatibility](https://store.mobilenativefoundation.org/llms/store6/stability.md) for the tiers.
 
 ## Switch on sealed hierarchies
 
@@ -2774,8 +2783,8 @@ class MyBookkeeperContractTest : BookkeeperContractKit() {
 
 ### Run the checks without `@Test`
 
-Extending a kit doesn't run every check. Some checks are public functions without `@Test`, and each
-one needs a test in your class that calls it:
+Extending a kit doesn't run every check. The checks that are public functions without `@Test` each
+need a test in your class that calls them:
 
 ```kotlin
 @Test
@@ -3621,8 +3630,9 @@ Every `StoreResult.Data` reports `isStale`, and `invalidate`, `invalidateNamespa
 `invalidateAll` record staleness directly.
 
 The seam still contains a `FreshnessValidator`, but it doesn't check each item the way a Store 5
-validator does. Its pure `plan(context)` function returns one of the `FetchPlan` outcomes `Skip`, `Fetch`, or
-`Conditional` for one coherent read snapshot. Most applications should use the native policies.
+validator does. Its pure `plan(context)` function returns one of the `FetchPlan` outcomes `Skip`,
+`Fetch`, or `Conditional` for one coherent read snapshot. Use the native policies unless they can't
+express your read planning decision.
 
 ## MutableStore and Updater to mutationStore, mutate, and drain
 
@@ -3854,17 +3864,17 @@ A fetcher is the only required Store 6 builder input. Building without `fetcher 
 `fetcherOfResult { }`, or `fetcher(Fetcher)` throws `IllegalArgumentException`. A source of truth
 doesn't replace the fetcher.
 
-Most advanced options are explicit seams. Persistence, durable freshness bookkeeping, telemetry,
-overlay projection, a wall clock, and a custom freshness validator are `@ExperimentalStoreApi`.
-`maxIdleKeys` is the stable option besides the fetcher.
+The other builder options are `maxIdleKeys`, which is stable, and six seams that are
+`@ExperimentalStoreApi`: persistence, durable freshness bookkeeping, telemetry, overlay projection,
+a wall clock, and a custom freshness validator.
 
-Some Store 5 builder settings have no direct replacement:
+These Store 5 builder settings have no direct replacement:
 
 | Store 5                                | Store 6                                                                                                                                                                                                                       |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `scope(...)`                           | No equivalent. A Store 6 store owns its lifecycle. Release it with `close()`. After close, operations fail with `IllegalStateException("Store is closed.")`.                                                                  |
 | `cachePolicy(...)` or `disableCache()` | No TTL cache policy. `maxIdleKeys` bounds how many idle per key engines stay resident. The default is 128, and `0` destroys each engine when it goes idle. Durable rows, stale marks, and watermarks survive engine eviction. |
-| `validator(...)`                       | Usually replaced by a `Freshness` policy on each call plus durable invalidation. The experimental `FreshnessValidator` seam plans reads. It doesn't check each item.                                                          |
+| `validator(...)`                       | Use a `Freshness` policy on each call plus durable invalidation. The experimental `FreshnessValidator` seam plans reads. It doesn't check each item.                                                                          |
 
 Keys change shape too. Store 5 accepts any non null key. A Store 6 key implements `StoreKey` and
 supplies a `namespace` and `canonicalId()`. Together they form the durable identity. Read
@@ -3915,8 +3925,8 @@ Origins translate as follows:
 
 `StoreResult.Data` adds `age`, `isStale`, and `refreshing`. Your UI can tell residence, staleness,
 and an active refresh apart without inferring them from emission order. `StoreResult.Error` adds
-`servedStale`. It is true when Store served a stale resident value and the refresh then failed
-under a policy that tolerates stale data.
+`servedStale`. It is true when Store served a stale resident value and the refresh then failed under
+`CachedOrFetch` or `StaleIfError`.
 
 Store 5 helpers such as `requireData()`, `dataOrNull()`, and `throwIfError()` don't carry over. In
 Store 6, `get` returns a value or throws `StoreException`, and `stream` emits results and doesn't
@@ -3938,16 +3948,16 @@ See the [read contract](https://store.mobilenativefoundation.org/llms/store6/con
 
 ## Rely on the new defaults
 
-The default Store 6 engine provides behavior that Store 5 callers often built themselves:
+The default Store 6 engine behaves as follows:
 
-* Setting the defaults by hand behaves the same as leaving them unset. This covers persistence,
-  the bookkeeper, the freshness validator, and the idle cap. Telemetry and the overlay are unset
-  in both cases.
-* Native freshness planning replaces most custom validity checks, so you don't need a custom
-  `Validator` for each store. Under the default policy, an invalidated value stays visible while
+* Setting the defaults by hand behaves the same as leaving them unset. This covers persistence, the
+  bookkeeper, the freshness validator, and the idle cap. Telemetry and the overlay are unset in both
+  cases.
+* Native freshness planning covers validity checks based on age or invalidation, so you don't need a
+  custom `Validator` for them. Under the default policy, an invalidated value stays visible while
   one background revalidation runs.
-* One demand cycle calls the fetcher once. Store doesn't retry, back off, or fall back. Put those
-  policies inside your fetcher.
+* Store doesn't retry, back off, or fall back after a failed fetcher call. Put those policies inside
+  your fetcher.
 * Store keeps at most 128 idle engines by default. It never evicts active collectors or work in
   flight.
 * Durable invalidation tracks stale marks for each key plus namespace and global watermarks. This
@@ -4087,10 +4097,15 @@ Source kind: site-authored; source path: content/docs/store6/mutations/index.mdx
 > that represent production use, and reports from at least three external production adopters. See
 > [Stability](https://store.mobilenativefoundation.org/llms/store6/stability.md) and the [roadmap](https://store.mobilenativefoundation.org/llms/store6/roadmap.md).
 
-## Know two facts first
+## Learn the terms
 
-This write path is experimental. The factory, protocol, storage records, and inspection shapes can
-change in any release.
+* **Intent**: one queued write.
+* **Generation**: one immutable version of the push request for an intent.
+* **`INFLIGHT`**: a push may have been sent, and the journal holds no acknowledgement.
+* **`ACKED`**: the journal holds the acknowledgement.
+* **Adoption**: Store applies the acknowledged result. It writes the acknowledged value, or clears
+  the key when the server confirms a deletion.
+* **Retirement**: the intent is finished and leaves the queue.
 
 > **Note**
 >
@@ -4112,7 +4127,9 @@ The mutation facade adds:
 * `mutate(key, ref, args)`, which appends a typed intent and returns its opaque mutation id.
 * `drain(key)` and `drain()`, which run foreground passes over pending work.
 * `pending(key)`, `pendingWrites()`, and `deadLetters()` for durable inspection.
-* `poisoned` and `events`, two advisory flows for failures and lifecycle activity.
+* `poisoned`, `events`, and `keyEvents`, three advisory flows. In that order, they report
+  projector and `stales` failures, mutation lifecycle events, and core Store writes, invalidations,
+  and deletions.
 
 The facade hides the raw engine write handle. `runtime()` on a `MutationStore` returns `null`, so
 app writes can't bypass the journal.
@@ -4191,9 +4208,10 @@ The mutations section has eleven pages, in the order you adopt them:
 
 > **Note**
 >
-> Base settlement logic on durable inspection, not telemetry. Treat `pending`, `pendingWrites`, and
-> `deadLetters` as the source of truth. `events` is best effort, has no replay, and can drop older
-> entries under pressure. The [inspection page](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) defines both.
+> Base settlement logic on durable inspection, not telemetry. Read `pending`, `pendingWrites`, and
+> `deadLetters` for the durable state. `events` is best effort, has no replay, and can drop older
+> entries under pressure. The [inspection page](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) defines the
+> inspection functions and the event flows.
 
 ## Move from Store 5 MutableStore
 
@@ -4338,11 +4356,11 @@ MutationStore persists an ACKED receipt and PENDING alias before adopting the ec
 >
 > **Acknowledgement receipt and retirement are separate durable steps.** The pending alias,
 > acknowledgement receipt, and `ACKED` phase commit in one local transaction before Store adopts the
-> echo. Remote acceptance followed by process death before that local transaction
-> commits leaves the intent `INFLIGHT`. Restart can replay the same immutable generation with the same
-> idempotency key. Once the receipt is durable, restart can repeat adoption, effect application, or
-> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent or
-> key it by mutation identity.
+> echo. Remote acceptance followed by process death before that local transaction commits leaves the
+> intent `INFLIGHT`. Restart can replay the same immutable generation with the same idempotency key.
+> Once the receipt is durable, restart can repeat adoption, effect application, or retirement
+> finalization, but it doesn't push that generation again. The endpoint must treat a repeated
+> `idempotencyKey` as the same request.
 
 Durable identity is exactly the string pair `(namespace.value, canonicalId())`. It is never object
 identity, a hash, or the key's class. Ordinary journal pruning does not remove pending or active
@@ -4519,8 +4537,7 @@ opportunity after the network or application state changes.
 
 ## What background work means here
 
-Store separates the work that notices demand from the work that advances pending mutations. The
-three execution paths have different triggers and lifetimes:
+Store has three kinds of work, with different triggers and lifetimes:
 
 | Work                          | Trigger                                                                                             | Lifetime and boundary                                                                                                                                                                                         |
 | ----------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -4546,11 +4563,12 @@ The full path from a local edit to confirmed state is:
    registers the same stable store name. A foreground launch or reconnect hook, or a supported
    background grant, then supplies an execution opportunity.
 5. The coordinator invokes one bounded mutation drain.
-6. The mutation engine adopts the server acknowledgement according to its durable receipt contract.
-   A worker invocation completing successfully does not by itself mean that a mutation was
-   acknowledged or that no work remains.
-7. The UI reads confirmed data and durable pending write state. See [Pending write UI](https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md)
-   for the distinction between an optimistic projection and confirmed state.
+6. The mutation engine records the server acknowledgement in the journal, then adopts it. A worker
+   invocation completing successfully does not by itself mean that a mutation was acknowledged or
+   that no work remains.
+7. The UI reads confirmed data and durable pending write state. See [Pending write
+   UI](https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md) for the distinction between an optimistic projection
+   and confirmed state.
 
 The [journal storage guide](https://store.mobilenativefoundation.org/llms/store6/mutations/journal-storage.md) covers the durable storage
 requirement. [Draining, offline, and restart](https://store.mobilenativefoundation.org/llms/store6/mutations/drain-and-restart.md) defines the
@@ -4561,12 +4579,12 @@ mutation engine's drain and replay behavior.
 Choose triggers for the lifetimes in which work must progress. More than one trigger can point to
 the same registered store, but each has a different source of execution:
 
-| Trigger                                     | Use it for                                                                                     | Boundary                                                                                                                                                                                               |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Explicit foreground or reconnect activation | Application launch, return to the foreground, or a reachability change that the host observes. | The host supplies the signal and calls `runActivation(storeName)`. Connectivity monitoring is outside `mutations-drain`.                                                                               |
-| Launch and enqueue watching                 | Recovery when a store is registered and immediate handling of later journal enqueues.          | Launch `watch(name)` in an app owned scope. It performs an unconditional launch pass, then observes enqueues only while that coroutine and process remain alive.                                       |
-| `InProcessDrainScheduler`                   | Tests and hosts whose delayed activations need only the current process.                       | Timers run in the supplied `CoroutineScope`. Cancellation or process death ends them. The scheduler accepts but does not evaluate `DrainConstraints`.                                                  |
-| Meeseeks activation                         | A supported Android or iOS scheduling grant that can arrive after the original process ends.   | The host initializes the platform scheduler and reconstructs the registered store before work can run. This adapter doesn't run work on JVM or JS after the process ends. Platform limits still apply. |
+| Trigger                                     | Use it for                                                                                     | Boundary                                                                                                                                                                                                                                        |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Explicit foreground or reconnect activation | Application launch, return to the foreground, or a reachability change that the host observes. | The host supplies the signal and calls `runActivation(storeName)`. Connectivity monitoring is outside `mutations-drain`.                                                                                                                        |
+| Launch and enqueue watching                 | Recovery when a store is registered and immediate handling of later journal enqueues.          | Launch `watch(name)` in an app owned scope. It performs an unconditional launch pass, then observes enqueues only while that coroutine and process remain alive.                                                                                |
+| `InProcessDrainScheduler`                   | Tests and hosts whose delayed activations need only the current process.                       | Timers run in the supplied `CoroutineScope`. Cancellation or process death ends them. The scheduler accepts but does not evaluate `DrainConstraints`.                                                                                           |
+| Meeseeks activation                         | A supported Android or iOS scheduling grant that can arrive after the original process ends.   | The host initializes the platform scheduler and reconstructs the registered store before work can run. On the JVM, Meeseeks 1.1.1 doesn't run scheduled tasks. On JS, nothing runs after the page or process ends. Platform limits still apply. |
 
 The host owns the app active and reachability signals. Meeseeks is optional. Use the
 [Meeseeks integration](https://store.mobilenativefoundation.org/llms/store6/meeseeks.md) when the host needs activations from the platform scheduler.
@@ -4635,10 +4653,11 @@ is not reentrant.
 ## Retries, cancellation, and progress
 
 `DrainPolicy.drainOnEnqueue` defaults to `true`. In that mode, `watch` responds to observed enqueues
-with immediate in process passes. Enqueues that arrive during a pass are conflated and cause at
-most one further pass. This fast path skips the persisted safety activation that runs before a pass. It
-doesn't guarantee that every enqueue has a durable wake up. With `drainOnEnqueue = false`, the
-watcher requests a scheduled activation with zero initial delay.
+with immediate in process passes. Enqueues that arrive during a pass are conflated and cause at most
+one further pass. Each `runActivation` call first schedules a safety activation, a later run that
+recovers the work if the pass is interrupted. The passes that `watch` runs for enqueues skip that
+step, so an enqueue isn't guaranteed a durable wake up. With `drainOnEnqueue = false`, the watcher
+requests a scheduled activation with zero initial delay.
 
 Three separate responsibilities determine when pending work runs and whether replay is safe:
 
@@ -4660,10 +4679,10 @@ settlement proof. A platform activation can overlap with a host trigger. Keep th
 idempotent and derive completion from the journal.
 
 Inspect `pendingWrites()` for nonterminal intents and `deadLetters()` for terminal failures. Those
-journal snapshots are the state to use for recovery and UI decisions. Coordinator and
-mutation `events` are advisory feeds within the process. They have no replay and can drop old entries, so
-event delivery is not acknowledgement, retry, or settlement truth. See
-[Inspecting mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the complete inspection surface.
+journal snapshots are the state to use for recovery and UI decisions. Coordinator and mutation
+`events` are advisory feeds within the process. They have no replay and can drop old entries, so
+event delivery doesn't prove acknowledgement, retry, or settlement. See [Inspecting
+mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the complete inspection surface.
 
 ## Verify the integration
 
@@ -4729,10 +4748,9 @@ invalidation through those effects.
 
 ## Register a conflicts block
 
-Register optional policy on the mutation store builder with `conflicts { }`. A later call to the
-builder door replaces an earlier conflict block. Inside one block, `precondition` and `merge` can
-each be registered at most once. A duplicate registration fails immediately with
-`IllegalArgumentException`.
+Register optional policy on the mutation store builder with `conflicts { }`. A later `conflicts { }`
+call replaces an earlier one. Inside one block, `precondition` and `merge` can each be registered at
+most once. A duplicate registration fails immediately with `IllegalArgumentException`.
 
 This builder helper retries a local display name edit only when the server didn't change that same
 field. It keeps the server's other fields and lets the server win for every other shape:
@@ -4783,19 +4801,16 @@ policy functions. Keep transport in `MutationServer`.
 
 `precondition` receives one library owned `MutationPreconditionCandidate`. It contains the durable
 identity, in process key, mutation id, generation, captured `base`, projected `mine`, and captured
-`StoreMeta`. It is not a `MutationPush` and offers no transport door.
+`StoreMeta`. It is not a `MutationPush` and can't send anything.
 
 The selector runs exactly once when Store prepares a new semantic generation and never on a
-transport retry. A retry of the same generation reuses the frozen selection. After Store receives an
-ordinary conflict, it leaves the current generation unchanged, persists the execution as
-`REFRESH_REQUIRED`, and ends that drain. A later explicit drain runs the conflict policy. If its merge
-returns `Retry`, Store prepares `g + 1` and invokes the selector once for that new generation before
-the generation can be sent.
+transport retry. A retry of the same generation reuses the frozen selection. If a merge returns
+`Retry`, Store invokes the selector once for the new generation before sending it.
 
 Returning `null` selects an existence/value precondition without metadata. It does not make the
 write unconditional: the candidate's `base` remains the precondition. When no selector is installed,
 Store selects the candidate's captured metadata. Store snapshots the selected metadata before
-retaining it, so later mutation of the returned object does not change the prepared generation.
+retaining it, so later changes to the returned object do not affect the prepared generation.
 
 An exception from the selector, other than cancellation, parks the intent as a normalized `CONFLICT` failure
 before that generation is sent.
@@ -4842,19 +4857,16 @@ the generation at which it parked.
 Durable inspection and advisory events answer different questions:
 
 * `pending(key)` and `pendingWrites()` report current nonterminal state. After an ordinary conflict
-  receipt, the public state is `REFRESHING`, backed by durable `REFRESH_REQUIRED`, and the drain that
-  received the conflict has already returned. It remains there until a later explicit drain runs the
-  fresh read barrier, recaptures authoritative state, and invokes the merge policy or, when none is
-  installed, chooses `ServerWins`.
+  receipt, the public state is `REFRESHING` until a later explicit drain resumes the intent.
 * `deadLetters()` is the durable source for a conflict that ended by a policy failure or the repeat
   bound. Its `MutationFailure.kind` is `CONFLICT`.
 * `events` can emit `MutationConflictObserved` with the conflicted generation and the server's
-  `StoreMeta`, when present. When the server wins, `events` can also emit `MutationEffectSkipped` and
-  `MutationRetired` lifecycle events.
+  `StoreMeta`, when present. When the server wins, `events` can also emit `MutationEffectSkipped`
+  and `MutationRetired` lifecycle events.
 
 The event stream is advisory and lossy: replay `0`, extra buffer capacity `64`, and oldest dropped
-on overflow. It is not settlement truth and cannot replace inspection. See
-[Inspection and observability](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the complete boundary.
+on overflow. It doesn't prove settlement and cannot replace inspection. See [Inspection and
+observability](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the complete boundary.
 
 ---
 
@@ -4875,23 +4887,25 @@ Source kind: site-authored; source path: content/docs/store6/mutations/drain-and
 > **Note**
 >
 > **A mutation endpoint must accept the same push twice.** Remote acceptance followed by process death
-> before the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart
-> can replay the same immutable generation with the same idempotency key. Once the receipt is durable,
-> restart can repeat adoption, effect application, or retirement finalization, but it doesn't push
-> that generation again. Make the endpoint idempotent, or key it by mutation identity. The
+> before the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can replay
+> the same immutable generation with the same idempotency key. Once the receipt is durable, restart
+> can repeat adoption, effect application, or retirement finalization, but it doesn't push that
+> generation again. The endpoint must treat a repeated `idempotencyKey` as the same request. The
 > [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines the full acknowledgement contract.
 
 ## What a drain is
 
 `drain(key)` runs one idempotent foreground pass for the key's terminal canonical identity. It
-captures the unprojected confirmed base, then pushes the pending prefix once in durable
-client sequence FIFO order. The pass does not fetch, retry a failed push, or wait for backoff.
+captures the unprojected confirmed base, then pushes the pending prefix once in durable client
+sequence FIFO order. The pass does not retry a failed push or wait for backoff. It fetches only to
+resume an intent that is in conflict. See [Conflict resolution](https://store.mobilenativefoundation.org/llms/store6/mutations/conflicts.md).
 
 `drain()` is the global form. It takes a snapshot of the durable identities in the journal,
 reconstructs each key through the resolver, and validates the returned namespace and canonical id.
-If an identity cannot be resolved, Store records an `IDENTITY` failure. If the affected head isn't acknowledged yet,
-Store durably parks that head and continues with other identities. Within an effective identity,
-processing is deterministic by durable client sequence. There is no promised order across keys.
+If an identity cannot be resolved, Store records an `IDENTITY` failure. If the first pending intent
+for that identity isn't acknowledged yet, Store durably parks it and continues with other
+identities. Within an effective identity, processing is deterministic by durable client sequence.
+There is no promised order across keys.
 
 > **Note**
 >
@@ -4973,11 +4987,8 @@ On first use, the replacement store reads one coherent durable snapshot and rebu
 caches. Decode work happens after the storage transaction returns, and hydration itself emits no
 overlay or alias revision. Pending work then remains available to an explicit drain.
 
-A restart can find a generation whose push was accepted remotely but whose local
-acknowledgement receipt did not commit. Its durable phase remains `INFLIGHT`, so Store replays
-the same immutable generation and idempotency key on purpose. Once the receipt is durable,
-restart resumes adoption, effect application, or retirement finalization without pushing again. That
-is why a crash after remote acceptance requires an idempotent endpoint.
+After a restart, a drain replays an `INFLIGHT` generation and resumes the local steps of an `ACKED`
+one, as the note at the top of this page describes.
 
 ## Backoff is internal
 
@@ -4996,10 +5007,10 @@ eligibility in a global sweep.
 
 ## Observing progress
 
-Treat `pending(key)`, `pendingWrites()`, and `deadLetters()` as durable truth. The `events` flow is
-an advisory lifecycle feed within the process. It has no replay and can drop old events under pressure. It is
-not a settlement or retry protocol. See [Inspecting mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md)
-for the state and recovery surfaces.
+Treat `pending(key)`, `pendingWrites()`, and `deadLetters()` as the durable record. The `events`
+flow is an advisory lifecycle feed within the process. It has no replay and can drop old events
+under pressure. It is not a settlement or retry protocol. See [Inspecting
+mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the state and recovery surfaces.
 
 ---
 
@@ -5020,11 +5031,12 @@ Source kind: site-authored; source path: content/docs/store6/mutations/inspectio
 > **Note**
 >
 > **An acknowledgement event is not settlement.** Remote acceptance followed by process death before
-> the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can
-> replay the same immutable generation with the same idempotency key. Once the receipt is durable and
+> the local acknowledgement receipt commits leaves the intent `INFLIGHT`. Restart can replay the same
+> immutable generation with the same idempotency key. Once the receipt is durable and
 > `MutationAcknowledged` can be emitted, restart can repeat adoption, effect application, or
-> retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent, or
-> key it by mutation identity. The [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines this contract.
+> retirement finalization, but it doesn't push that generation again. The endpoint must treat a
+> repeated `idempotencyKey` as the same request. The [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md)
+> defines this contract.
 
 ## Two kinds of observability
 
@@ -5046,7 +5058,7 @@ depending on inspection after restart. See [Journal storage](https://store.mobil
 > collectors can start too late, and restart supplies no completed history. A flow is never a drain,
 > acknowledgement, retry, or settlement protocol. Read the journal through the inspection functions.
 
-## Durable truth
+## Durable inspection
 
 ### `pending(key)`
 
@@ -5192,8 +5204,8 @@ the open hierarchy in more detail.
 ## Relationship to Store telemetry
 
 `telemetry(...)` in the mutation store configure lambda installs `StoreTelemetry` on the delegated
-core Store. Its callbacks observe fetches, public serves, invalidations, and clears without
-participating in correctness. The mutation store's `events` flow is a separate vocabulary for the
+core Store. Its callbacks observe fetches, public serves, invalidations, and clears. Store's
+behavior doesn't depend on them. The mutation store's `events` flow is a separate vocabulary for the
 journaled write lifecycle, while `keyEvents` remains the core writer event stream.
 
 Use [Devtools and the inspector](https://store.mobilenativefoundation.org/llms/store6/guides/devtools.md) for telemetry sinks and
@@ -5223,8 +5235,8 @@ Source kind: site-authored; source path: content/docs/store6/mutations/journal-s
 > acceptance followed by process death before the local acknowledgement receipt commits leaves the
 > intent `INFLIGHT`. Restart can replay the same immutable generation with the same idempotency key.
 > Once the receipt is durable, restart can repeat adoption, effect application, or retirement
-> finalization, but it doesn't push that generation again. Make each endpoint idempotent, or key it by
-> mutation identity.
+> finalization, but it doesn't push that generation again. The endpoint must treat a repeated
+> `idempotencyKey` as the same request.
 
 ## The default is in memory
 
@@ -5550,8 +5562,8 @@ isn't null. It can project `Present` or `Absent`, but it can't decline.
 
 ## Express presence explicitly
 
-Mutation values don't use a nullable `V`. The base, the optimistic value, and the adoption boundary
-each carry one of two explicit states:
+Mutation values don't use a nullable `V`. The base, the optimistic value, and the adopted value are
+each `Present` or `Absent`. A projector can return either state, or `null`:
 
 | Projector result                  | Meaning                                          |
 | --------------------------------- | ------------------------------------------------ |
@@ -5559,10 +5571,10 @@ each carry one of two explicit states:
 | `MutationPresence.Absent`         | The entity should not exist. This is a deletion. |
 | `null`                            | Decline this intent without applying it.         |
 
-A declined head stays pending and blocks only the later intents for the same effective key. It
-isn't a delete, and Store doesn't skip it to reach later work for that key. As a base, `Absent` is
-also a precondition. It means apply only while the entity is still absent, not write
-unconditionally.
+A declined intent at the head of the queue stays pending and blocks only the later intents for the
+same effective key. It isn't a delete, and Store doesn't skip it to reach later work for that key.
+As a base, `Absent` is also a precondition. It means apply only while the entity is still absent,
+not write unconditionally.
 
 ## Keep projectors pure
 
@@ -5646,10 +5658,11 @@ Source kind: site-authored; source path: content/docs/store6/mutations/pending-w
 > **Key pending write UI on `origin == Origin.OVERLAY`, never on `isStale`.** A stale cache affordance
 > uses `isStale`. These are independent conditions with different meanings.
 
-When the projector returns a different non null value, Store emits a `StoreResult.Data` frame with
-`origin = Origin.OVERLAY`, `age = Duration.ZERO`, and `isStale = false`. That freshness stamp is
-unconditional. The optimistic value is new because the user just wrote it. Only `refreshing` remains
-live on an overlay frame, reflecting whether a fetch is in flight for the key.
+When the projector returns `MutationPresence.Present` with a value that differs from the committed
+base, Store emits a `StoreResult.Data` frame with `origin = Origin.OVERLAY`, `age = Duration.ZERO`,
+and `isStale = false`. That freshness stamp is unconditional. The optimistic value is new because
+the user just wrote it. Only `refreshing` remains live on an overlay frame, reflecting whether a
+fetch is in flight for the key.
 
 Keep the two badges independent in UI code:
 
@@ -5682,8 +5695,8 @@ the UI needs pending counts or phases independent of whether projection changed 
 ## `get` never sees pending writes
 
 The overlay applies only to `stream`. `MutationStore.get` resolves the terminal canonical key and
-then performs an unprojected point read of committed truth. An optimistic mutation is therefore
-invisible to `get`, even while `stream` can show its projection.
+then reads the committed value without projection. An optimistic mutation is therefore invisible to
+`get`, even while `stream` can show its projection.
 
 Observe `stream` when the screen must see its own optimistic write. The
 [read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md) explains why Store keeps point reads and
@@ -5692,9 +5705,9 @@ observation separate.
 ## Follow the change from OVERLAY to SOT
 
 When Store durably records an acknowledgement as `ACKED`, it will not push that generation again. It
-then adopts the server echo as committed truth, applies invalidation effects, and retires the intent.
-After those local steps finish, that intent no longer contributes an optimistic projection. The
-visible transition is:
+then adopts the server echo, which is the value in the acknowledgement, as the committed value,
+applies invalidation effects, and retires the intent. After those local steps finish, that intent no
+longer contributes an optimistic projection. The visible transition is:
 
 | Moment                                       | What the UI can observe                                                                         |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -5702,8 +5715,8 @@ visible transition is:
 | Durable acknowledgement and local completion | The server echo is adopted, then the optimistic intent is retired.                              |
 | A stream opened after the drain completes    | The committed echo as `Data` attributed to `SOT` or `MEMORY`.                                   |
 
-The origin distinguishes “saving” from “saved.” `isStale` never represents the pending phase, and
-`refreshing` remains a separate report of the live fetch slot.
+The origin shows whether a projected value is on screen. `isStale` never represents the pending
+phase, and `refreshing` remains a separate report of the live fetch slot.
 
 > **Note**
 >
@@ -5722,13 +5735,15 @@ adoption, effects, or retirement, but never the push. Keep the endpoint idempote
 
 Projection is defined over both a committed value and committed absence:
 
-| Committed base  | Projection result | Stream presentation                                            |
-| --------------- | ----------------- | -------------------------------------------------------------- |
-| Absent (`null`) | A value           | Overlay data: an optimistic create.                            |
-| A value         | `null`            | The normal absent or loading transition: an optimistic delete. |
+| Committed base | Projected presence | Stream presentation                                            |
+| -------------- | ------------------ | -------------------------------------------------------------- |
+| `Absent`       | `Present`          | Overlay data: an optimistic create.                            |
+| `Present`      | `Absent`           | The normal absent or loading transition: an optimistic delete. |
 
 An optimistic create can render the new item immediately with `origin = OVERLAY`. An optimistic
-delete looks like removal through the normal absence path, not like a mutation error.
+delete looks like removal through the normal absence path, not like a mutation error. Return
+`MutationPresence.Absent` to delete. A projector that returns `null` declines the intent and doesn't
+delete.
 
 ## Richer affordances
 
@@ -5752,9 +5767,10 @@ The five public pending states are the complete mapping of nonterminal execution
 `events` is useful for transient presentation such as toasts or timeline chips, but it is advisory
 and lossy. Its shared flow has replay `0`, extra buffer capacity `64`, and `DROP_OLDEST` overflow.
 Events can disappear under pressure, new collectors receive no history, and restart replays no
-completed events. Never use event delivery as drain, acknowledgement, retry, or settlement truth.
-Read durable inspection again instead. The [inspection guide](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) covers
-pending state, dead letters, and advisory telemetry together.
+completed events. Never treat event delivery as proof of a drain, acknowledgement, retry, or
+settlement. Read durable inspection again instead. The [inspection
+guide](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) covers pending state, dead letters, and advisory telemetry
+together.
 
 ## In Compose
 
@@ -5785,12 +5801,13 @@ Source kind: site-authored; source path: content/docs/store6/mutations/quickstar
 > **Note**
 >
 > **Your mutation endpoint must handle a repeated push.** If the server accepts a push but Store fails
-> or dies before the local acknowledgement receipt commits, the last durable phase stays `INFLIGHT`.
-> A later explicit drain can push the same generation and `idempotencyKey` again. To replay after
-> process death, the journal storage must survive a restart, and the default in memory journal on
-> this page doesn't. Once `ACKED` is durable, recovery can repeat adoption, invalidation effects, and
-> retirement, but never the push. Keep the endpoint idempotent. The
-> [server guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md) defines the full acknowledgement contract.
+> or dies before the local acknowledgement receipt commits, the last durable phase stays `INFLIGHT`. A
+> later explicit drain can push the same generation and `idempotencyKey` again. To replay after
+> process death, the journal storage must survive a restart, and the default in memory journal on this
+> page doesn't. Once `ACKED` is durable, recovery can repeat adoption, invalidation effects, and
+> retirement, but never the push. Keep the endpoint idempotent. See [the
+> terms](https://store.mobilenativefoundation.org/docs/store6/mutations#learn-the-terms) and the acknowledgement contract in the [server
+> guide](https://store.mobilenativefoundation.org/llms/store6/mutations/server.md).
 
 ## Know what you build
 
@@ -6009,7 +6026,8 @@ public fun main(): Unit =
 
 `mutate` appends one intent, returns its opaque mutation id, and pushes nothing. `drain(key)` then
 runs one idempotent foreground pass for the effective key, independent of any scheduler. It pushes
-the pending FIFO prefix once, doesn't fetch, and doesn't retry or back off.
+the pending FIFO prefix once and doesn't retry or back off. It fetches only to resume an intent that
+is in conflict.
 
 ## Watch OVERLAY become confirmed
 
@@ -6217,13 +6235,7 @@ on the rebuilt `key` change which backend entity you select.
 
 ## Stay idempotent across a crash
 
-The backend can accept a push and return an acknowledgement before Store's local transaction
-persists the complete receipt and the `ACKED` phase. If Store fails or dies before that commit, the
-last durable phase is `INFLIGHT`. A later explicit drain can push the same generation and
-`idempotencyKey` again. A replay in a new process happens only when the journal storage survives
-the restart. Once `ACKED` is durable, a later drain can repeat adoption, effects, or retirement, but
-it never calls `push` for that generation again.
-
+After a crash, a later drain can push an `INFLIGHT` generation again with the same `idempotencyKey`.
 For each `idempotencyKey`, keep enough of the successful result to return the same acknowledgement
 for a repeated request. The acknowledgement type, the authoritative value when present, the etag,
 and the canonical target must all match. A changed payload isn't a retry. Conflict resolution
@@ -6770,12 +6782,12 @@ The adapter depends on `androidx.paging:paging-common`. Types from that artifact
 
 ## Choose an integration
 
-You can drive androidx paging from a Store in two ways. They don't combine, so pick one.
+You can drive androidx paging from a Store in two ways. A `Pager` can use either or both.
 
-| Path                            | What it is                                                            | How it reads Store                                                                                                                      |
-| ------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Store.pagingSourceFactory { }` | An `InvalidatingPagingSourceFactory` over `Store.stream`              | Each load consumes at most one final stream outcome. Values projected by an overlay stay visible, because loads never call `Store.get`. |
-| `StoreRemoteMediator`           | A `RemoteMediator` that drives freshness from paging boundary signals | Refresh invalidates the initial page key, then `Store.get`. Append and prepend `get` under `Freshness.CachedOrFetch`.                   |
+| Path                            | What it is                                                            | How it reads Store                                                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Store.pagingSourceFactory { }` | An `InvalidatingPagingSourceFactory` over `Store.stream`              | Each load uses the first stream result that isn't `Loading`. Values projected by an overlay stay visible, because loads never call `Store.get`. |
+| `StoreRemoteMediator`           | A `RemoteMediator` that drives freshness from paging boundary signals | Refresh invalidates the initial page key, then `Store.get`. Append and prepend `get` under `Freshness.CachedOrFetch`.                           |
 
 `pagingSourceFactory` keeps a generation's stream collectors alive, so later Store writes
 invalidate the pager. `StoreRemoteMediator` treats paging as a boundary that asks Store for a
@@ -6840,9 +6852,9 @@ append of `pageSize`.
 
 ## Invalidate pages
 
-Each load consumes at most one final outcome from `Store.stream`. After a page is ready, that
-generation keeps the same stream collection active. Any later `Data` frame, including an equal or
-stale rewrite, and any `Loading` for a missing value invalidates the paging source. `Revalidated`
+Each load uses the first result from `Store.stream` that isn't `Loading`. After a page is ready,
+that generation keeps the same stream collection active. Any later `Data` frame, including an equal
+or stale rewrite, and any `Loading` for a missing value invalidates the paging source. `Revalidated`
 and `Error` frames don't.
 
 Calling `invalidate()` on the returned factory invalidates every paging source previously
@@ -6851,8 +6863,10 @@ close the Store. Either releases the generation's active stream collectors.
 
 `Store.invalidate(key)` on a page that a generation watches triggers that invalidation. A namespace
 watermark also covers pages that the generation never fetched. `invalidateNamespace` marks those
-keys stale, so the next append reads them with `get` under the configured freshness instead of
-serving an old local row.
+keys stale, so the next append loads them with `stream` under the configured freshness, which treats
+an old local row as stale. Under `CachedOrFetch`, the append returns the stale row, and the
+refetched `Data` then invalidates the generation. Under `MaxAge` or `MustBeFresh`, the append waits
+for the fetch. A watermark is the durable record of a namespace or global invalidation.
 
 Jumping isn't supported, so `PagingSource.jumpingSupported` is `false`.
 
@@ -6902,8 +6916,8 @@ process. It checks four scenes:
 
 * A cold page 0, then an append of page 1.
 * Invalidation of one key, which regenerates page 0.
-* A namespace watermark that makes a page 2 that was never fetched fetch instead of serving an
-  older local row.
+* A namespace watermark that covers page 2 before its first load. The sample appends under
+  `Freshness.MaxAge`, so page 2 fetches instead of serving an older local row.
 * A `MutationStore` pager that observes an `Origin.OVERLAY` frame, then adoption from the source of
   truth with no fetch on the acknowledgement path.
 

@@ -5,7 +5,9 @@ description: "The five Freshness policies, what triggers a fetch, serving stale 
 
 Freshness is a **parameter on each call**, not store configuration. Every `stream` and every `get`
 takes a `Freshness` policy that says how fresh a value must be before Store serves it. Store plans
-each read from resident availability, invalidation state, typed metadata, and that policy. Both `stream` and `get` default to `Freshness.CachedOrFetch`.
+each read from resident availability, invalidation state, typed metadata, and that policy. A
+resident value is one that Store holds in memory for the key. Both `stream` and `get` default to
+`Freshness.CachedOrFetch`.
 
 Because the policy travels with the call, two screens can read the same key with different needs
 from one store. A list view can accept any resident value, and a checkout flow can require a fresh
@@ -98,9 +100,9 @@ Offline, a user with a stale cache sees data and then one error frame, not a spi
 why `invalidate` is the safe call for pull to refresh. The resident value keeps rendering while the
 refetch runs. See [Invalidate or clear](/docs/store6/invalidate-vs-clear) for the comparison.
 
-The refresh doesn't retry. One demand cycle calls the fetcher once, a failure schedules nothing in
-the background, and a later call is new demand. Put retries in your fetcher, where you control the
-policy. See [Errors](/docs/store6/concepts/errors) for how failures surface and
+The refresh doesn't retry. A failed fetcher call schedules nothing in the background, and a later
+call is new demand. Put retries in your fetcher, where you control the policy. See
+[Errors](/docs/store6/concepts/errors) for how failures surface and
 [Fetchers](/docs/store6/guides/fetchers) for writing fetchers.
 
 ## Share one fetch across policies
@@ -142,8 +144,8 @@ a seam interface, and shapes can change in any release. See
 
 </Callout>
 
-Most apps don't need this seam. The five policies cover the cases that needed custom validation in
-earlier Store versions. The seam is for a read planning decision that the policies can't express.
+Start with the five policies. They cover the cases that needed custom validation in earlier Store
+versions. Use this seam only for a read planning decision that the policies can't express.
 
 A `FreshnessValidator` picks a fetch plan as a pure function of one consistent `FreshnessContext`.
 The context holds resident availability, the resident value's recorded `StoreMeta` or null, epoch

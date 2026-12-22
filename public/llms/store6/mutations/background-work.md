@@ -21,8 +21,7 @@ opportunity after the network or application state changes.
 
 ## What background work means here
 
-Store separates the work that notices demand from the work that advances pending mutations. The
-three execution paths have different triggers and lifetimes:
+Store has three kinds of work, with different triggers and lifetimes:
 
 | Work                          | Trigger                                                                                             | Lifetime and boundary                                                                                                                                                                                         |
 | ----------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -48,11 +47,12 @@ The full path from a local edit to confirmed state is:
    registers the same stable store name. A foreground launch or reconnect hook, or a supported
    background grant, then supplies an execution opportunity.
 5. The coordinator invokes one bounded mutation drain.
-6. The mutation engine adopts the server acknowledgement according to its durable receipt contract.
-   A worker invocation completing successfully does not by itself mean that a mutation was
-   acknowledged or that no work remains.
-7. The UI reads confirmed data and durable pending write state. See [Pending write UI](https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md)
-   for the distinction between an optimistic projection and confirmed state.
+6. The mutation engine records the server acknowledgement in the journal, then adopts it. A worker
+   invocation completing successfully does not by itself mean that a mutation was acknowledged or
+   that no work remains.
+7. The UI reads confirmed data and durable pending write state. See [Pending write
+   UI](https://store.mobilenativefoundation.org/llms/store6/mutations/pending-write-ui.md) for the distinction between an optimistic projection
+   and confirmed state.
 
 The [journal storage guide](https://store.mobilenativefoundation.org/llms/store6/mutations/journal-storage.md) covers the durable storage
 requirement. [Draining, offline, and restart](https://store.mobilenativefoundation.org/llms/store6/mutations/drain-and-restart.md) defines the
@@ -63,12 +63,12 @@ mutation engine's drain and replay behavior.
 Choose triggers for the lifetimes in which work must progress. More than one trigger can point to
 the same registered store, but each has a different source of execution:
 
-| Trigger                                     | Use it for                                                                                     | Boundary                                                                                                                                                                                               |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Explicit foreground or reconnect activation | Application launch, return to the foreground, or a reachability change that the host observes. | The host supplies the signal and calls `runActivation(storeName)`. Connectivity monitoring is outside `mutations-drain`.                                                                               |
-| Launch and enqueue watching                 | Recovery when a store is registered and immediate handling of later journal enqueues.          | Launch `watch(name)` in an app owned scope. It performs an unconditional launch pass, then observes enqueues only while that coroutine and process remain alive.                                       |
-| `InProcessDrainScheduler`                   | Tests and hosts whose delayed activations need only the current process.                       | Timers run in the supplied `CoroutineScope`. Cancellation or process death ends them. The scheduler accepts but does not evaluate `DrainConstraints`.                                                  |
-| Meeseeks activation                         | A supported Android or iOS scheduling grant that can arrive after the original process ends.   | The host initializes the platform scheduler and reconstructs the registered store before work can run. This adapter doesn't run work on JVM or JS after the process ends. Platform limits still apply. |
+| Trigger                                     | Use it for                                                                                     | Boundary                                                                                                                                                                                                                                        |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Explicit foreground or reconnect activation | Application launch, return to the foreground, or a reachability change that the host observes. | The host supplies the signal and calls `runActivation(storeName)`. Connectivity monitoring is outside `mutations-drain`.                                                                                                                        |
+| Launch and enqueue watching                 | Recovery when a store is registered and immediate handling of later journal enqueues.          | Launch `watch(name)` in an app owned scope. It performs an unconditional launch pass, then observes enqueues only while that coroutine and process remain alive.                                                                                |
+| `InProcessDrainScheduler`                   | Tests and hosts whose delayed activations need only the current process.                       | Timers run in the supplied `CoroutineScope`. Cancellation or process death ends them. The scheduler accepts but does not evaluate `DrainConstraints`.                                                                                           |
+| Meeseeks activation                         | A supported Android or iOS scheduling grant that can arrive after the original process ends.   | The host initializes the platform scheduler and reconstructs the registered store before work can run. On the JVM, Meeseeks 1.1.1 doesn't run scheduled tasks. On JS, nothing runs after the page or process ends. Platform limits still apply. |
 
 The host owns the app active and reachability signals. Meeseeks is optional. Use the
 [Meeseeks integration](https://store.mobilenativefoundation.org/llms/store6/meeseeks.md) when the host needs activations from the platform scheduler.
@@ -137,10 +137,11 @@ is not reentrant.
 ## Retries, cancellation, and progress
 
 `DrainPolicy.drainOnEnqueue` defaults to `true`. In that mode, `watch` responds to observed enqueues
-with immediate in process passes. Enqueues that arrive during a pass are conflated and cause at
-most one further pass. This fast path skips the persisted safety activation that runs before a pass. It
-doesn't guarantee that every enqueue has a durable wake up. With `drainOnEnqueue = false`, the
-watcher requests a scheduled activation with zero initial delay.
+with immediate in process passes. Enqueues that arrive during a pass are conflated and cause at most
+one further pass. Each `runActivation` call first schedules a safety activation, a later run that
+recovers the work if the pass is interrupted. The passes that `watch` runs for enqueues skip that
+step, so an enqueue isn't guaranteed a durable wake up. With `drainOnEnqueue = false`, the watcher
+requests a scheduled activation with zero initial delay.
 
 Three separate responsibilities determine when pending work runs and whether replay is safe:
 
@@ -162,10 +163,10 @@ settlement proof. A platform activation can overlap with a host trigger. Keep th
 idempotent and derive completion from the journal.
 
 Inspect `pendingWrites()` for nonterminal intents and `deadLetters()` for terminal failures. Those
-journal snapshots are the state to use for recovery and UI decisions. Coordinator and
-mutation `events` are advisory feeds within the process. They have no replay and can drop old entries, so
-event delivery is not acknowledgement, retry, or settlement truth. See
-[Inspecting mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the complete inspection surface.
+journal snapshots are the state to use for recovery and UI decisions. Coordinator and mutation
+`events` are advisory feeds within the process. They have no replay and can drop old entries, so
+event delivery doesn't prove acknowledgement, retry, or settlement. See [Inspecting
+mutations](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) for the complete inspection surface.
 
 ## Verify the integration
 

@@ -88,11 +88,11 @@ activation boundary, not merely when the acknowledgement arrives.
 
 **Acknowledgement receipt and retirement are separate durable steps.** The pending alias,
 acknowledgement receipt, and `ACKED` phase commit in one local transaction before Store adopts the
-echo. Remote acceptance followed by process death before that local transaction
-commits leaves the intent `INFLIGHT`. Restart can replay the same immutable generation with the same
-idempotency key. Once the receipt is durable, restart can repeat adoption, effect application, or
-retirement finalization, but it doesn't push that generation again. Make the endpoint idempotent or
-key it by mutation identity.
+echo. Remote acceptance followed by process death before that local transaction commits leaves the
+intent `INFLIGHT`. Restart can replay the same immutable generation with the same idempotency key.
+Once the receipt is durable, restart can repeat adoption, effect application, or retirement
+finalization, but it doesn't push that generation again. The endpoint must treat a repeated
+`idempotencyKey` as the same request.
 
 </Callout>
 

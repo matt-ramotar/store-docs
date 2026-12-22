@@ -19,10 +19,15 @@ Source kind: site-authored; source path: content/docs/store6/mutations/index.mdx
 > that represent production use, and reports from at least three external production adopters. See
 > [Stability](https://store.mobilenativefoundation.org/llms/store6/stability.md) and the [roadmap](https://store.mobilenativefoundation.org/llms/store6/roadmap.md).
 
-## Know two facts first
+## Learn the terms
 
-This write path is experimental. The factory, protocol, storage records, and inspection shapes can
-change in any release.
+* **Intent**: one queued write.
+* **Generation**: one immutable version of the push request for an intent.
+* **`INFLIGHT`**: a push may have been sent, and the journal holds no acknowledgement.
+* **`ACKED`**: the journal holds the acknowledgement.
+* **Adoption**: Store applies the acknowledged result. It writes the acknowledged value, or clears
+  the key when the server confirms a deletion.
+* **Retirement**: the intent is finished and leaves the queue.
 
 > **Note**
 >
@@ -44,7 +49,9 @@ The mutation facade adds:
 * `mutate(key, ref, args)`, which appends a typed intent and returns its opaque mutation id.
 * `drain(key)` and `drain()`, which run foreground passes over pending work.
 * `pending(key)`, `pendingWrites()`, and `deadLetters()` for durable inspection.
-* `poisoned` and `events`, two advisory flows for failures and lifecycle activity.
+* `poisoned`, `events`, and `keyEvents`, three advisory flows. In that order, they report
+  projector and `stales` failures, mutation lifecycle events, and core Store writes, invalidations,
+  and deletions.
 
 The facade hides the raw engine write handle. `runtime()` on a `MutationStore` returns `null`, so
 app writes can't bypass the journal.
@@ -123,9 +130,10 @@ The mutations section has eleven pages, in the order you adopt them:
 
 > **Note**
 >
-> Base settlement logic on durable inspection, not telemetry. Treat `pending`, `pendingWrites`, and
-> `deadLetters` as the source of truth. `events` is best effort, has no replay, and can drop older
-> entries under pressure. The [inspection page](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) defines both.
+> Base settlement logic on durable inspection, not telemetry. Read `pending`, `pendingWrites`, and
+> `deadLetters` for the durable state. `events` is best effort, has no replay, and can drop older
+> entries under pressure. The [inspection page](https://store.mobilenativefoundation.org/llms/store6/mutations/inspection.md) defines the
+> inspection functions and the event flows.
 
 ## Move from Store 5 MutableStore
 

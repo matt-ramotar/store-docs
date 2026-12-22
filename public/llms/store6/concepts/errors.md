@@ -8,11 +8,11 @@ Source kind: site-authored; source path: content/docs/store6/concepts/errors.mdx
 
 The six StoreError variants, the StoreException get path, rendering failures over stale values, and why retries belong in your fetcher.
 
-Store has one failure vocabulary and two ways to deliver it. `stream` never throws. Failures
-arrive in the flow as `StoreResult.Error` values that carry a structured `StoreError`. `get` throws
-a `StoreException` that wraps the same `StoreError`. This is the failure rule of
-[the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md): `stream` emits and never throws, and `get`
-throws and never emits. The maintenance operations (`invalidate`, `clear`, and their namespace and
+Store has one failure vocabulary and two ways to deliver it. `stream` never throws retrieval
+failures. They arrive in the flow as `StoreResult.Error` values that carry a structured
+`StoreError`. `get` throws a `StoreException` that wraps the same `StoreError`. This is the failure
+rule of [the read contract](https://store.mobilenativefoundation.org/llms/store6/concepts/read-contract.md): `stream` emits retrieval failures,
+and `get` throws them. The maintenance operations (`invalidate`, `clear`, and their namespace and
 global forms) throw the same exception for their own persistence failures.
 
 ## Match the six variants
@@ -70,8 +70,7 @@ Two variants carry structure beyond the message:
   server didn't provide one.
 * `Missing.key` is the `StoreKey` for which no value exists.
 
-Match on those properties instead of parsing message text. Messages are for people, and the
-structure is for code.
+Match on those properties instead of parsing message text.
 
 ## Catch StoreException from get
 
@@ -126,10 +125,9 @@ In every case, `Missing` means no value exists and none could be produced.
 
 ## Render servedStale errors
 
-`StoreResult.Error` carries a second field, `servedStale`. It is `true` when an invalidated
-resident value was served and its refresh failed under `Freshness.CachedOrFetch` or
-`Freshness.StaleIfError`. It is `false` when no resident value was served or the policy withheld
-it.
+`StoreResult.Error` carries a second field, `servedStale`. It is `true` when a refresh or a source
+of truth read fails while Store is serving a stale resident value under `Freshness.CachedOrFetch` or
+`Freshness.StaleIfError`. Otherwise it is `false`.
 
 `servedStale = true` means your user still has usable content on screen. Show the error over that
 content, for example as a banner, a toast, or a retry chip. Don't blank the screen.
@@ -141,7 +139,7 @@ is StoreResult.Error -> {
         // The last-good value is still on screen. Layer the failure over it.
         showErrorBanner(result.error)
     } else {
-        // Nothing was served alongside this failure.
+        // A value can still be on screen. If one is, keep it and show the banner instead.
         showErrorState(result.error)
     }
 }
@@ -153,14 +151,13 @@ an empty screen and an error, because you marked the old value as unsafe to show
 
 ## Put retries in your fetcher
 
-The engine doesn't retry your fetcher or back off. One demand cycle calls the fetcher once. A
-failure schedules no background retry. A later call is new demand, not a continuation of the failed
-one. See [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md).
+The engine doesn't retry your fetcher or back off. A failed fetcher call schedules no background
+retry. A later call is new demand. See [Important defaults](https://store.mobilenativefoundation.org/llms/store6/important-defaults.md).
 
-To retry with backoff, jitter, or a circuit breaker, build it inside your fetcher. There you
-control the policy and can see the transport failure, which Store doesn't interpret. To the engine,
-a fetcher that retries is still one fetch per demand cycle, so shared fetches work the same way. The
-[fetchers guide](https://store.mobilenativefoundation.org/llms/store6/guides/fetchers.md) collects retry patterns.
+To retry with backoff, jitter, or a circuit breaker, build it inside your fetcher. There you control
+the policy and can see the transport failure, which Store doesn't interpret. To the engine, a
+fetcher that retries is still one fetch, so shared fetches work the same way. The [fetchers
+guide](https://store.mobilenativefoundation.org/llms/store6/guides/fetchers.md) collects retry patterns.
 
 ## Construct errors in tests and extensions
 

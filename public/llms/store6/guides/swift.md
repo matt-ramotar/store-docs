@@ -14,8 +14,9 @@ dumps of both bridges.
 >
 > `store6-core` is on the stable track, but its API is not frozen until the beta01 freeze candidate.
 > The seam package is a freeze candidate and is not frozen. Every public `store6-mutations` symbol is
-> `@ExperimentalStoreApi`, including symbols visible through generated Swift. The Swift facade is not
-> in 6.0.0-alpha01. See [Stability and compatibility](https://store.mobilenativefoundation.org/llms/store6/stability.md) for the tiers.
+> `@ExperimentalStoreApi`, including symbols visible through generated Swift. `store6-swift`, a
+> separate Swift package that wraps the core, is not in 6.0.0-alpha01. See [Stability and
+> compatibility](https://store.mobilenativefoundation.org/llms/store6/stability.md) for the tiers.
 
 ## Switch on sealed hierarchies
 

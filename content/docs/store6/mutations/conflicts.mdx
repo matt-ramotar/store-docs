@@ -37,10 +37,9 @@ shape. Other transport failures are not conflict signals.
 
 ## Register a conflicts block
 
-Register optional policy on the mutation store builder with `conflicts { }`. A later call to the
-builder door replaces an earlier conflict block. Inside one block, `precondition` and `merge` can
-each be registered at most once. A duplicate registration fails immediately with
-`IllegalArgumentException`.
+Register optional policy on the mutation store builder with `conflicts { }`. A later `conflicts { }`
+call replaces an earlier one. Inside one block, `precondition` and `merge` can each be registered at
+most once. A duplicate registration fails immediately with `IllegalArgumentException`.
 
 This builder helper retries a local display name edit only when the server didn't change that same
 field. It keeps the server's other fields and lets the server win for every other shape:
@@ -92,19 +91,16 @@ policy functions. Keep transport in `MutationServer`.
 
 `precondition` receives one library owned `MutationPreconditionCandidate`. It contains the durable
 identity, in process key, mutation id, generation, captured `base`, projected `mine`, and captured
-`StoreMeta`. It is not a `MutationPush` and offers no transport door.
+`StoreMeta`. It is not a `MutationPush` and can't send anything.
 
 The selector runs exactly once when Store prepares a new semantic generation and never on a
-transport retry. A retry of the same generation reuses the frozen selection. After Store receives an
-ordinary conflict, it leaves the current generation unchanged, persists the execution as
-`REFRESH_REQUIRED`, and ends that drain. A later explicit drain runs the conflict policy. If its merge
-returns `Retry`, Store prepares `g + 1` and invokes the selector once for that new generation before
-the generation can be sent.
+transport retry. A retry of the same generation reuses the frozen selection. If a merge returns
+`Retry`, Store invokes the selector once for the new generation before sending it.
 
 Returning `null` selects an existence/value precondition without metadata. It does not make the
 write unconditional: the candidate's `base` remains the precondition. When no selector is installed,
 Store selects the candidate's captured metadata. Store snapshots the selected metadata before
-retaining it, so later mutation of the returned object does not change the prepared generation.
+retaining it, so later changes to the returned object do not affect the prepared generation.
 
 An exception from the selector, other than cancellation, parks the intent as a normalized `CONFLICT` failure
 before that generation is sent.
@@ -151,16 +147,13 @@ the generation at which it parked.
 Durable inspection and advisory events answer different questions:
 
 - `pending(key)` and `pendingWrites()` report current nonterminal state. After an ordinary conflict
-  receipt, the public state is `REFRESHING`, backed by durable `REFRESH_REQUIRED`, and the drain that
-  received the conflict has already returned. It remains there until a later explicit drain runs the
-  fresh read barrier, recaptures authoritative state, and invokes the merge policy or, when none is
-  installed, chooses `ServerWins`.
+  receipt, the public state is `REFRESHING` until a later explicit drain resumes the intent.
 - `deadLetters()` is the durable source for a conflict that ended by a policy failure or the repeat
   bound. Its `MutationFailure.kind` is `CONFLICT`.
 - `events` can emit `MutationConflictObserved` with the conflicted generation and the server's
-  `StoreMeta`, when present. When the server wins, `events` can also emit `MutationEffectSkipped` and
-  `MutationRetired` lifecycle events.
+  `StoreMeta`, when present. When the server wins, `events` can also emit `MutationEffectSkipped`
+  and `MutationRetired` lifecycle events.
 
 The event stream is advisory and lossy: replay `0`, extra buffer capacity `64`, and oldest dropped
-on overflow. It is not settlement truth and cannot replace inspection. See
-[Inspection and observability](/docs/store6/mutations/inspection) for the complete boundary.
+on overflow. It doesn't prove settlement and cannot replace inspection. See [Inspection and
+observability](/docs/store6/mutations/inspection) for the complete boundary.

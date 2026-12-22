@@ -23,9 +23,8 @@ The patterns below come from `extension-probe`, an unpublished module in the Sto
 shows that the public Store API and the seam package are enough to build these extensions without
 engine access.
 
-Use the module as a reference. It isn't a dependency, has no published coordinates, and isn't a
-reusable library. Copy the pattern you need into your own extension, and keep your public surface
-narrower than the engine capabilities it uses.
+Copy the pattern you need into your own extension, and keep your public surface narrower than the
+engine capabilities it uses.
 
 ## Write a delegating decorator
 
@@ -293,8 +292,8 @@ After transaction rollback, restart collection, recapture the authoritative firs
 [Open full-size diagram](https://store.mobilenativefoundation.org/diagrams/extension-lifecycle-rollback.html)
 
 1. Close the key's gate and open the source of truth transaction.
-2. Write the confirmed echo and retire the journal entry in that transaction. Retirement signals
-   sent while the gate is closed are combined into one.
+2. Write the confirmed echo, which is the value that the server returned, and retire the journal
+   entry in that transaction. Retirement signals sent while the gate is closed are combined into one.
 3. After the transaction commits, adopt the echo with `StoreWriteHandle.apply`, then call
    `confirmFresh` with its ETag.
 4. Restart each active source of truth collection. Its first row, which the contract requires
