@@ -22,6 +22,7 @@ import Link from "next/link";
 import {
   isValidElement,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -76,9 +77,9 @@ export function SideTree({ currentPath, tree }: SideTreeProps) {
     });
   }, [pathFolderIds]);
 
-  // Each page mounts a new sidebar, so bring the current page back into its view.
-  useEffect(() => {
-    const scroller = navRef.current?.parentElement;
+  // Each page mounts a new sidebar, so bring the current page back into its view before paint.
+  useLayoutEffect(() => {
+    const scroller = getScrollContainer(navRef.current);
     const current = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!scroller || !current) return;
     const overflow = current.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom;
@@ -99,6 +100,14 @@ export function SideTree({ currentPath, tree }: SideTreeProps) {
       {renderTopLevel(tree.children, { currentPath, expandedIds, toggle })}
     </nav>
   );
+}
+
+/** The tree scrolls inside the sidebar, or with the whole drawer on short screens. */
+function getScrollContainer(element: HTMLElement | null): HTMLElement | null {
+  for (let node = element?.parentElement; node && node !== document.body; node = node.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(node).overflowY)) return node;
+  }
+  return null;
 }
 
 type RenderContext = {
@@ -238,7 +247,7 @@ function FolderRow({ context, folder, id, path }: FolderProps) {
           <button
             aria-expanded={isExpanded}
             aria-label={`Toggle ${toText(folder.name, "section")}`}
-            className={`text-muted hover:bg-default hover:text-foreground rounded-lg p-1.5 pointer-coarse:p-3.5 transition-colors ${isIndexCurrent ? "text-accent-soft-foreground" : ""}`}
+            className={`text-muted hover:bg-default hover:text-foreground rounded-lg p-1.5 pointer-coarse:p-4 transition-colors ${isIndexCurrent ? "text-accent-soft-foreground" : ""}`}
             onClick={() => context.toggle(id)}
             type="button"
           >

@@ -31,7 +31,7 @@ export function SidebarToggle({ controls }: { controls: string }) {
       aria-controls={controls}
       aria-expanded={expanded}
       aria-label="Sidebar"
-      className="text-foreground hover:bg-default hidden size-8 shrink-0 items-center justify-center rounded-full transition-colors lg:flex"
+      className="text-foreground hover:bg-default hidden size-8 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full transition-colors lg:flex"
       onClick={toggle}
       type="button"
     >

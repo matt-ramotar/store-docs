@@ -31,6 +31,7 @@ export function VersionMenu({ version }: { version: DocsVersion }) {
         >
           {versionSwitcherItems.map((item) => (
             <Dropdown.Item
+              className="pointer-coarse:min-h-11"
               key={item.id}
               href={item.href}
               id={item.id}
